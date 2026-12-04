@@ -91,7 +91,7 @@ export const docsZh: DocsDict = {
         { t: "ul", items: [
           "**Windows 10 以上，64 位** —— 或 **Linux，64 位（beta）**：Ubuntu 22.04+ 或 Debian 12+。macOS 仍在移植中，[PLATFORM-SUPPORT.md](https://github.com/Mikedev115/Aetox-Harness/blob/main/PLATFORM-SUPPORT.md) 写明了各自进行到哪一步。",
           "**一个可以对话的模型** —— 账号、API 密钥，或同一台机器上的 LM Studio / Ollama。除此之外没有别的要求。",
-          "**磁盘空间** —— 安装包约 49 MB；应用把聊天、数据库和日志放在你的 Windows 用户目录下。",
+          "**磁盘空间** —— Windows 安装包 48.78 MiB · 商店的 MSIX 49.45 MiB · 装好之后 `aetox.exe` 72.10 MiB、`aetox-engine.exe` 50.89 MiB；聊天、数据库和日志放在你的 Windows 用户目录下。",
         ] },
         { t: "note", kind: "tip", title: "Linux 是 beta：还缺什么", text: "日常的活已经完成 —— 聊天、会话、MCP、技能、文件、终端、浏览器标签。computer use、朗读、会议录音、第二窗口、桌面 companion、剪贴板文件列表目前只在 Windows 上。其余 —— 聊天、会话、MCP、技能、文件、终端和浏览器标签 —— 在 Linux 上都能用，[PLATFORM-SUPPORT.md](https://github.com/Mikedev115/Aetox-Harness/blob/main/PLATFORM-SUPPORT.md) 一直更新这份清单。" },
         { t: "h2", text: "东西都放在哪" },
@@ -235,11 +235,12 @@ export const docsZh: DocsDict = {
         { t: "p", text: "代码桌默认跑在 Aetox 自己的引擎上。如果这台机器已经装好并登录了某个代理程序，Aetox 可以只当它的窗口 —— 气泡、工具时间线、停止按钮和对话记录还是 Aetox 的，循环属于那个程序。" },
         { t: "dl", items: [
           { k: "在哪", v: "在代码聊天里打开引擎选择器，选 **External Adapters** —— 会作为整页打开" },
-          { k: "已有的驱动", v: "Claude Code · Antigravity · OpenCode · Devin —— 每行可填名称和 path（留空则由它自己找），并且要在跑引擎的那台机器上装好该厂商的 CLI 并登录" },
+          { k: "已有的驱动", v: "Claude Code · Antigravity · OpenCode · Devin · Cursor · Cline · Kimi Code · GitHub Copilot · Mistral Vibe · Hermes —— 每行可填名称和 path（留空则由它自己找），并且要在跑引擎的那台机器上装好该厂商的 CLI 并登录" },
+          { k: "更新 CLI", v: "装好的引擎卡片在程序自带更新命令时会有 **Update** 按钮，版本下面那一行写出跑的命令和结果 —— 见 [更新与修问题](docs:updating)" },
           { k: "账号", v: "属于那个程序。Aetox 只显示账号类型，不保存也看不到密钥" },
           { k: "共享 MCP", v: "打开 = 只在这一轮给那个程序 Aetox 的工具 · 关闭 = 它用自己的工具和自己的权限" },
           { k: "关掉或删除", v: "关掉 = 从引擎条里隐藏，并把正在用的聊天移回 Aetox · 删除 = 只删配置，不动程序也不动账号" },
-          { k: "自己加新驱动", v: "还不行 —— 不认识的驱动会被拒绝；能加的是现有四个驱动的更多配置" },
+          { k: "自己加新驱动", v: "还不行 —— 不认识的驱动会被拒绝；能加的是现有十个驱动的更多配置" },
         ] },
         { t: "note", kind: "warn", title: "让它跑在已经进了 git 的项目上", text: "一个可以随手丢掉的 diff 是最便宜的安全网。在还没进 git 的文件夹上，先选 **询问** 或 **仅不安全操作**，直到你放心这次运行。" },
       ],
@@ -272,6 +273,7 @@ export const docsZh: DocsDict = {
         { t: "h2", text: "做你自己的" },
         { t: "ul", items: [
           "代理的指令、技能和工具是按代理分开的 —— 一个可以很严格，另一个可以很快。",
+          "加座位之前先问：这一步是不是脚本 —— 每次做法一样、只有一个正确答案的活是一条命令，不是一个代理。座位留给命令答不了的事：读、判断、写；混合的活让代理选，脚本动手。",
           "你写的团队、技能或代理可以出售；见应用仓库里的许可证。",
         ] },
       ],
@@ -305,9 +307,14 @@ export const docsZh: DocsDict = {
           { k: "模型怎么用", v: "模型只看到架子上的名字，任务需要时才用 `skill_view` 打开 —— 五十个技能和五个一样贵" },
         ] },
         { t: "ul", items: [
-          "**随装带 47 个**，每一个都是普通的 `SKILL.md` —— 在应用里打开就能读完整份。",
+          "**随装带 54 个**，每一个都是普通的 `SKILL.md` —— 在应用里打开就能读完整份。",
           "你自己放的同名文件夹会替换随装的那个，调一个技能不必去改程序本身。",
           "可以只勾给需要的工位，或放进某个代理自己的 `skills\\` 目录 —— 税务规格就只有那个代理读得到，写幻灯片的人读不到。",
+        ] },
+        { t: "h2", text: "刚上架的两个技能" },
+        { t: "dl", items: [
+          { k: "`aetox-spec`", v: "要动多个文件或跨多个会话的活，在第一个文件之前写成 `spec.md` + `tickets.md` —— `spec.md` 存完整的原话请求 · 可观察的 done · out of scope · 已定与未定 · 以及不许动的东西 · `tickets.md` 给每张票一个 outcome，加上 touches/proof/blocked by —— 没有 proof 的票是 spike 或还没准备好，不是票 · 计划卡的步骤就是按顺序的票" },
+          { k: "`aetox-deep-research`", v: "需要权衡多个来源的问题：先划范围再搜，拆成 3–5 个互不重叠的子问题，发成各有搜索预算的并行任务，逐条到原始出处核对主张，把仍未定的事写在报告末尾 —— 改编自 Google 的 deep-research 技能（Apache-2.0）" },
         ] },
         { t: "note", kind: "tip", title: "技能是量过的，不是猜的", text: "随 Aetox 发布的每个技能都在同一个模型上开着和关着各跑过一遍，没帮上忙的被拿掉了 —— 所以库里留下的都是有理由的。" },
         { t: "h2", text: "MCP：别人写的工具" },
@@ -501,7 +508,7 @@ export const docsZh: DocsDict = {
           ["**YouTube**", "频道、上传、封面、视频、播放列表和发布"],
           ["**n8n**", "查看、创建、修改 workflow，并启动你机器上的服务器"],
           ["**Windmill**", "查看 workspace 和 flow，修改 flow"],
-          ["**Telegram / Discord**", "不是代理的工具，而是聊天入口：机器人收消息，用配对码连上你"],
+          ["**Telegram / Discord**", "不是代理的工具，而是聊天入口：渠道里的聊天由助手回答，绑定的机器人也照样回答，`@name` 可以点名"],
         ] },
         { t: "dl", items: [
           { k: "token 在哪", v: "`%APPDATA%\\Aetox\\oauth.json`，用你的 Windows 账号加密 · `connections.json` 只存授权，没有 token" },
@@ -510,6 +517,14 @@ export const docsZh: DocsDict = {
           { k: "断开", v: "断开只删除账号，之前选的授权留到你下次连上" },
         ] },
         { t: "note", kind: "tip", title: "GitHub 有专属代理", text: "GitHub 的活交给 `github` 代理，它声明需要这个连接 —— 在代理页面开启，而不是助手页面。" },
+        { t: "h2", text: "机器人成了助手的底座 —— 不再有单独的房" },
+        { t: "p", text: "整套机器人界面被拿掉了，还在用的活搬到了助手这里：渠道、助手盯着的目标、时间表都在同一处 —— 没有单独的机器人房可开。" },
+        { t: "ul", items: [
+          "**渠道里的聊天** —— 没绑机器人的渠道由助手回答，和 v1.11.49 之前一样 · 绑了的机器人照样回答，聊天里用 `@name` 点名 · 助手自己的聊天不会被后来绑的第一个机器人接管",
+          "**时间表** —— 频率（每 N 分钟 · cron · 一次 · 每天在选定的星期和时刻）、最多跑几轮、结果怎么送（弹提醒，或安静地留在该任务自己的聊天里）、以及提醒发到哪（应用内 · Telegram · Discord · LINE）—— 每个任务跑在自己的聊天里，表单在 **Mission Control**",
+          "**目标** —— 助手用 `goal` 工具接长期目标（每 N 分钟检查一次，最少 15 分钟），它盯着的目标列在 **Mission Control**",
+          "**一条出路** —— 提醒和时间表的结果走同一条路，有历史，也可以一天汇总一次",
+        ] },
       ],
     },
     {
@@ -534,9 +549,9 @@ export const docsZh: DocsDict = {
     {
       slug: "remote",
       title: "远程引擎与手机",
-      sub: "把引擎跑在另一台机器上、这个窗口只当屏幕 —— 或用你已有的 Tailscale 把聊天带到手机。",
+      sub: "把引擎跑在另一台机器上、这个窗口只当屏幕 —— 或者用 Tailscale、同一个局域网或蓝牙把聊天带到手机。",
       metaTitle: "远程引擎与手机 — 文档",
-      metaDescription: "通过 ssh 把 Aetox 指到另一台机器上的引擎，并用 Tailscale 配对手机：需要什么、token 放在哪、手机能做什么。",
+      metaDescription: "通过 ssh 把 Aetox 指到另一台机器上的引擎，并用 Tailscale 或局域网配对手机：需要什么、token 放在哪、手机能做什么。",
       blocks: [
         { t: "h2", text: "引擎在另一台机器上" },
         { t: "p", text: "Aetox 本来就把屏幕和引擎分开，所以 设置 › **远程机器** 能让这个窗口连到别处运行的引擎：活在那里干，这个窗口只负责显示。" },
@@ -546,8 +561,12 @@ export const docsZh: DocsDict = {
           { k: "token", v: "加密存在 `%APPDATA%\\Aetox\\screen.json` —— 拿到它的人可以指挥一个能在那台主机上跑 shell 的引擎，所以这个文件不要乱拷" },
         ] },
         { t: "h2", text: "手机" },
-        { t: "p", text: "**设置 › 手机** 把手机和 PC 上开着的 Aetox 配对：机器上要装好并登录 Tailscale，并打开 HTTPS —— 按一下 Aetox 自己把 Serve 设好，监听 7318。" },
+        { t: "p", text: "**设置 › 手机** 通过下面任意一条路把手机和 PC 上开着的 Aetox 配起来：**Tailscale** 从哪里都能用 · **同一个局域网** 用和 PC 相同的 Wi-Fi、完全不需要 Tailscale · **蓝牙** 在手机已经和这台 PC 配对之后可用 —— 每条路都监听 7318。" },
+        { t: "h2", text: "已注册的连接" },
+        { t: "p", text: "**Registered connections** 卡片留着每一条设过的路，各自的地址和密钥都记着 —— 切换不需要重新扫 QR。正在用的那条标着 **In use**，其余各有 **Use this way** 和删除按钮，**Register another way** 可以先把下一条备好。" },
         { t: "ul", items: [
+          "局域网不需要 Tailscale：应用只凭扫到的 QR 里的 key 信任这台 PC 的证书；第一次 Windows 防火墙会问，选允许在专用网络上",
+          "换走再换回来，原来那条的地址和密钥还在，配过的手机不用重新扫 QR",
           "配对是一个一次性二维码，三分钟过期，之后要确认手机上显示的配对码",
           "权限按设备分开：新聊天 · 已有聊天 · 所有聊天 · 记忆与技能 —— 随时可以撤销",
           "Android 应用只是一个壳，画面来自 PC —— 手机上既没有引擎也没有数据库，所以新功能跟着 Windows 一起到手机",
@@ -568,6 +587,14 @@ export const docsZh: DocsDict = {
           { title: "下载", text: "只在你按下卡片上的按钮时。" },
           { title: "校验", text: "文件的签名和哈希在允许运行之前先被检查。" },
           { title: "重启", text: "**重启以更新** 会关掉应用、装上更新再打开。安装程序会向 Windows 请求一次权限。" },
+        ] },
+        { t: "h2", text: "在应用里更新引擎的 CLI" },
+        { t: "p", text: "外部引擎在应用里就能更新，不用自己开终端 —— **External Adapters** 页上，引擎卡片在程序已安装、并且它自己带更新命令时就有 **Update** 按钮，不必等“有新版本”的标记。" },
+        { t: "ul", items: [
+          "跑的时候，版本下面那一行写出跑的什么命令 —— `Updating · opencode upgrade`",
+          "结束会说结果 —— `Updated 2.2.7 → 2.4.0`，或者仍然是原来的版本",
+          "失败时给出程序自己的最后一段消息，不只是“失败”",
+          "有更新命令的：Claude Code · Mistral Vibe · OpenCode · Antigravity · Devin · Hermes —— Cursor、Cline、Kimi 和 Copilot 没有，厂商文档没有写，卡片就指向安装页",
         ] },
         { t: "h2", text: "如果更新没生效" },
         { t: "table", head: ["从哪里装的", "这样做"], rows: [

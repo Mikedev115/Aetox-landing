@@ -381,7 +381,7 @@ export const zh = {
     benchLabel: "安装后占用的磁盘，越短越好",
     aetoxType: "AI agent",
     cometType: "AI 助手",
-    foot: "约为 Claude Code 的 **1/2** · Cursor 的 **1/7** · VS Code 的 **1/9**（按整数说）。当然类别不同：CLI 没有窗口，IDE 是另一种活用的工具；公平的比法是各自在你这样的机器上占多少盘。对手测于 2026 年 7 月 27 日，Aetox 测于 2026 年 10 月 26 日，v1.10.17，两个文件都算。方法在 [BENCHMARK.md](https://github.com/Mikedev115/Aetox/blob/main/docs/reports/BENCHMARK.md)。测试数量和运行数字沿用 README 里的日期。",
+    foot: "约为 Claude Code 的 **1/2** · Cursor 的 **1/7** · VS Code 的 **1/9**（按整数说）。当然类别不同：CLI 没有窗口，IDE 是另一种活用的工具；公平的比法是各自在你这样的机器上占多少盘。对手测于 2026 年 7 月 27 日，Aetox 测于 2026 年 12 月 4 日，v1.11.50，两个文件都算。方法在 [BENCHMARK.md](https://github.com/Mikedev115/Aetox/blob/main/docs/reports/BENCHMARK.md)。测试数量和运行数字沿用 README 里的日期。",
     kpis: [
       { unit: "MB", k: "占你机器上的磁盘", s: "两个文件 · 安装包 {INSTALLER_MB} MB" },
       { unit: "项", k: "每次发布前都通过", s: "Go {TESTS_GO} · UI {TESTS_UI}" },

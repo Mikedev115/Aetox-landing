@@ -93,7 +93,7 @@ export const docsEn: DocsDict = {
         { t: "ul", items: [
           "**Windows 10+, 64-bit** — or **Linux, 64-bit, in beta**: Ubuntu 22.04+ or Debian 12+. macOS is still a port in progress; [PLATFORM-SUPPORT.md](https://github.com/Mikedev115/Aetox-Harness/blob/main/PLATFORM-SUPPORT.md) says exactly how far each one is.",
           "**A model to talk to** — an account, an API key, or LM Studio / Ollama on the same machine. Nothing else is required to start.",
-          "**Disk** — the installer is about 49 MB; the app keeps its chats, its database and its logs under your Windows profile.",
+          "**Disk** — the Windows installer is 48.78 MiB · the Store MSIX 49.45 MiB · once installed, `aetox.exe` is 72.10 MiB and `aetox-engine.exe` 50.89 MiB; chats, the database and logs stay under your Windows profile.",
         ] },
         { t: "note", kind: "tip", title: "Linux is in beta: what it does not have yet", text: "The everyday work is finished — chat, sessions, MCP, skills, files, the terminal and the browser tab. Computer use, read-aloud, meeting recording, the second window, the desktop companion and the clipboard file list are Windows-only for now. Everything else — chat, sessions, MCP, skills, files, the terminal and the browser tab — runs on Linux, and [PLATFORM-SUPPORT.md](https://github.com/Mikedev115/Aetox-Harness/blob/main/PLATFORM-SUPPORT.md) keeps that list current." },
         { t: "h2", text: "Where it keeps things" },
@@ -237,11 +237,12 @@ export const docsEn: DocsDict = {
         { t: "p", text: "The code desk runs on Aetox's own engine by default. If this machine already has an agent program installed and signed in, Aetox can be its window instead — the bubble, the tool timeline, the Stop button and the transcript stay Aetox's, and the loop belongs to that program." },
         { t: "dl", items: [
           { k: "Where", v: "In a code chat, open the engine picker and choose **External Adapters** — it opens as a full page" },
-          { k: "Drivers that exist", v: "Claude Code · Antigravity · OpenCode · Devin — each row takes a name and a path (empty means it finds the program itself), and the vendor's CLI must be installed and signed in on the machine that runs the engine" },
+          { k: "Drivers that exist", v: "Claude Code · Antigravity · OpenCode · Devin · Cursor · Cline · Kimi Code · GitHub Copilot · Mistral Vibe · Hermes — each row takes a name and a path (empty means it finds the program itself), and the vendor's CLI must be installed and signed in on the machine that runs the engine" },
+          { k: "Updating the CLI", v: "an installed engine's card carries an **Update** button when that program has an update command of its own, and the row under the version names the command it ran and what came back — see [Updating and fixing](docs:updating)" },
           { k: "The account", v: "Belongs to that program. Aetox shows only the kind of account; it neither stores nor sees the key" },
           { k: "Share MCP", v: "On gives that program Aetox's tools for that turn only · off leaves it with its own tools and its own permissions" },
           { k: "Switching off or deleting", v: "Off hides it from the engine strip and moves the chats using it back to Aetox · delete removes the profile only, never the program or its account" },
-          { k: "A new driver", v: "Not yet — an unknown driver is refused; what you can add is more profiles of the four that exist" },
+          { k: "A new driver", v: "Not yet — an unknown driver is refused; what you can add is more profiles of the ten that exist" },
         ] },
         { t: "note", kind: "warn", title: "Give it a project that is in git", text: "A diff you can throw away is the cheapest safety net there is. On a folder that is not in git, choose **Ask** or **Unsafe only** until you trust the run." },
       ],
@@ -274,6 +275,7 @@ export const docsEn: DocsDict = {
         { t: "h2", text: "Building your own" },
         { t: "ul", items: [
           "An agent's instructions, skills and tools are per agent — one can be strict and one can be quick.",
+          "Before adding a seat, ask whether the step is a script: work that runs the same way every time with one right answer is a command, not an agent. A seat is for what a command cannot answer — reading, judging, writing — and a mixed step has the agent choose and the script act.",
           "Selling a team, a skill or an agent you wrote is allowed; see the licence in the app repository.",
         ] },
       ],
@@ -307,9 +309,14 @@ export const docsEn: DocsDict = {
           { k: "How it is used", v: "The model sees the names on the shelf and opens one with `skill_view` only when the job needs it — fifty skills cost what five cost" },
         ] },
         { t: "ul", items: [
-          "**47 ship with it**, and every one is a plain `SKILL.md` — open it in the app and read the whole thing.",
+          "**54 ship with it**, and every one is a plain `SKILL.md` — open it in the app and read the whole thing.",
           "A folder of yours with the same name replaces a shipped skill, so tuning one never means editing the program.",
           "A skill can be ticked onto the desks that need it, or kept in one agent's own `skills\\` folder — the tax-invoice spec is then read by that agent and not by the deck writer.",
+        ] },
+        { t: "h2", text: "Just landed on the shelf" },
+        { t: "dl", items: [
+          { k: "`aetox-spec`", v: "a change that touches several files or several sessions becomes `spec.md` + `tickets.md` before the first file — `spec.md` holds the ask in full · done as something observable · out of scope · what is decided and what is still open · and what must not move · `tickets.md` gives each ticket an outcome with touches/proof/blocked by — a ticket with no proof is a spike or not ready, not a ticket · the plan card's steps are the tickets in order" },
+          { k: "`aetox-deep-research`", v: "a question that needs several sources weighed: scope it before searching, split it into three to five sub-questions that do not overlap, run them as parallel jobs with a search budget each, check every claim at its source, and leave what is unsettled at the end of the report — adapted from Google's deep-research skill (Apache-2.0)" },
         ] },
         { t: "note", kind: "tip", title: "A skill is measured, not assumed", text: "Every skill shipped with Aetox was run on the same model with it on and off. Ones that did not help were taken out — so a skill in the library is there because it earned the place." },
         { t: "h2", text: "MCP: tools someone else wrote" },
@@ -503,7 +510,7 @@ export const docsEn: DocsDict = {
           ["**YouTube**", "the channel, uploads, thumbnails, clips, playlists and publishing"],
           ["**n8n**", "look at, create and edit workflows, and start the server on your own machine"],
           ["**Windmill**", "look at workspaces and flows, and edit a flow"],
-          ["**Telegram / Discord**", "not agent tools but chat doors: a bot listens for messages and a pairing code links it to you"],
+          ["**Telegram / Discord**", "not agent tools but chat doors: a chat on a channel answers with the assistant, and a bound bot still answers — `@name` picks one"],
         ] },
         { t: "dl", items: [
           { k: "Where the token is", v: "`%APPDATA%\\Aetox\\oauth.json`, encrypted with your Windows account · `connections.json` holds only the placement, never a token" },
@@ -512,6 +519,14 @@ export const docsEn: DocsDict = {
           { k: "Disconnecting", v: "removes the account; the placement you chose stays for when you connect again" },
         ] },
         { t: "note", kind: "tip", title: "GitHub has an agent of its own", text: "GitHub work goes to the `github` agent, which declares that it needs this connection — switch it on from the agent's page, not the assistant's." },
+        { t: "h2", text: "The bot is the assistant's base — there is no separate room" },
+        { t: "p", text: "The whole bot screen is gone and the work still in use moved in with the assistant: channels, the goals the assistant keeps and the schedules live in one place — there is no separate bot room to open." },
+        { t: "ul", items: [
+          "**A chat on a channel** — a channel with no bot bound answers with the assistant, as before v1.11.49 · a bound bot still answers, and `@name` picks one in a chat · an assistant chat is never handed to the first bot bound later",
+          "**Schedules** — frequency (every N minutes · cron · once · daily on chosen days at a time), a maximum number of runs, delivery (a notice, or kept quietly in the job's own chat) and where it reports (in the app · Telegram · Discord · LINE) — each job runs in a chat of its own, and the form is in **Mission Control**",
+          "**Goals** — the assistant takes a long-running goal with the `goal` tool (checked every N minutes, 15 at the lowest), and the goals it keeps are listed in **Mission Control**",
+          "**One way out** — reminders and schedule results leave the same way, with a history, and can come as one digest a day",
+        ] },
       ],
     },
     {
@@ -536,9 +551,9 @@ export const docsEn: DocsDict = {
     {
       slug: "remote",
       title: "A remote engine and the phone",
-      sub: "Run the engine on another machine and use this window as its screen — or carry the chat on the phone through the Tailscale you already have.",
+      sub: "Run the engine on another machine and use this window as its screen — or carry the chat on the phone over Tailscale, the local network, or Bluetooth.",
       metaTitle: "A remote engine and the phone — docs",
-      metaDescription: "Point Aetox at an engine on another machine over ssh, and pair a phone over Tailscale: what is needed, where the token lives, and what the phone can do.",
+      metaDescription: "Point Aetox at an engine on another machine over ssh, and pair a phone over Tailscale or the local network: what is needed, where the token lives, and what the phone can do.",
       blocks: [
         { t: "h2", text: "The engine on another machine" },
         { t: "p", text: "Aetox already keeps its screen and its engine apart, so Settings › **Remote machines** points this window at an engine running somewhere else: the work happens there, and this window shows it." },
@@ -548,8 +563,12 @@ export const docsEn: DocsDict = {
           { k: "The token", v: "kept encrypted in `%APPDATA%\\Aetox\\screen.json` — whoever holds it can command an engine that runs shell on that host, which is why this file should not be copied around" },
         ] },
         { t: "h2", text: "The phone" },
-        { t: "p", text: "**Settings › Phone** pairs a phone with the Aetox open on your PC: Tailscale has to be installed and signed in, and HTTPS turned on — one press and Aetox sets Serve up itself, listening on port 7318." },
+        { t: "p", text: "**Settings › Phone** pairs a phone with the Aetox open on your PC through one of the ways in: **Tailscale** works from anywhere · **the local network** is the same Wi-Fi as the PC, with no Tailscale at all · **Bluetooth** works once the phone is paired with this PC — every way listens on port 7318." },
+        { t: "h2", text: "Registered connections" },
+        { t: "p", text: "The **Registered connections** card keeps every way you have set up, with its own address and key — so switching needs no new QR scan. The way in use is marked **In use**; the others carry **Use this way** and a remove button, and **Register another way** sets the next one up ahead of time." },
         { t: "ul", items: [
+          "The local network needs no Tailscale: the app trusts this PC's certificate only from the key in the QR it scanned, and the first time Windows Firewall asks, allow it on private networks",
+          "Switch away and back and the old way's address and key are still there, so a paired phone needs no new QR",
           "Pairing is one QR code, single use, expiring in three minutes, then a code shown on the phone has to be confirmed",
           "Permissions are per device: new chats · existing chats · every chat · memory and skills — and they can be revoked at any time",
           "The Android app is a shell that loads the screen from the PC — there is no engine and no database on the phone, which is why a new feature reaches the phone with Windows",
@@ -570,6 +589,14 @@ export const docsEn: DocsDict = {
           { title: "It downloads", text: "Only when you press the button on the card." },
           { title: "It verifies", text: "The file's signature and hash are checked before it is allowed to run." },
           { title: "You restart", text: "**Restart to update** closes the app, applies the update and opens it again. The installer asks Windows for permission once." },
+        ] },
+        { t: "h2", text: "Updating an engine's CLI from inside the app" },
+        { t: "p", text: "An external engine updates from inside the app, with no terminal of your own: the engine's card on the **External Adapters** page carries an **Update** button whenever the program is installed and has an update command of its own — it does not wait for a newer-version badge." },
+        { t: "ul", items: [
+          "While it runs, the row under the version names the command — `Updating · opencode upgrade`",
+          "When it ends it says what happened — `Updated 2.2.7 → 2.4.0`, or that the version is unchanged",
+          "When it fails it shows the program's last message, not just a failure",
+          "With a command: Claude Code · Mistral Vibe · OpenCode · Antigravity · Devin · Hermes — Cursor, Cline, Kimi and Copilot have none, since their vendors' docs do not name one, so the card points at the install page",
         ] },
         { t: "h2", text: "If the update does not take" },
         { t: "table", head: ["Installed from", "Do this"], rows: [
