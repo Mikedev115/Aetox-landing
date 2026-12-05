@@ -10,12 +10,12 @@ export type Supporter =
       supportedOn?: string;
     };
 
-// Add confirmed contributions here. The total on the supporters page is derived
-// from this list, while supporter names are shown without individual amounts.
+// Add confirmed contributions here, newest first. The page derives its total
+// from this list and prints each name with that supporter's own amount.
 export const SUPPORTERS: readonly Supporter[] = [
   {
-    name: "ทวีศักดิ์ อยู่****",
-    amount: 1000,
+    name: "ทวีศักดิ์ วนั****",
+    amount: 51000,
     supportedOn: "2026-11-18",
   },
   {
