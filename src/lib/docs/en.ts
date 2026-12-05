@@ -162,6 +162,7 @@ export const docsEn: DocsDict = {
         { t: "note", kind: "tip", title: "The list is not a hard limit", text: "A model name the table has never heard of is sent to the provider to decide, not refused here. If the provider accepts it, Aetox uses it." },
         { t: "h2", text: "Local models are first-class" },
         { t: "p", text: "LM Studio and Ollama get the same tools a frontier model gets: files, terminal, browser, tests. Point Aetox at the server's address and pick the model — nothing is uploaded, and it keeps working with the network off." },
+        { t: "p", text: "Local models that can think get their own **thinking level**: `off` · `low` · `medium` · `high`, starting at `high`. The control appears only on a model whose Ollama `/api/show` says it can think, so a model that cannot has no decoy button. `off` sends `think:false`; `low`, `medium` and `high` go as the level's name; leaving no level chosen sends no field at all." },
         { t: "p", text: "For pictures, point Aetox at **ComfyUI** or **Stable Diffusion WebUI** (Forge Neo, Forge or A1111) and it draws on your own GPU, FLUX.2 klein included. Nothing it draws leaves your machine." },
         { t: "h2", text: "Switching later" },
         { t: "ul", items: [
@@ -269,6 +270,15 @@ export const docsEn: DocsDict = {
           { title: "Say the job", text: "*\"Cocoa launch: a shop post and a 15-second clip.\"*" },
           { title: "Watch the hand-offs", text: "Writer drafts, editor reviews, video renders — each row says who has it now." },
           { title: "Approve what goes out", text: "The post waits at your desk before it goes anywhere." },
+        ] },
+        { t: "h2", text: "Talk circles — when chats write to each other" },
+        { t: "p", text: "Aetox's chats write to each other: one agent asks another, or hands work to a helper. Each of those messages used to land only as a card in the receiving chat, so the exchange itself had nowhere to be seen. **Talk circles** groups the chats that wrote to each other — directly, or through a third chat — into one circle and shows the whole thing in one place. It reads what is already stored; nothing new is kept." },
+        { t: "dl", items: [
+          { k: "Opening it", v: "The **⇄** button beside 🔔 in the sidebar head turns the left rail into the circle list: the chat that started the circle, its time, the number of chats and messages, an **n open** chip while a question has no answer, grouped by month. Press it again, or go back, and the chat list returns" },
+          { k: "The circle page", v: "Read only. Pick **30 days · 90 days · All** (30 is the default). A line graph shows which chat talked to which — a thicker line means more messages; press a dot or a line to filter. Under it sits every message, tagged **Arrived mid-turn** or **No answer yet**, with an **Open in chat** button that goes to that very card" },
+          { k: "The switch", v: "**Include work handed to helpers** is off by default; turn it on to see the `task` calls the circle's chats made to helpers" },
+          { k: "On the chat header", v: "A chat that sits in a circle carries a **Talk circle · n chats** chip on the top bar" },
+          { k: "Limits", v: "A circle is worked out from chats in the same project and never crosses projects · at most 60 circles at once, 1,200 characters per message · a message recorded twice counts once" },
         ] },
         { t: "h2", text: "What it costs" },
         { t: "p", text: "Every agent runs on the model you connected, so a team spends more tokens than one agent — and the screen says which agent spent them. Start with a team on a cheap model and move the important seat to a better one." },
