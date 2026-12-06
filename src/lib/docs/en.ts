@@ -281,7 +281,12 @@ export const docsEn: DocsDict = {
           { k: "Limits", v: "A circle is worked out from chats in the same project and never crosses projects · at most 60 circles at once, 1,200 characters per message · a message recorded twice counts once" },
         ] },
         { t: "h2", text: "What it costs" },
-        { t: "p", text: "Every agent runs on the model you connected, so a team spends more tokens than one agent — and the screen says which agent spent them. Start with a team on a cheap model and move the important seat to a better one." },
+        { t: "p", text: "Every agent runs on the model you connected, so a team spends more tokens than one agent. Start with a team on a cheap model and move the important seat to a better one. The chat's own numbers are on the **Usage** tab." },
+        { t: "dl", items: [
+          { k: "The numbers", v: "Four figures in one bar — cost · input · output · cache hit % for the whole chat" },
+          { k: "The rows", v: "One row per worker: the **main** one first, then each agent and helper under the one that hired it, the most expensive first · a bar under the row splits it per job, and pressing a job opens it · when everyone ran on one model it is named once above the list instead of on every row" },
+          { k: "The job page", v: "The title reads as a description of the work, not `task_2` · every round drawn as a bar in real time · the costliest rounds and their reason — shown only when a round has a price · time the model spent answering against time waiting on tools · the tools the job called, with the reason each failure gave · back returns you to where you were" },
+        ] },
         { t: "h2", text: "Building your own" },
         { t: "ul", items: [
           "An agent's instructions, skills and tools are per agent — one can be strict and one can be quick.",
