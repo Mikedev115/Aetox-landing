@@ -112,7 +112,7 @@
         <video
           bind:this={video}
           src={asset(`company-${assetLang(lang)}.mp4`)}
-          poster={armed ? asset(`company-${assetLang(lang)}.jpg`) : undefined}
+          poster={armed ? asset(`company-${assetLang(lang)}.webp`) : undefined}
           width={PIC.w}
           height={PIC.h}
           aria-label={t.alt}

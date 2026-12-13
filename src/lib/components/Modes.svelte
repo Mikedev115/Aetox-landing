@@ -4,7 +4,7 @@
   import { asset, assetLang } from "#lib/site.ts";
 
   // One loop per mode, in the order of t.items: `mode-<name>-<lang>.mp4` with a
-  // PNG poster of its last frame, 1148×718 — the 574 px stage at 2x, 16:10.
+  // WebP poster of its last frame, 1148×718 — the 574 px stage at 2x, 16:10.
   const LOOPS = ["assist", "code"];
 </script>
 
@@ -110,7 +110,7 @@
               class="layer"
               class:on={i === active}
               src={asset(`mode-${name}-${assetLang(lang)}.mp4`)}
-              poster={i === active ? asset(`mode-${name}-${assetLang(lang)}.png`) : undefined}
+              poster={i === active ? asset(`mode-${name}-${assetLang(lang)}.webp`) : undefined}
               width="1148"
               height="718"
               aria-label={t.items[i].alt}

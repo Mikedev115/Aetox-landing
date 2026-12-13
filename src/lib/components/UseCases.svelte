@@ -3,7 +3,7 @@
   import { asset, assetLang, pagePath } from "#lib/site.ts";
 
   // One picture per card, in the order of t.cards: `name` is the file pair in
-  // public/assets (`<name>-th.png` / `<name>-en.png`, 748×542 — the card's
+  // public/assets (`<name>-th.webp` / `<name>-en.webp`, 748×542 — the card's
   // 374×271 window at 2x, already cropped to the one panel the card is about).
   // A card still waiting for its capture names its slot in the shot plan
   // instead. The research card has no picture: it shows the numbers from the run
@@ -86,7 +86,7 @@
     <article class="ucard">
       <div class="txt"><h3>{c.title}</h3><p>{c.body}</p></div>
       {#if pic && "name" in pic}
-        <div class="pic"><Frame shot={{ src: asset(`${pic.name}-${assetLang(lang)}.png`), width: 748, height: 542, alt: c.alt }} /></div>
+        <div class="pic"><Frame shot={{ src: asset(`${pic.name}-${assetLang(lang)}.webp`), width: 748, height: 542, alt: c.alt }} /></div>
       {:else if pic}
         <div class="pic"><Frame><Slot id={pic.slot} /></Frame></div>
       {:else}

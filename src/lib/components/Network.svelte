@@ -1,7 +1,5 @@
 <script lang="ts" module>
   import type { Dict } from "#lib/i18n/index.ts";
-  import { SPRITE } from "#lib/components/icons/sprite.ts";
-
   // The statement between the hero and the modes: one sentence in the middle
   // of a field of nodes — every model, editor and runtime Aetox connects to,
   // drawn from the same sprite the provider list uses, joined by thin lines
@@ -36,11 +34,10 @@
 
   type Node = { x: number; y: number; z: number; vx: number; vy: number; img?: HTMLImageElement; color?: string; size: number; text?: string; kind?: Kind };
 
-  /** Each mark as an <img> the canvas can draw, coloured, built from the sprite string. */
+  /** Each mark as an <img> the canvas can draw, coloured, cut from the sprite in src/app.html. */
   function loadMarks(): { img: HTMLImageElement; color: string }[] {
-    const doc = new DOMParser().parseFromString(`<svg xmlns="http://www.w3.org/2000/svg">${SPRITE}</svg>`, "image/svg+xml");
     return MARKS.flatMap(([id, color]) => {
-      const sym = doc.getElementById(`lg-${id}`);
+      const sym = document.getElementById(`lg-${id}`);
       if (!sym) return [];
       const vb = sym.getAttribute("viewBox") ?? "0 0 24 24";
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" width="64" height="64" fill="${color}" color="${color}">${sym.innerHTML}</svg>`;

@@ -78,10 +78,10 @@ CTA ท้ายหน้าไม่มีภาพ · การ์ด "คว�
 | ไฟล์ | ที่วาง | วาดที่ (CSS px) | ไฟล์ |
 |---|---|---|---|
 | `hero-*.mp4` + `.webp` (poster) | Hero หน้าแรก | 1008 × 599 | 2016 × 1198 วิดีโอวน ~20 วิ |
-| `mode-assist/code/team-*.mp4` + `.png` | 3 โหมด (เล่นเฉพาะแท็บที่เลือก) | 574 × 359 | 1148 × 718 วิดีโอวน ~13 วิ |
-| `uc-*-*.png` | การ์ดใน carousel / `/features/` | 374 × 271 | 748 × 542 |
-| `company-*.mp4` + `.png` + `.json` | section "บริษัท AI ของคุณ" (ห้องบริษัท 3D, กล้องนิ่ง แพน/ซูมด้วย CSS) | 1008 × 599 | 2016 × 1198 วิดีโอวน ~21 วิ · `.json` = ตำแหน่ง px บน poster ของเอเจนต์ โต๊ะ และโฮโลแกรม สำหรับวางป้าย |
-| `cut-*.mp4` + `.png` | section "สร้างและตัดวิดีโอ" (ห้องตัดต่อข้างแชท, `src/lib/components/VideoCut.svelte`) | 574 × 359 | 1148 × 718 วิดีโอวน ~12 วิ |
+| `mode-assist/code/team-*.mp4` + `.webp` | 3 โหมด (เล่นเฉพาะแท็บที่เลือก) | 574 × 359 | 1148 × 718 วิดีโอวน ~13 วิ |
+| `uc-*-*.webp` | การ์ดใน carousel / `/features/` | 374 × 271 | 748 × 542 |
+| `company-*.mp4` + `.webp` + `.json` | section "บริษัท AI ของคุณ" (ห้องบริษัท 3D, กล้องนิ่ง แพน/ซูมด้วย CSS) | 1008 × 599 | 2016 × 1198 วิดีโอวน ~21 วิ · `.json` = ตำแหน่ง px บน poster ของเอเจนต์ โต๊ะ และโฮโลแกรม สำหรับวางป้าย |
+| `cut-*.mp4` + `.webp` | section "สร้างและตัดวิดีโอ" (ห้องตัดต่อข้างแชท, `src/lib/components/VideoCut.svelte`) | 574 × 359 | 1148 × 718 วิดีโอวน ~12 วิ |
 
 วิดีโอเข้ารหัส H.264 ~1.5 Mbit/s (ไฟล์ละ 1–2 MB) เล่นเองแบบปิดเสียง และหยุดอยู่ที่ poster เมื่อ `prefers-reduced-motion`
 — `src/lib/components/ui/Frame.svelte` รับ `shot.video` · `src/lib/components/Modes.svelte` สลับวิดีโอตามแท็บ
@@ -105,11 +105,12 @@ sh landing/cli/shoot.sh 64 21 && node landing/cli/shoot-term.mjs 64 21   # ก�
 ไม่งั้นหน้าเว็บจะยังใช้ภาพเก่า:
 
 ```bash
-ffmpeg -i static/assets/hero-en.png -c:v libwebp -quality 90 -compression_level 6 static/assets/hero-en.webp   # และ hero-th
-ffmpeg -i static/assets/doc-th.png -vf scale=620:-1:flags=lanczos -c:v libwebp -quality 88 -compression_level 6 static/assets/doc-th.webp
+# ทุกโปสเตอร์/การ์ด: png → webp คุณภาพ 90 (company เป็น jpg, ใช้ -quality 78)
+for f in static/assets/*.png; do ffmpeg -i "$f" -c:v libwebp -quality 90 -compression_level 6 "${f%.png}.webp"; done
+for f in static/assets/company-*.jpg; do ffmpeg -i "$f" -c:v libwebp -quality 78 -compression_level 6 "${f%.jpg}.webp"; done
+# doc-* ย่อเป็น 620px ด้วย: ถูกวาดบนจอไม่เกิน 300px (คอลัมน์เดียวบนมือถือ) แต่ PNG จาก PDF กว้าง 1653px
+for f in static/assets/doc-*.png; do ffmpeg -i "$f" -vf scale=620:-1:flags=lanczos -c:v libwebp -quality 88 -compression_level 6 "${f%.png}.webp"; done
 ```
-
-`doc-*` ย่อเป็น 620px เพราะถูกวาดบนจอไม่เกิน 300px (คอลัมน์เดียวบนมือถือ) — PNG จาก PDF กว้าง 1653px กิน 903 KB
 
 คลิปทุกตัวโหลดเมื่อกรอบของมันเข้าใกล้จอ 600px (`Frame.svelte`) ไม่ได้โหลดตอนเปิดหน้า — หน้าแรกจึงไม่แบก 2.5 MB ตั้งแต่ยังไม่เห็นวิดีโอ
 

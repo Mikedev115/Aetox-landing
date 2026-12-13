@@ -2,14 +2,14 @@
   import "../app.css";
   import type { Snippet } from "svelte";
   import type { LayoutProps } from "./$types";
-  import BrandSprite from "#lib/components/icons/BrandSprite.svelte";
   import Header from "#lib/components/Header.svelte";
   import Footer from "#lib/components/Footer.svelte";
   import Lightbox from "#lib/components/dialogs/Lightbox.svelte";
   import ProviderDialog from "#lib/components/dialogs/ProviderDialog.svelte";
 
-  // The frame around every page of the site: sprite, dialogs, header, footer,
-  // and the <head> that the layout load built for this URL. A route decides
+  // The frame around every page of the site: dialogs, header, footer, and the
+  // <head> that the layout load built for this URL. (The icon sprite is not here:
+  // it lives in src/app.html, so it costs no client chunk.) A route decides
   // which sections go in the middle; the shell decides nothing about content,
   // only that the header knows which page it is on (so the nav marks it and the
   // language button lands on the same page in the other language).
@@ -45,7 +45,6 @@
   {/if}
 </svelte:head>
 
-<BrandSprite />
 <Header t={data.t.nav} lang={data.lang} page={data.page} version={data.version} {suffix} />
 <main class={mainClass}>
   {@render children?.()}
