@@ -110,14 +110,14 @@
               class="layer"
               class:on={i === active}
               src={asset(`mode-${name}-${assetLang(lang)}.mp4`)}
-              poster={asset(`mode-${name}-${assetLang(lang)}.png`)}
+              poster={i === active ? asset(`mode-${name}-${assetLang(lang)}.png`) : undefined}
               width="1148"
               height="718"
               aria-label={t.items[i].alt}
               muted
               loop
               playsinline
-              preload={i === 0 ? "auto" : "metadata"}></video>
+              preload="none"></video>
           {/each}
         </div>
       </div>

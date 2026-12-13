@@ -12,6 +12,11 @@
   // language — the pages do not change with the interface — so only the captions
   // and alts come from the dictionary. Files: public/assets/doc-th|doc-en|doc-zh
   // and sheet-quote.png.
+  //
+  // The three pages are drawn 300px wide at most (one column on a phone), so the
+  // WebP is 620px — 2x that — and not the 1653px the PDF prints at: the wide PNGs
+  // were 903 KB of first-load weight for 200px of screen and starved every image
+  // sharing the pipe.
   const PAGES = ["doc-th", "doc-en", "doc-zh"] as const;
 </script>
 
@@ -31,7 +36,7 @@
         <div class="docset-pages">
           {#each PAGES as name, i (name)}
             <figure>
-              <img src={asset(`${name}.png`)} alt={t.doc.alts[i]} width="1653" height="2339" loading="lazy" decoding="async" />
+              <img src={asset(`${name}.webp`)} alt={t.doc.alts[i]} width="620" height="877" loading="lazy" decoding="async" />
               <figcaption>{t.doc.captions[i]}</figcaption>
             </figure>
           {/each}

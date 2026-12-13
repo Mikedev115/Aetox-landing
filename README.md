@@ -77,7 +77,7 @@ CTA ท้ายหน้าไม่มีภาพ · การ์ด "คว�
 
 | ไฟล์ | ที่วาง | วาดที่ (CSS px) | ไฟล์ |
 |---|---|---|---|
-| `hero-*.mp4` + `.png` (poster) | Hero หน้าแรก | 1008 × 599 | 2016 × 1198 วิดีโอวน ~20 วิ |
+| `hero-*.mp4` + `.webp` (poster) | Hero หน้าแรก | 1008 × 599 | 2016 × 1198 วิดีโอวน ~20 วิ |
 | `mode-assist/code/team-*.mp4` + `.png` | 3 โหมด (เล่นเฉพาะแท็บที่เลือก) | 574 × 359 | 1148 × 718 วิดีโอวน ~13 วิ |
 | `uc-*-*.png` | การ์ดใน carousel / `/features/` | 374 × 271 | 748 × 542 |
 | `company-*.mp4` + `.png` + `.json` | section "บริษัท AI ของคุณ" (ห้องบริษัท 3D, กล้องนิ่ง แพน/ซูมด้วย CSS) | 1008 × 599 | 2016 × 1198 วิดีโอวน ~21 วิ · `.json` = ตำแหน่ง px บน poster ของเอเจนต์ โต๊ะ และโฮโลแกรม สำหรับวางป้าย |
@@ -100,6 +100,18 @@ sh landing/cli/shoot.sh 64 21 && node landing/cli/shoot-term.mjs 64 21   # ก�
 ```
 
 ไฟล์ออกที่ `output/shots/` แล้วก๊อปเข้า `static/assets/` ตามชื่อในตาราง บทของแต่ละช็อตอยู่ใน `promo/src/scenes/landing-*.ts`
+
+โปสเตอร์และภาพนิ่งที่หน้าเว็บใช้เป็น `.webp` ส่วน `.png` ที่ถ่ายได้เก็บไว้เป็นต้นฉบับ (ใหญ่กว่า 5–7 เท่า) ถ่ายใหม่แล้วต้องแปลงก่อนอัปขึ้นเว็บ
+ไม่งั้นหน้าเว็บจะยังใช้ภาพเก่า:
+
+```bash
+ffmpeg -i static/assets/hero-en.png -c:v libwebp -quality 90 -compression_level 6 static/assets/hero-en.webp   # และ hero-th
+ffmpeg -i static/assets/doc-th.png -vf scale=620:-1:flags=lanczos -c:v libwebp -quality 88 -compression_level 6 static/assets/doc-th.webp
+```
+
+`doc-*` ย่อเป็น 620px เพราะถูกวาดบนจอไม่เกิน 300px (คอลัมน์เดียวบนมือถือ) — PNG จาก PDF กว้าง 1653px กิน 903 KB
+
+คลิปทุกตัวโหลดเมื่อกรอบของมันเข้าใกล้จอ 600px (`Frame.svelte`) ไม่ได้โหลดตอนเปิดหน้า — หน้าแรกจึงไม่แบก 2.5 MB ตั้งแต่ยังไม่เห็นวิดีโอ
 
 **ห้องตัดต่อ** (`cut-*`) เปิดไฟล์ `.cut` ที่ engine จริงทำไว้ ไม่ได้เขียนมือ: `promo/tools/cutshot` (Go) เปิดทัวร์หน้าจอที่มีเสียงพากย์ด้วย `cutroom.Open`
 (ถอดเสียงด้วย whisper.cpp ในเครื่อง) แล้วส่ง ops ใน `tools/cutshot/ops/` ผ่าน journal ทีละชุด ฝั่งเอเจนก่อน ฝั่งคนทีหลัง

@@ -28,12 +28,35 @@
   let vid: HTMLVideoElement | undefined = $state(undefined);
   const cls = $derived(["frame", className].filter(Boolean).join(" "));
 
+  // A clip and its poster are the heaviest thing on a page that holds one
+  // (hero-en.mp4 1.9 MB + its still 0.6 MB — 91% of the home page's first load),
+  // and the frame sits screens below the fold. The address is handed to the
+  // element only once the frame is within 600px of the viewport (about what a
+  // scroll covers in half a second, so the still is there before the frame is
+  // seen), and the loop stops again when the frame leaves.
+  let armed = $state(false);
+  let inView = $state(false);
+
+  $effect(() => {
+    const el = vid;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([en]) => {
+        inView = en.isIntersecting;
+        if (en.isIntersecting) armed = true;
+      },
+      { rootMargin: "600px 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  });
+
   // a loop is motion: under reduced motion the poster frame stays still
   $effect(() => {
-    if (vid && matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      vid.pause();
-      vid.removeAttribute("autoplay");
-    }
+    const el = vid;
+    if (!el || !armed) return;
+    if (inView && !matchMedia("(prefers-reduced-motion: reduce)").matches) el.play().catch(() => {});
+    else el.pause();
   });
 </script>
 
@@ -45,16 +68,15 @@
   {#if shot?.video}
     <video
       bind:this={vid}
-      src={shot.video}
-      poster={shot.src}
+      src={armed ? shot.video : undefined}
+      poster={armed ? shot.src : undefined}
       width={shot.width}
       height={shot.height}
       aria-label={shot.alt}
       muted
       loop
       playsinline
-      autoplay
-      preload={shot.eager ? "auto" : "metadata"}></video>
+      preload="none"></video>
   {:else if shot}
     <img
       src={shot.src}

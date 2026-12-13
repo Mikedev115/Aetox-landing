@@ -37,6 +37,18 @@
   let stage: HTMLDivElement;
   let video: HTMLVideoElement;
 
+  // The still is 327 KB and the take 3.7 MB, for a section that starts below the
+  // first screen: the still is attached only once the stage is near the viewport.
+  // The clip's address is always there, but `preload="none"` means the address
+  // alone fetches nothing — the observer below starts it when it plays.
+  let armed = $state(false);
+  $effect(() => {
+    if (!stage) return;
+    const io = new IntersectionObserver(([en]) => { if (en.isIntersecting) armed = true; }, { rootMargin: "200px 0px" });
+    io.observe(stage);
+    return () => io.disconnect();
+  });
+
   $effect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let on = false,
@@ -100,7 +112,7 @@
         <video
           bind:this={video}
           src={asset(`company-${assetLang(lang)}.mp4`)}
-          poster={asset(`company-${assetLang(lang)}.jpg`)}
+          poster={armed ? asset(`company-${assetLang(lang)}.jpg`) : undefined}
           width={PIC.w}
           height={PIC.h}
           aria-label={t.alt}

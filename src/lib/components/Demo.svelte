@@ -19,7 +19,7 @@
       <Frame
         addr={t.frameAddr}
         shot={{
-          src: asset(`hero-${clip}.png`),
+          src: asset(`hero-${clip}.webp`),
           video: asset(`hero-${clip}.mp4`),
           alt: t.imgAlt,
           width: 2016,
