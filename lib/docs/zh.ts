@@ -88,7 +88,7 @@ export const docsZh: DocsDict = {
         { t: "ul", items: [
           "**Windows，64 位。** Linux 和 macOS 仍在移植中，[PLATFORM-SUPPORT.md](https://github.com/Mikedev115/Aetox-Harness/blob/main/PLATFORM-SUPPORT.md) 写明了各自进行到哪一步。",
           "**一个可以对话的模型** —— 账号、API 密钥，或同一台机器上的 LM Studio / Ollama。除此之外没有别的要求。",
-          "**磁盘空间** —— 安装包约 49 MB；应用把聊天、数据库和日志放在你的 Windows 用户目录下。",
+          "**磁盘空间** —— Windows 安装包 51.4 MiB · 装好之后 `aetox.exe` 78.26 MiB、`aetox-engine.exe` 53.08 MiB（两个文件合计 131.3 MiB）；聊天、数据库和日志放在你的 Windows 用户目录下。",
         ] },
         { t: "h2", text: "东西都放在哪" },
         { t: "dl", items: [
@@ -300,7 +300,7 @@ export const docsZh: DocsDict = {
           { k: "模型怎么用", v: "模型只看到架子上的名字，任务需要时才用 `skill_view` 打开 —— 五十个技能和五个一样贵" },
         ] },
         { t: "ul", items: [
-          "**随装带 47 个**，每一个都是普通的 `SKILL.md` —— 在应用里打开就能读完整份。",
+          "**随装带 61 个**，每一个都是普通的 `SKILL.md` —— 在应用里打开就能读完整份。",
           "你自己放的同名文件夹会替换随装的那个，调一个技能不必去改程序本身。",
           "可以只勾给需要的工位，或放进某个代理自己的 `skills\\` 目录 —— 税务规格就只有那个代理读得到，写幻灯片的人读不到。",
         ] },

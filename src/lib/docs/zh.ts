@@ -91,7 +91,7 @@ export const docsZh: DocsDict = {
         { t: "ul", items: [
           "**Windows 10 以上，64 位** —— 或 **Linux，64 位（beta）**：Ubuntu 22.04+ 或 Debian 12+。macOS 仍在移植中，[PLATFORM-SUPPORT.md](https://github.com/Mikedev115/Aetox-Harness/blob/main/PLATFORM-SUPPORT.md) 写明了各自进行到哪一步。",
           "**一个可以对话的模型** —— 账号、API 密钥，或同一台机器上的 LM Studio / Ollama。除此之外没有别的要求。",
-          "**磁盘空间** —— Windows 安装包 48.78 MiB · 商店的 MSIX 49.45 MiB · 装好之后 `aetox.exe` 72.10 MiB、`aetox-engine.exe` 50.89 MiB；聊天、数据库和日志放在你的 Windows 用户目录下。",
+          "**磁盘空间** —— Windows 安装包 51.4 MiB · 装好之后 `aetox.exe` 78.26 MiB、`aetox-engine.exe` 53.08 MiB（两个文件合计 131.3 MiB）；聊天、数据库和日志放在你的 Windows 用户目录下。",
         ] },
         { t: "note", kind: "tip", title: "Linux 是 beta：还缺什么", text: "日常的活已经完成 —— 聊天、会话、MCP、技能、文件、终端、浏览器标签。computer use、朗读、会议录音、第二窗口、桌面 companion、剪贴板文件列表目前只在 Windows 上。其余 —— 聊天、会话、MCP、技能、文件、终端和浏览器标签 —— 在 Linux 上都能用，[PLATFORM-SUPPORT.md](https://github.com/Mikedev115/Aetox-Harness/blob/main/PLATFORM-SUPPORT.md) 一直更新这份清单。" },
         { t: "h2", text: "东西都放在哪" },
@@ -322,14 +322,15 @@ export const docsZh: DocsDict = {
           { k: "模型怎么用", v: "模型只看到架子上的名字，任务需要时才用 `skill_view` 打开 —— 五十个技能和五个一样贵" },
         ] },
         { t: "ul", items: [
-          "**随装带 54 个**，每一个都是普通的 `SKILL.md` —— 在应用里打开就能读完整份。",
+          "**随装带 61 个**，每一个都是普通的 `SKILL.md` —— 在应用里打开就能读完整份。",
           "你自己放的同名文件夹会替换随装的那个，调一个技能不必去改程序本身。",
           "可以只勾给需要的工位，或放进某个代理自己的 `skills\\` 目录 —— 税务规格就只有那个代理读得到，写幻灯片的人读不到。",
         ] },
         { t: "h2", text: "刚上架的两个技能" },
+        { t: "p", text: "视频有三条路线 —— `aetox-video-motion`（Remotion，opt-in）· `aetox-video-3d`（Blender `bpy`）· `aetox-video-cinema`（image-to-video）—— 由 `aetox-film` 选路线，并在开工前过可行性检查" },
         { t: "dl", items: [
-          { k: "`aetox-spec`", v: "要动多个文件或跨多个会话的活，在第一个文件之前写成 `spec.md` + `tickets.md` —— `spec.md` 存完整的原话请求 · 可观察的 done · out of scope · 已定与未定 · 以及不许动的东西 · `tickets.md` 给每张票一个 outcome，加上 touches/proof/blocked by —— 没有 proof 的票是 spike 或还没准备好，不是票 · 计划卡的步骤就是按顺序的票" },
-          { k: "`aetox-deep-research`", v: "需要权衡多个来源的问题：先划范围再搜，拆成 3–5 个互不重叠的子问题，发成各有搜索预算的并行任务，逐条到原始出处核对主张，把仍未定的事写在报告末尾 —— 改编自 Google 的 deep-research 技能（Apache-2.0）" },
+          { k: "`aetox-video-3d`", v: "用无头 Blender（`bpy`）做 3D 视频：先检查引擎与 GPU，用 CC0 素材、AgX 光照、look-dev，输出 PNG sequence —— 风格化动物按 blockout-first 建模，先出四个角度的剪影再上材质和灯光" },
+          { k: "`aetox-video-cinema`", v: "image-to-video（I2V）电影：先检查供应商与 VRAM，锁定 bible，定 shot list，做 keyframe，逐镜头 per-shot QA" },
         ] },
         { t: "note", kind: "tip", title: "技能是量过的，不是猜的", text: "随 Aetox 发布的每个技能都在同一个模型上开着和关着各跑过一遍，没帮上忙的被拿掉了 —— 所以库里留下的都是有理由的。" },
         { t: "h2", text: "MCP：别人写的工具" },

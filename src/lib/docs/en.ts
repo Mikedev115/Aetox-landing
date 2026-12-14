@@ -93,7 +93,7 @@ export const docsEn: DocsDict = {
         { t: "ul", items: [
           "**Windows 10+, 64-bit** — or **Linux, 64-bit, in beta**: Ubuntu 22.04+ or Debian 12+. macOS is still a port in progress; [PLATFORM-SUPPORT.md](https://github.com/Mikedev115/Aetox-Harness/blob/main/PLATFORM-SUPPORT.md) says exactly how far each one is.",
           "**A model to talk to** — an account, an API key, or LM Studio / Ollama on the same machine. Nothing else is required to start.",
-          "**Disk** — the Windows installer is 48.78 MiB · the Store MSIX 49.45 MiB · once installed, `aetox.exe` is 72.10 MiB and `aetox-engine.exe` 50.89 MiB; chats, the database and logs stay under your Windows profile.",
+          "**Disk** — the Windows installer is 51.4 MiB · once installed, `aetox.exe` is 78.26 MiB and `aetox-engine.exe` 53.08 MiB (both files 131.3 MiB); chats, the database and logs stay under your Windows profile.",
         ] },
         { t: "note", kind: "tip", title: "Linux is in beta: what it does not have yet", text: "The everyday work is finished — chat, sessions, MCP, skills, files, the terminal and the browser tab. Computer use, read-aloud, meeting recording, the second window, the desktop companion and the clipboard file list are Windows-only for now. Everything else — chat, sessions, MCP, skills, files, the terminal and the browser tab — runs on Linux, and [PLATFORM-SUPPORT.md](https://github.com/Mikedev115/Aetox-Harness/blob/main/PLATFORM-SUPPORT.md) keeps that list current." },
         { t: "h2", text: "Where it keeps things" },
@@ -324,14 +324,15 @@ export const docsEn: DocsDict = {
           { k: "How it is used", v: "The model sees the names on the shelf and opens one with `skill_view` only when the job needs it — fifty skills cost what five cost" },
         ] },
         { t: "ul", items: [
-          "**54 ship with it**, and every one is a plain `SKILL.md` — open it in the app and read the whole thing.",
+          "**61 ship with it**, and every one is a plain `SKILL.md` — open it in the app and read the whole thing.",
           "A folder of yours with the same name replaces a shipped skill, so tuning one never means editing the program.",
           "A skill can be ticked onto the desks that need it, or kept in one agent's own `skills\\` folder — the tax-invoice spec is then read by that agent and not by the deck writer.",
         ] },
         { t: "h2", text: "Just landed on the shelf" },
+        { t: "p", text: "Video work runs on three tracks — `aetox-video-motion` (Remotion, opt-in) · `aetox-video-3d` (Blender `bpy`) · `aetox-video-cinema` (image-to-video) — with `aetox-film` choosing the track and a feasibility gate before the work starts" },
         { t: "dl", items: [
-          { k: "`aetox-spec`", v: "a change that touches several files or several sessions becomes `spec.md` + `tickets.md` before the first file — `spec.md` holds the ask in full · done as something observable · out of scope · what is decided and what is still open · and what must not move · `tickets.md` gives each ticket an outcome with touches/proof/blocked by — a ticket with no proof is a spike or not ready, not a ticket · the plan card's steps are the tickets in order" },
-          { k: "`aetox-deep-research`", v: "a question that needs several sources weighed: scope it before searching, split it into three to five sub-questions that do not overlap, run them as parallel jobs with a search budget each, check every claim at its source, and leave what is unsettled at the end of the report — adapted from Google's deep-research skill (Apache-2.0)" },
+          { k: "`aetox-video-3d`", v: "3D video with headless Blender (`bpy`): engine and GPU preflight, CC0 assets, AgX lighting, look-dev, a PNG sequence — and stylized creatures built blockout-first, with four-view silhouettes before any material or lighting" },
+          { k: "`aetox-video-cinema`", v: "Cinema by image-to-video (I2V): vendor and VRAM preflight, a locked bible, shot list, keyframes and per-shot QA" },
         ] },
         { t: "note", kind: "tip", title: "A skill is measured, not assumed", text: "Every skill shipped with Aetox was run on the same model with it on and off. Ones that did not help were taken out — so a skill in the library is there because it earned the place." },
         { t: "h2", text: "MCP: tools someone else wrote" },

@@ -90,7 +90,7 @@ export const docsEn: DocsDict = {
         { t: "ul", items: [
           "**Windows, 64-bit.** Linux and macOS are ports in progress and [PLATFORM-SUPPORT.md](https://github.com/Mikedev115/Aetox-Harness/blob/main/PLATFORM-SUPPORT.md) says exactly how far each one is.",
           "**A model to talk to** — an account, an API key, or LM Studio / Ollama on the same machine. Nothing else is required to start.",
-          "**Disk** — the installer is about 49 MB; the app keeps its chats, its database and its logs under your Windows profile.",
+          "**Disk** — the Windows installer is 51.4 MiB · once installed, `aetox.exe` is 78.26 MiB and `aetox-engine.exe` 53.08 MiB (both files 131.3 MiB); chats, the database and logs stay under your Windows profile.",
         ] },
         { t: "h2", text: "Where it keeps things" },
         { t: "dl", items: [
@@ -302,7 +302,7 @@ export const docsEn: DocsDict = {
           { k: "How it is used", v: "The model sees the names on the shelf and opens one with `skill_view` only when the job needs it — fifty skills cost what five cost" },
         ] },
         { t: "ul", items: [
-          "**47 ship with it**, and every one is a plain `SKILL.md` — open it in the app and read the whole thing.",
+          "**61 ship with it**, and every one is a plain `SKILL.md` — open it in the app and read the whole thing.",
           "A folder of yours with the same name replaces a shipped skill, so tuning one never means editing the program.",
           "A skill can be ticked onto the desks that need it, or kept in one agent's own `skills\\` folder — the tax-invoice spec is then read by that agent and not by the deck writer.",
         ] },
