@@ -13,6 +13,7 @@
   let q = $state("");
   let active = $state(0);
   let input: HTMLInputElement | undefined = $state();
+  let ref: HTMLDialogElement;
 
   const results = $derived.by(() => {
     const term = q.trim().toLowerCase();
@@ -33,24 +34,30 @@
     }
   }
 
-  // ⌘K anywhere on the page opens it, Escape closes it.
+  // ⌘K anywhere on the page toggles it; the dialog handles Escape and backdrop.
   $effect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         open = !open;
-      } else if (e.key === "Escape") {
-        open = false;
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   });
 
+  // A native <dialog> is shown modally so it lives in the top layer: the docs
+  // sidebar is sticky, which makes a stacking context a z-indexed overlay inside
+  // it could never escape, and the cards under it painted over the palette.
   // Opening starts from an empty box with the first hit marked, and the page
   // behind it does not scroll while it is open.
   $effect(() => {
-    if (!open) return;
+    if (!ref) return;
+    if (!open) {
+      if (ref.open) ref.close();
+      return;
+    }
+    if (!ref.open) ref.showModal();
     q = "";
     active = 0;
     input?.focus();
@@ -71,37 +78,36 @@
   <kbd>{t.searchHint}</kbd>
 </button>
 
-{#if open}
-  <!-- The overlay closes on a click anywhere outside the panel; Escape, which
-       the window listener above already handles, is its keyboard twin. -->
-  <!-- svelte-ignore a11y_click_events_have_key_events -->
-  <!-- svelte-ignore a11y_no_static_element_interactions -->
-  <div class="docs-pal" role="dialog" aria-modal="true" aria-label={t.search} tabindex="-1" onclick={() => (open = false)}>
-    <!-- svelte-ignore a11y_no_static_element_interactions -->
-    <div class="panel" onclick={(e) => e.stopPropagation()}>
-      <input
-        bind:this={input}
-        type="search"
-        bind:value={q}
-        placeholder={t.searchPlaceholder}
-        aria-label={t.searchPlaceholder}
-        oninput={() => (active = 0)}
-        onkeydown={onKeydown}
-      />
-      {#if results.length}
-        <ul>
-          {#each results as r, i (r.slug)}
-            <li>
-              <a href={`${base}${r.slug}/`} class:on={i === active} onmouseenter={() => (active = i)}>
-                <b>{r.title}</b>
-                <span>{r.group}</span>
-              </a>
-            </li>
-          {/each}
-        </ul>
-      {:else}
-        <p class="empty">{t.searchEmpty}</p>
-      {/if}
-    </div>
-  </div>
-{/if}
+<!-- The dialog closes on Escape, on the browser's close event and on a click
+     on the backdrop (which targets the dialog itself). -->
+<dialog
+  class="docs-pal"
+  bind:this={ref}
+  aria-label={t.search}
+  onclick={(e) => e.target === e.currentTarget && (open = false)}
+  onclose={() => (open = false)}
+>
+  <input
+    bind:this={input}
+    type="search"
+    bind:value={q}
+    placeholder={t.searchPlaceholder}
+    aria-label={t.searchPlaceholder}
+    oninput={() => (active = 0)}
+    onkeydown={onKeydown}
+  />
+  {#if results.length}
+    <ul>
+      {#each results as r, i (r.slug)}
+        <li>
+          <a href={`${base}${r.slug}/`} class:on={i === active} onmouseenter={() => (active = i)}>
+            <b>{r.title}</b>
+            <span>{r.group}</span>
+          </a>
+        </li>
+      {/each}
+    </ul>
+  {:else}
+    <p class="empty">{t.searchEmpty}</p>
+  {/if}
+</dialog>
