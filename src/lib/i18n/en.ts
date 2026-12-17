@@ -173,7 +173,7 @@ export const en = {
       { k: "Make the system look like yours", s: "set the background to your own style" },
     ],
     powered: "Powered by Aetox Harness",
-    poweredSub: "A context-management architecture that lets the agent extend what it can do, without carrying every detail all the time.",
+    poweredSub: "Progressive disclosure — the principle the Agent Skills standard is built on — applied across skills, tools and memory: a name and a line stay in the prompt, and the body loads when a job opens it.",
     points: [
       "A specialised tool is kept as an index; the real detail loads only when it is called",
       "A tool's token cost drops by up to 10×",
@@ -384,7 +384,7 @@ export const en = {
   },
   weight: {
     h2: "Nothing is loaded that the job doesn't use.",
-    p: "Your profile is kept in parts, and the part your message points at is the part that loads. Skills and tools stay as names until something opens one. A helper reads in its own context. All of it under one rule: nothing is loaded that the job doesn't use. What comes back is an answer about what you asked, not a recital of everything it knows.",
+    p: "Your profile rides with every request; what the system knows beyond it is kept in parts, and a part loads when your message names it. Skills and tools stay as names until something opens one. A helper reads in its own context. All of it under one rule: nothing is loaded that the job doesn't use. What comes back is an answer about what you asked, not a recital of everything it knows.",
     benchLabel: "Disk used after install, shorter is better",
     aetoxType: "AI agent",
     cometType: "AI assistant",

@@ -170,7 +170,7 @@ export const zh = {
       { k: "系统的样子由你定", s: "背景换成你自己的风格" },
     ],
     powered: "由 Aetox Harness 驱动",
-    poweredSub: "一套管理上下文的架构：让 Agent 扩大自己的能力，而不必时时刻刻背着每一个细节。",
+    poweredSub: "Progressive disclosure —— Agent Skills 标准所依据的原则 —— 用在 Skill、Tool 和记忆上：名字和一行说明留在 prompt 里，正文在任务打开它时才加载。",
     points: [
       "专用 Tool 以索引保存，真正的内容只在调用时才加载",
       "单个 Tool 的 token 消耗最多降低 10 倍",
