@@ -4,17 +4,17 @@
 // {DISK_MB} and the like, and dict() fills those in — so a new release means
 // editing this file, not hunting through two dictionaries.
 //
-// Installer size and disk: 19 Dec 2026, v1.11.92; providers: 18 Oct 2026, v1.10.0. Other figures
+// Installer size and disk: 20 Dec 2026, v1.11.93; providers: 18 Oct 2026, v1.10.0. Other figures
 // retain their own measurement dates; the test counts below are historical, not recounted.
 export const NUMBERS = {
-  DISK_MB: "133.3", // v1.11.92 portable zip: 83,165,696 + 56,600,064 bytes = 139,765,760, rounded from the byte total
+  DISK_MB: "133.7", // v1.11.93 portable zip: 83,348,992 + 56,797,696 bytes = 140,146,688, rounded from the byte total
   // The release the sizes above belong to; the prose names them through these, so the
   // release script writes one file instead of hunting a date in three dictionaries.
-  RELEASED_VERSION: "1.11.92",
-  RELEASED_DATE_EN: "19 Dec 2026",
-  RELEASED_DATE_TH: "19 ธ.ค. 2026",
-  RELEASED_DATE_ZH: "2026 年 12 月 19 日",
-  INSTALLER_MB: "52.2", // aetox-amd64-installer.exe on v1.11.92 (54,684,193 bytes, MiB)
+  RELEASED_VERSION: "1.11.93",
+  RELEASED_DATE_EN: "20 Dec 2026",
+  RELEASED_DATE_TH: "20 ธ.ค. 2026",
+  RELEASED_DATE_ZH: "2026 年 12 月 20 日",
+  INSTALLER_MB: "52.3", // aetox-amd64-installer.exe on v1.11.93 (54,811,506 bytes, MiB)
   TESTS: "5,754", // Go + UI, measured on v1.7.2 on 17 Sep 2026 (dated in the app README)
   TESTS_GO: "3,648",
   TESTS_UI: "2,106",
