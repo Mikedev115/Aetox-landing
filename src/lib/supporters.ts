@@ -14,7 +14,12 @@ export type Supporter =
 // from this list and prints each name with that supporter's own amount.
 export const SUPPORTERS: readonly Supporter[] = [
   {
-    name: "นาย ก่อเกียรติ ศิริ****",
+    name: "นาย พลวรรก์ ฉัตร****",
+    amount: 200,
+    supportedOn: "2026-12-20",
+  },
+  {
+    name: "นาย ก่อเกียรติ ศรีวงศ์ ณ อยู่****",
     amount: 200,
     supportedOn: "2026-12-13",
   },
