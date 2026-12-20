@@ -9,11 +9,11 @@ import type { PolicyDict } from "./privacy-en";
 
 export const privacyZh: PolicyDict = {
   title: "隐私政策",
-  updated: "最后更新于 2026 年 8 月 24 日",
+  updated: "最后更新于 2026 年 12 月 20 日",
   description:
     "Aetox 运行在你自己的机器上。开发者没有运营任何接收你的对话、文件或密钥的服务器，应用也不收集任何形式的使用数据。",
   storeNote:
-    "本政策与应用一起发布在 [mikedev115.github.io/Aetox-Harness/privacy.html](https://mikedev115.github.io/Aetox-Harness/privacy.html)，也就是 Microsoft Store 商店页面所登记的那个地址。英文版为准。",
+    "本政策与应用一起发布在 [mikedev115.github.io/Aetox-Harness/privacy.html](https://mikedev115.github.io/Aetox-Harness/privacy.html)，也就是 Microsoft Store 和 Google Play 商店页面所登记的那个地址。英文版为准。",
   blocks: [
     { t: "lede", text: "**一句话：**Aetox 运行在你的机器上。开发者没有运营任何接收你的对话、文件或密钥的服务器，应用也不收集任何形式的使用数据。" },
 
@@ -63,6 +63,15 @@ export const privacyZh: PolicyDict = {
     { t: "ul", items: [
       "在你于 GitHub 上亲自按下提交之前，什么都不会发出。Aetox 只是打开预填好的表单，所以你总能先看到全文，可以修改，也可以直接关掉。",
       "**GitHub issue 是公开的**，预填的内容可能包含你的文件名、文件夹路径或传给工具的参数。送出去之前先读一遍，把不愿公开的部分删掉。",
+    ] },
+
+    { t: "h2", text: "Android 上的 Aetox Mobile" },
+    { t: "p", text: "Android 应用是你在自己电脑上运行的 Aetox 的窗口。它只连接你配对过的那台电脑——通过局域网、Tailscale 或你输入的地址——开发者不会从它收到任何东西。" },
+    { t: "ul", items: [
+      "**手机上的内容：** 电脑地址与配对密钥、应用设置与草稿，以及你选择下载到 `Downloads/Aetox` 的文件。对话留在你的电脑上。卸载应用会删除它在手机上保存的内容。",
+      "**权限，使用时才请求：** 语音聊天用的麦克风、拍照与扫描配对 QR 用的相机，以及任务进行中、回合结束或智能体提问时的通知。定位始终关闭。",
+      "**扫描 QR** 使用 Google Play services 中的 Google 码扫描器，在手机上读取，开发者拿不到图像。",
+      "**更新** 由 Google Play 提供，它能看到已安装的版本。GitHub 的测试 APK 则会像桌面版一样检查 GitHub 上的小型版本清单。",
     ] },
 
     { t: "h2", text: "对所有人" },

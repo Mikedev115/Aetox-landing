@@ -17,11 +17,11 @@ export type PolicyDict = {
 
 export const privacyEn: PolicyDict = {
   title: "Privacy Policy",
-  updated: "Last updated 24 August 2026",
+  updated: "Last updated 20 December 2026",
   description:
     "Aetox runs on your machine. The developer operates no server that receives your conversations, your files, or your keys, and the app collects no usage data of any kind.",
   storeNote:
-    "This is the same policy published with the app at [mikedev115.github.io/Aetox-Harness/privacy.html](https://mikedev115.github.io/Aetox-Harness/privacy.html), the address for the Microsoft Store listing.",
+    "This is the same policy published with the app at [mikedev115.github.io/Aetox-Harness/privacy.html](https://mikedev115.github.io/Aetox-Harness/privacy.html), the address for the Microsoft Store and Google Play listings.",
   blocks: [
     { t: "lede", text: "**In one line:** Aetox runs on your machine. The developer operates no server that receives your conversations, your files, or your keys, and the app collects no usage data of any kind." },
 
@@ -71,6 +71,15 @@ export const privacyEn: PolicyDict = {
     { t: "ul", items: [
       "Nothing is sent until you press submit on GitHub yourself. Aetox only opens the pre-filled form, so you always see the whole text first, and you can edit it or close it.",
       "**GitHub issues are public**, and the pre-filled detail can include your file names, folder paths, or the arguments passed to a tool. Read it and remove anything you would rather not publish before you send it.",
+    ] },
+
+    { t: "h2", text: "Aetox Mobile on Android" },
+    { t: "p", text: "The Android app is a window onto Aetox running on your own computer. It connects only to the PC you paired with it — over your local network, Tailscale, or the address you typed — and the developer receives nothing from it." },
+    { t: "ul", items: [
+      "**On your phone:** the PC address and pairing key, your app settings and drafts, and the files you chose to download under `Downloads/Aetox`. The conversations stay on your PC. Uninstalling the app removes what it kept on the phone.",
+      "**Permissions, only when you use them:** the microphone for voice chat, the camera for photos and the pairing QR, and notifications for a run in progress, a finished turn or a question the agent asks. Geolocation stays off.",
+      "**QR scanning** uses Google's code scanner in Google Play services, which reads the code on the phone; the developer receives nothing from it.",
+      "**Updates** come from Google Play, which sees the version installed. The GitHub test APK instead checks a small version manifest on GitHub, as the desktop does.",
     ] },
 
     { t: "h2", text: "For everyone" },
