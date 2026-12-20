@@ -175,7 +175,7 @@ export const zh = {
       "专用 Tool 以索引保存，真正的内容只在调用时才加载",
       "单个 Tool 的 token 消耗最多降低 10 倍",
       "可以自由添加 Tool，而不让 Context 膨胀",
-      "Skill 和专用指令：随装带 61 个 Skill 与 37 个 /command，系统列出名字，Agent 遇到那类工作时自己打开 —— 每个只占一行，正文等打开时才算",
+      "Skill 和专用指令：随装带 63 个 Skill 与 37 个 /command，系统列出名字，Agent 遇到那类工作时自己打开 —— 每个只占一行，正文等打开时才算",
       "架子上等着 152 个 MCP 服务器，其中一半在安装前就标明要花多少 token；加一个服务器只是多几个名字，不是多一整套 schema",
       "记忆按类别和细节分开，Agent 直接取到需要的部分，不必一次全部加载",
     ],
@@ -381,7 +381,7 @@ export const zh = {
     benchLabel: "安装后占用的磁盘，越短越好",
     aetoxType: "AI agent",
     cometType: "AI 助手",
-    foot: "约为 Claude Code 的 **1/2** · Cursor 的 **1/7** · VS Code 的 **1/9**（按整数说）。当然类别不同：CLI 没有窗口，IDE 是另一种活用的工具；公平的比法是各自在你这样的机器上占多少盘。对手测于 2026 年 7 月 27 日，Aetox 测于 {RELEASED_DATE_ZH}，v{RELEASED_VERSION}，两个文件都算。方法在 [BENCHMARK.md](https://github.com/Mikedev115/Aetox/blob/main/docs/reports/BENCHMARK.md)。测试数量和运行数字沿用 README 里的日期。",
+    foot: "约为 Claude Code 的 **1/2** · Cursor 的 **1/6** · VS Code 的 **1/9**（按整数说）。当然类别不同：CLI 没有窗口，IDE 是另一种活用的工具；公平的比法是各自在你这样的机器上占多少盘。对手测于 2026 年 7 月 27 日，Aetox 测于 {RELEASED_DATE_ZH}，v{RELEASED_VERSION}，两个文件都算。方法在 [BENCHMARK.md](https://github.com/Mikedev115/Aetox/blob/main/docs/reports/BENCHMARK.md)。测试数量和运行数字沿用 README 里的日期。",
     kpis: [
       { unit: "MB", k: "占你机器上的磁盘", s: "两个文件 · 安装包 {INSTALLER_MB} MB" },
       { unit: "项", k: "每次发布前都通过", s: "Go {TESTS_GO} · UI {TESTS_UI}" },

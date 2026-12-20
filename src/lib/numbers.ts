@@ -4,7 +4,7 @@
 // {DISK_MB} and the like, and dict() fills those in — so a new release means
 // editing this file, not hunting through two dictionaries.
 //
-// Installer size and disk: 20 Dec 2026, v1.11.95; providers: 18 Oct 2026, v1.10.0. Other figures
+// Installer size and disk: 20 Dec 2026, v1.11.95; providers: 20 Dec 2026, v1.11.95. Other figures
 // retain their own measurement dates; the test counts below are historical, not recounted.
 export const NUMBERS = {
   DISK_MB: "134.6", // v1.11.95 portable zip: 84,206,080 + 56,982,016 bytes = 141,188,096, rounded from the byte total
@@ -21,8 +21,8 @@ export const NUMBERS = {
   TURN_MS: "0.32", // one turn assembled, 174.9 KB memory, 13 Aug 2026
   TOOLS: "35", // engine 34 + the window's browser
   TOKENS_PER_REQUEST: "10,700",
-  PROVIDERS: "31", // entries in the app's internal/provider/catalog.go, not counting the built-in aetox
-  PROVIDERS_MORE: "24", // PROVIDERS minus the 5 marks on the provider card and Ollama + LM Studio on the local one
+  PROVIDERS: "33", // entries in the app's internal/provider/catalog.go, not counting the built-in aetox
+  PROVIDERS_MORE: "26", // PROVIDERS minus the 5 marks on the provider card and Ollama + LM Studio on the local one
   // Same-model coding results: 11 tasks × 2 models × 3 rounds, hidden tests, the same account
   // for every harness (app repo docs/reports/coding-harness-1.10.0). "Others" = the best of
   // OpenCode, Codex CLI, omp and pi on that column.
