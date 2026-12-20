@@ -1,8 +1,8 @@
 {
-  "version": "0.3.47",
-  "versionCode": 50,
-  "apk": "https://github.com/Mikedev115/Aetox-Harness/releases/download/mobile-v0.3.47/Aetox-Mobile-Android-Test.apk",
-  "sha256": "b65058dcc4fb1c83e955b904b235bf39c1dad8fd009d54cdae81044b787aa106",
-  "bytes": 8963599,
-  "published": "2026-12-19"
+  "version": "0.3.48",
+  "versionCode": 51,
+  "apk": "https://github.com/Mikedev115/Aetox-Harness/releases/download/mobile-v0.3.48/Aetox-Mobile-Android-Test.apk",
+  "sha256": "e60541f845ea90713a06a96bacff8273def10aac75a682b94cec85454111ea9c",
+  "bytes": 9038472,
+  "published": "2026-12-20"
 }
