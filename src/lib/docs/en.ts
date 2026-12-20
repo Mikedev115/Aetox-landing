@@ -93,7 +93,7 @@ export const docsEn: DocsDict = {
         { t: "ul", items: [
           "**Windows 10+, 64-bit** — or **Linux, 64-bit, in beta**: Ubuntu 22.04+ or Debian 12+. macOS is still a port in progress; [PLATFORM-SUPPORT.md](https://github.com/Mikedev115/Aetox-Harness/blob/main/PLATFORM-SUPPORT.md) says exactly how far each one is.",
           "**A model to talk to** — an account, an API key, or LM Studio / Ollama on the same machine. Nothing else is required to start.",
-          "**Disk** — the Windows installer is 51.4 MiB · once installed, `aetox.exe` is 78.26 MiB and `aetox-engine.exe` 53.08 MiB (both files 131.3 MiB); chats, the database and logs stay under your Windows profile.",
+          "**Disk** — the Windows installer is 56.0 MB · once installed, `aetox.exe` and `aetox-engine.exe` are 143.0 MB together; chats, the database and logs stay under your Windows profile.",
         ] },
         { t: "note", kind: "tip", title: "Linux is in beta: what it does not have yet", text: "The everyday work is finished — chat, sessions, MCP, skills, files, the terminal and the browser tab. Computer use, read-aloud, meeting recording, the second window, the desktop companion and the clipboard file list are Windows-only for now. Everything else — chat, sessions, MCP, skills, files, the terminal and the browser tab — runs on Linux, and [PLATFORM-SUPPORT.md](https://github.com/Mikedev115/Aetox-Harness/blob/main/PLATFORM-SUPPORT.md) keeps that list current." },
         { t: "h2", text: "Where it keeps things" },
@@ -137,7 +137,7 @@ export const docsEn: DocsDict = {
         { t: "h2", text: "After the wizard" },
         { t: "ul", items: [
           "The guide opens on its own and points at the parts of the window. Close it whenever you like.",
-          "Your name and the assistant's name are optional and live in **Settings › About you** and **Settings › Main agent**. Leave both empty and it calls the assistant Aetox.",
+          "Your name and the assistant's name are optional and live in **Settings › About you** and **Settings › Main assistants**. Leave both empty and it calls the assistant Aetox.",
           "Nothing has been sent anywhere yet. The first request leaves the machine when you send your first message.",
         ] },
       ],
@@ -149,7 +149,7 @@ export const docsEn: DocsDict = {
       metaTitle: "Connect a model — docs",
       metaDescription: "How to connect ChatGPT, GitHub Copilot, OpenRouter, an API key from any provider, or a local model in LM Studio or Ollama — and how to switch models without losing the conversation.",
       blocks: [
-        { t: "p", text: "Aetox has no model of its own and takes no cut from anyone. You connect one in **Settings › Model settings**, three ways, and all three give the model the same tools." },
+        { t: "p", text: "Aetox has no model of its own and takes no cut from anyone. You connect one in **Settings › Providers** — one list of providers, the one you pick opens its key, sign-in and models on the right — three ways, and all three give the model the same tools." },
         { t: "h2", text: "The three routes" },
         { t: "table", head: ["Route", "Who it is for", "What you need"], rows: [
           ["**Sign in**", "You already pay for a monthly plan", "A ChatGPT, GitHub Copilot or OpenRouter account — no key to copy"],
@@ -169,6 +169,17 @@ export const docsEn: DocsDict = {
           "Switch model mid-chat from the picker beside the message box — the whole conversation comes with it.",
           "Each model records the reasoning levels it accepts; a new one is read from the provider rather than guessed.",
           "A key for one provider does not have to be the only one: they stay side by side, and so does a **gateway** address if you route through one.",
+        ] },
+        { t: "h2", text: "Letting other programs use these providers" },
+        { t: "p", text: "**Settings › Gateway** is Aetox's own Router Gateway: one address on this machine where other programs — Claude Code, Cursor, Codex, scripts — reach the providers you set up here, with the gateway's key instead of yours." },
+        { t: "dl", items: [
+          { k: "Where it answers", v: "`http://127.0.0.1:8765` by default, loopback only · change the port on the page (1024–65535); changing it while the gateway is on moves the listener, and a port another program holds says so in plain words" },
+          { k: "Key", v: "one gateway key, made when the gateway is turned on · **New key** replaces it and programs on the old key stop working" },
+          { k: "Routes", v: "each route has a model id other programs ask for — a slug, one slash allowed, such as `aetox/coding` — and a mode: **failover** walks its providers in order and moves to the next on a limit, out of credit or a server failure before the answer starts · **direct** keeps its wired providers ready directly as well · up to 32 routes" },
+          { k: "Opt-in providers", v: "a provider is not served to outside programs until it is wired to an enabled route — and a plan sign-in starts off until you switch it on under **Other programs may use**" },
+          { k: "Which APIs", v: "OpenAI-style `/v1/chat/completions`, Anthropic-style `/v1/messages` and `/v1/models`; a provider that speaks neither is not offered · the page has ready snippets for OpenAI, Anthropic and curl" },
+          { k: "Request log", v: "the latest requests — program, model asked for, who answered, result, tokens in → out — kept in memory, gone when the app closes" },
+          { k: "On disk", v: "`%APPDATA%\\Aetox\\gateway.json` — the switch, port, key and routes" },
         ] },
       ],
     },
@@ -197,6 +208,19 @@ export const docsEn: DocsDict = {
         { t: "h2", text: "Stopping it" },
         { t: "p", text: "**Stop** ends the turn and keeps everything it had already done — the files stay, the conversation stays, and you can carry on from there. Nothing is lost and nothing has to be asked again." },
         { t: "note", kind: "tip", title: "One job per message", text: "Two unrelated jobs in one message usually come back as one muddled result. Send the second when the first is done; the context of the first is still there." },
+        { t: "h2", text: "Answers that carry cards or a map" },
+        { t: "p", text: "A reply can carry two app-drawn JSON blocks instead of raw link lists or a hand-made page — ```cards for products, places, curated links and media, and ```map for places with real coordinates. Both are data only: the app builds every element, so nothing in them runs script." },
+        { t: "dl", items: [
+          { k: "```cards", v: "a fenced JSON block of up to 20 cards — `product`, `place`, `link` or `media` — drawn as a horizontal carousel with price, rating, address or note when the fields are given" },
+          { k: "```map", v: "a fenced JSON block of up to 30 places with latitude and longitude — an interactive map with the place cards beside it, and a schematic view of the pins when map tiles cannot load" },
+          { k: "`map_locate`", v: "the tool that gets real coordinates instead of guessing: it reads them out of a Google Maps link or geocodes a place name through OpenStreetMap (no key)" },
+          { k: "`web_fetch` metadata", v: "in the same single pass over the page, `web_fetch` reads OpenGraph and schema.org facts — price, rating, coordinates, address, cover image, description, site — and prints them as Metadata above the page text" },
+        ] },
+        { t: "h2", text: "Files and pictures going in and out" },
+        { t: "ul", items: [
+          "An attached file shows as a card of its kind — video, audio, PDF, spreadsheet, document, presentation, archive, code or file — with its open, read or open-in-workbench action and an audio or video player where it applies",
+          "When `image_make` asks for a size, the waiting frame is drawn at that width and height first, then settles to the picture's real proportions when it arrives",
+        ] },
         { t: "h2", text: "Talking to it about itself" },
         { t: "ul", items: [
           "Ask *\"what can you do here?\"* and it answers for the desk you are on, not a brochure.",
@@ -287,6 +311,13 @@ export const docsEn: DocsDict = {
           { k: "The rows", v: "One row per worker: the **main** one first, then each agent and helper under the one that hired it, the most expensive first · a bar under the row splits it per job, and pressing a job opens it · when everyone ran on one model it is named once above the list instead of on every row" },
           { k: "The job page", v: "The title reads as a description of the work, not `task_2` · every round drawn as a bar in real time · the costliest rounds and their reason — shown only when a round has a price · time the model spent answering against time waiting on tools · the tools the job called, with the reason each failure gave · back returns you to where you were" },
         ] },
+        { t: "h2", text: "Where they are set up" },
+        { t: "p", text: "Agents and teams live under **Settings**: **Agents overview** lists every agent with its model and recent jobs · **Main assistants** holds the two heads — the assistant and the coding head — with the built-in hands · **Agents** holds the specialist agents · **Teams** holds the teams and their seats." },
+        { t: "ul", items: [
+          "An agent opens as a full-area editor with a pinned bar, a quick switcher to the next agent, and sections for identity and prompt, brain and runtime, tools and access, and memory and activity; the save bar stays on screen",
+          "A team opens in the same shell — its members and seats, callers and scope, team brain and rules — with the team cards and a role filter beside it",
+          "The tools page can sit embedded inside Settings as well, with the same filter tabs and a compact mode",
+        ] },
         { t: "h2", text: "Building your own" },
         { t: "ul", items: [
           "An agent's instructions, skills and tools are per agent — one can be strict and one can be quick.",
@@ -310,6 +341,7 @@ export const docsEn: DocsDict = {
           ["`SHAPE.md`", "How you want answers built — length, order, what never to repeat", "Every desk"],
         ] },
         { t: "p", text: "All three are plain Markdown in `%APPDATA%\\Aetox\\memory\\`, and all three are editable inside the app: **Settings › Memory** lists every file with its lines, and **Settings › About you** holds `USER.md` on its own." },
+        { t: "p", text: "**Settings › About you** opens on the brain map (`Your brain map`): you in the middle, with desks, projects, days and ways of working around you as numbered hubs — press a hub to expand or collapse its branch, pick a dot to read what it connects to, pick a desk or a project to see its memory and latest work. The map fills in from the first day's note." },
         { t: "ul", items: [
           "A memory takes effect from the next message, not the one you are in.",
           "What was approved is never asked for a second time; what was refused is not asked again at all.",
@@ -431,6 +463,12 @@ export const docsEn: DocsDict = {
       metaDescription: "Build a room of your own in Aetox: where the folder lives, what room.json needs, the size and count limits, and how far a room can talk to the app.",
       blocks: [
         { t: "p", text: "A room is a panel beside the chat — a board, a counter, a page for your own job. It is a folder holding `room.json` and `index.html`, and it appears as a tile on the workbench start page and opens as a tab like any file." },
+        { t: "h2", text: "The workbench around a file" },
+        { t: "dl", items: [
+          { k: "One path and one toolbar", v: "the editor and every file pane draw the file's location as one trail, and the same buttons open with the computer's app, reload, send media to the cutting room and summarise a size or a database table" },
+          { k: "The editor", v: "shows its formatter and auto-save state, and a writing status while an answer streams in" },
+          { k: "Slides and sheets", v: "slides switch between the slide and its source and step forward or back; a sheet keeps its tabs and switches between table and source" },
+        ] },
         { t: "h2", text: "What room.json needs" },
         { t: "code", label: "room.json", text: '{\n  "api": 1,\n  "kind": "desk-room",\n  "contract": 1,\n  "id": "board",\n  "name": "Work board",\n  "doors": ["assistant", "code"],\n  "entry": "index.html"\n}' },
         { t: "dl", items: [
@@ -554,7 +592,7 @@ export const docsEn: DocsDict = {
       blocks: [
         { t: "p", text: "Two directions: the **microphone** in the composer to speak instead of typing, and a **listen** button under a reply to read it aloud — plus an `audio_transcribe` tool the agent uses on an audio file." },
         { t: "dl", items: [
-          { k: "In the app", v: "**Settings › Sound** — pick the provider, the model and the voice, with a speed slider for reading" },
+          { k: "In the app", v: "**Settings › Voice** — pick the provider, the model and the voice, with a speed slider for reading" },
           { k: "Speech-to-text default", v: "on this machine (`faster-whisper`) — it needs Python installed · the other local choice is `whisper.cpp`" },
           { k: "Reading default", v: "Microsoft Edge — free, no key · locally it is the Windows voices or Piper" },
           { k: "Needs a key", v: "OpenAI · Groq · Gemini · Mistral · Meta · Xiaomi · ElevenLabs — choose one only when you already have the key" },
@@ -562,6 +600,13 @@ export const docsEn: DocsDict = {
           { k: "Where the choice is kept", v: "`%APPDATA%\\Aetox\\model-preference.json`" },
         ] },
         { t: "note", kind: "warn", title: "Sound leaves the machine when you pick a cloud end", text: "Edge sends the text to Microsoft's cloud to be spoken and Google Translate does the same; a keyed choice sends it to that vendor. What genuinely runs here is `faster-whisper` / `whisper.cpp` for speech, and Windows / Piper for reading." },
+        { t: "h2", text: "The voice cast and the agent's `voice` tool" },
+        { t: "p", text: "**Settings › Voice** also holds **Voices in your videos**: named speakers who read video voice-overs. A speaker has a name, gender, age, manner (traits), a provider and voice — or the read-aloud voice above — and a speed from 0.5 to 2. Each gets an id like `S1`, and the cast is kept in `%APPDATA%\\Aetox\\voice-cast.json`." },
+        { t: "dl", items: [
+          { k: "The `voice` tool", v: "the agent manages the cast with six actions — `list` (the cast) · `voices` (the engine's installed voices, cached per engine and model, 30 s at most) · `add` · `update` · `remove` · `audition` (reads a line into an audio file in the chat's output)" },
+          { k: "With `voice_make`", v: "`speaker` takes an id such as `S1` or an exact name in the cast and sets the engine and voice · `voice` still overrides the voice id, and `<name>.timing.json` records the speaker" },
+          { k: "Scope", v: "engine voices only — voice-clone profiles under **Voice clone (local)** are a separate library and are not part of `voice` yet" },
+        ] },
       ],
     },
     {
@@ -622,6 +667,12 @@ export const docsEn: DocsDict = {
           ["**Scoop**", "`scoop update aetox`"],
         ] },
         { t: "p", text: "The full checklist, including what a half-applied update looks like, is [UPDATING.md](https://github.com/Mikedev115/Aetox-Harness/blob/main/docs/UPDATING.md)." },
+        { t: "h2", text: "Backup and moving to another computer" },
+        { t: "p", text: "**Settings › Backup / Move computer** writes a `.aetoxbackup.zip` box holding what you tick, in four groups — conversations and outputs · memory, identity and prompts · agents, projects and skills · appearance and app settings. A box from another machine opens as a restore plan first: what will be replaced, added, or must be entered again." },
+        { t: "ul", items: [
+          "Provider keys, sign-ins (OAuth), vault secrets, tool secrets and MCP environment/headers are not carried — enter them again on the other machine",
+          "The gateway key is made again on the other machine",
+        ] },
         { t: "h2", text: "When something is wrong" },
         { t: "dl", items: [
           { k: "Logs", v: "`%APPDATA%\\Aetox\\logs` — `engine.log` plus one file per launch" },
@@ -630,7 +681,7 @@ export const docsEn: DocsDict = {
         ] },
         { t: "h2", text: "The first things to try" },
         { t: "ul", items: [
-          "**The model answers with an error** — check the key or the sign-in in **Settings › Model settings**; a key that expires mid-day looks like a broken app.",
+          "**The model answers with an error** — check the key or the sign-in in **Settings › Providers**; a key that expires mid-day looks like a broken app.",
           "**It cannot see a file** — `.ssh`, `.aws`, browser profiles and Aetox's own key files are refused by design, at every permission level.",
           "**A step waits forever** — the approval card may be behind the window, or the level is **Ask** and the call is waiting for a click.",
           "**The window opens empty** — read `engine.log`; the engine failed to start and the log says which line.",

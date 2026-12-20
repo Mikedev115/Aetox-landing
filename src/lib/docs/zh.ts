@@ -91,7 +91,7 @@ export const docsZh: DocsDict = {
         { t: "ul", items: [
           "**Windows 10 以上，64 位** —— 或 **Linux，64 位（beta）**：Ubuntu 22.04+ 或 Debian 12+。macOS 仍在移植中，[PLATFORM-SUPPORT.md](https://github.com/Mikedev115/Aetox-Harness/blob/main/PLATFORM-SUPPORT.md) 写明了各自进行到哪一步。",
           "**一个可以对话的模型** —— 账号、API 密钥，或同一台机器上的 LM Studio / Ollama。除此之外没有别的要求。",
-          "**磁盘空间** —— Windows 安装包 51.4 MiB · 装好之后 `aetox.exe` 78.26 MiB、`aetox-engine.exe` 53.08 MiB（两个文件合计 131.3 MiB）；聊天、数据库和日志放在你的 Windows 用户目录下。",
+          "**磁盘空间** —— Windows 安装包 56.0 MB · 装好之后 `aetox.exe` 与 `aetox-engine.exe` 两个文件合计 143.0 MB；聊天、数据库和日志放在你的 Windows 用户目录下。",
         ] },
         { t: "note", kind: "tip", title: "Linux 是 beta：还缺什么", text: "日常的活已经完成 —— 聊天、会话、MCP、技能、文件、终端、浏览器标签。computer use、朗读、会议录音、第二窗口、桌面 companion、剪贴板文件列表目前只在 Windows 上。其余 —— 聊天、会话、MCP、技能、文件、终端和浏览器标签 —— 在 Linux 上都能用，[PLATFORM-SUPPORT.md](https://github.com/Mikedev115/Aetox-Harness/blob/main/PLATFORM-SUPPORT.md) 一直更新这份清单。" },
         { t: "h2", text: "东西都放在哪" },
@@ -147,7 +147,7 @@ export const docsZh: DocsDict = {
       metaTitle: "接入模型 — 文档",
       metaDescription: "如何接入 ChatGPT、GitHub Copilot、OpenRouter、任意服务商的 API 密钥，或 LM Studio / Ollama 里的本机模型 —— 以及如何在不丢对话的情况下换模型。",
       blocks: [
-        { t: "p", text: "Aetox 没有自己的模型，也不从任何人那里抽成。你在 **设置 › 模型设置** 里接入一个模型，三条路，三条路给模型的工具完全一样。" },
+        { t: "p", text: "Aetox 没有自己的模型，也不从任何人那里抽成。你在 **设置 › 服务商** 里接入一个模型 —— 一张列表放所有服务商，点哪一行，右边就是它的密钥、登录和模型 —— 三条路，三条路给模型的工具完全一样。" },
         { t: "h2", text: "三条路" },
         { t: "table", head: ["方式", "适合谁", "需要什么"], rows: [
           ["**登录**", "已经在付月费", "ChatGPT、GitHub Copilot 或 OpenRouter 账号 —— 不用复制密钥"],
@@ -167,6 +167,17 @@ export const docsZh: DocsDict = {
           "在聊天中随时从输入框旁的选择器换模型 —— 整段对话会跟着走。",
           "每个模型记录它接受哪些思考级别；新模型的级别从服务商读取，而不是猜。",
           "一家服务商的密钥不必是唯一的：多家可以并存，走中转的话，**网关** 地址也可以并存。",
+        ] },
+        { t: "h2", text: "让其他程序使用这些服务商" },
+        { t: "p", text: "**设置 › 网关** 就是 Aetox 自己的 Router Gateway：这台机器上的一个地址，其他程序 —— Claude Code、Cursor、Codex、脚本 —— 用网关的密钥而不是你的密钥，在这里调用你配置好的服务商。" },
+        { t: "dl", items: [
+          { k: "在哪响应", v: "默认 `http://127.0.0.1:8765`，只在本机 · 页面上可改端口（1024–65535）；开着的时候改端口会移动监听，端口被别的程序占着时会用大白话说出来" },
+          { k: "密钥", v: "一个网关密钥，打开网关时生成 · **更换密钥** 会换新，用旧密钥的程序就调不通了" },
+          { k: "线路", v: "每条线路有自己的模型名给外部程序调用 —— slug 允许一个斜杠，如 `aetox/coding` —— 还有模式：**failover** 按顺序走线路里的服务商，额度、余额用尽或服务器在回答开始前失败就换下一个 · **direct** 同时让接上的服务商可以直接使用 · 最多 32 条线路" },
+          { k: "服务商要主动开启", v: "配置好的服务商不会开放给外部程序，直到它接到一条启用中的线路上 —— 套餐登录的账号一开始是关的，要你在 **其他程序可使用** 里自己打开" },
+          { k: "说哪种 API", v: "OpenAI 风格 `/v1/chat/completions` · Anthropic 风格 `/v1/messages` · 以及 `/v1/models`；两种都不说的服务商不会被提供 · 页面上有可直接复制的 OpenAI、Anthropic 和 curl 示例" },
+          { k: "请求日志", v: "最近的请求 —— 程序、请求的模型、谁回答的、结果、token 入 → 出 —— 存在内存里，关掉应用就没了" },
+          { k: "在磁盘上", v: "`%APPDATA%\\Aetox\\gateway.json` —— 开关、端口、密钥和线路" },
         ] },
       ],
     },
@@ -195,6 +206,19 @@ export const docsZh: DocsDict = {
         { t: "h2", text: "中途停下" },
         { t: "p", text: "**停止** 结束这一轮，并保留它已经做完的一切 —— 文件还在、对话还在，你可以从那里接着做。什么都没丢，也不用重新说一遍。" },
         { t: "note", kind: "tip", title: "一条消息一件活", text: "两件不相干的活写在一起，通常会回来一个糊成一团的结果。等第一件做完再发第二件；第一件的上下文还在。" },
+        { t: "h2", text: "带卡片或地图的回答" },
+        { t: "p", text: "回答里可以带两种由应用自己画的 JSON 块，而不是原始链接列表或手写页面 —— ```cards 放商品、地点、精选链接和媒体，```map 放带真实坐标的地点。两者都只是数据：每个元素都由应用生成，里面的东西都跑不了脚本。" },
+        { t: "dl", items: [
+          { k: "```cards", v: "围栏 JSON 块，最多 20 张卡 —— `product`、`place`、`link` 或 `media` —— 画成一条横向轮播，带价格、评分、地址或备注（有给就显示）" },
+          { k: "```map", v: "围栏 JSON 块，最多 30 个带经纬度的地点 —— 可交互地图，旁边是地点卡片；瓦片加载不了时改画点位示意图" },
+          { k: "`map_locate`", v: "拿到真实坐标而不是靠猜的工具：从 Google Maps 链接里读坐标，或经 OpenStreetMap 地理编码地点名（不需要密钥）" },
+          { k: "`web_fetch` 元数据", v: "在同一个遍历网页的来回里，`web_fetch` 读 OpenGraph 与 schema.org 的事实 —— 价格、评分、坐标、地址、封面图、描述、站点 —— 以 Metadata 打印在网页文字上方" },
+        ] },
+        { t: "h2", text: "进出聊天的文件与图片" },
+        { t: "ul", items: [
+          "附件显示成对应种类的卡片 —— 视频、音频、PDF、表格、文档、演示、压缩包、代码或文件 —— 带打开、阅读或在工作台打开按钮，适用时还有音频/视频播放器",
+          "`image_make` 指定了尺寸时，等待框先按请求的宽高画好，图片到达后再变成真实比例",
+        ] },
         { t: "h2", text: "谈它自己" },
         { t: "ul", items: [
           "问它 *“在这里你能做什么”*，它按你所在的桌子回答，而不是念宣传册。",
@@ -285,6 +309,13 @@ export const docsZh: DocsDict = {
           { k: "名单", v: "每人一行：**主代理**最先，然后是它雇来的代理和助手，花的多的在前 · 行下面一条横条按任务分段，点任务就能打开 · 所有人用同一个模型时，只在名单上方说一次，不逐行重复" },
           { k: "任务页", v: "标题是这项工作的说明，不是 `task_2` · 每一轮按真实时间画成横条 · 最贵的几轮和它们的原因 —— 只在那一轮知道价格时才显示 · 模型回答的时间，和等 tool 的时间 · 这个任务调用的工具，以及每次失败的原因 · 返回按钮回到原来的位置" },
         ] },
+        { t: "h2", text: "在哪里设置" },
+        { t: "p", text: "代理和团队都在 **设置** 里：**总览** 列出每个代理、它的模型和最近的活 · **主代理** 放着两位头儿 —— 助手和代码头 —— 连同 Built-in Hands 托盘 · **代理** 放专门代理 · **代理团队** 放团队和它们的座位。" },
+        { t: "ul", items: [
+          "打开代理就是整页的编辑器：顶部固定条、切到下一个代理的快速切换，以及身份与指令、模型与运行、工具与权限、记忆与记录几个部分；保存条一直留在屏幕上",
+          "团队在同一个壳里打开 —— 成员与职责、调用方与范围、团队模型与规则 —— 旁边是团队卡片和角色筛选",
+          "工具页也可以嵌在设置里，带同一套筛选标签和 compact 模式",
+        ] },
         { t: "h2", text: "做你自己的" },
         { t: "ul", items: [
           "代理的指令、技能和工具是按代理分开的 —— 一个可以很严格，另一个可以很快。",
@@ -308,6 +339,7 @@ export const docsZh: DocsDict = {
           ["`SHAPE.md`", "你要答案长什么样 —— 多长、什么顺序、绝不重复什么", "每张桌子"],
         ] },
         { t: "p", text: "三个都是 `%APPDATA%\\Aetox\\memory\\` 里的普通 Markdown，也都能在应用里改：**设置 › 记忆** 逐行列每个文件，**设置 › 关于你** 单独管 `USER.md`。" },
+        { t: "p", text: "**设置 › 关于你** 一打开就是大脑地图（`你的大脑地图`）：你在正中，桌子、项目、日子和工作方式作为带数字的分组环绕四周 —— 点一个分组展开或收起它的分支，点一个点看它连着什么，选一张桌子或一个项目看它的记忆和最近的工作。有了第一天的记录，地图就会出现。" },
         { t: "ul", items: [
           "记忆从下一条消息开始生效，不是当前这条。",
           "批准过的不再问第二遍；拒绝过的干脆不再问。",
@@ -429,6 +461,12 @@ export const docsZh: DocsDict = {
       metaDescription: "在 Aetox 里做自己的房间：文件夹在哪、room.json 要什么、大小与数量限制，以及房间能和应用说到哪一步。",
       blocks: [
         { t: "p", text: "房间是聊天旁边的面板 —— 看板、计数器，或只为你这项工作的页面。它是一个放 `room.json` 和 `index.html` 的文件夹，出现在 workbench 起始页的瓷砖里，像文件一样作为标签页打开。" },
+        { t: "h2", text: "文件周围的 workbench" },
+        { t: "dl", items: [
+          { k: "一条路径、一套工具条", v: "编辑器和每个文件面板都用同一条文件路径轨迹，按钮也是同一套：用本机应用打开、重新加载、把媒体送进剪辑房、汇总大小或数据库表" },
+          { k: "编辑器", v: "显示格式化器和自动保存状态，回答边流式写进来时显示正在写的状态" },
+          { k: "幻灯片与表格", v: "幻灯片可在页面和源码之间切换，也能前后翻页；表格保留自己的标签页，并在表格/源码之间切换" },
+        ] },
         { t: "h2", text: "room.json 要什么" },
         { t: "code", label: "room.json", text: '{\n  "api": 1,\n  "kind": "desk-room",\n  "contract": 1,\n  "id": "board",\n  "name": "工作看板",\n  "doors": ["assistant", "code"],\n  "entry": "index.html"\n}' },
         { t: "dl", items: [
@@ -560,6 +598,13 @@ export const docsZh: DocsDict = {
           { k: "选择存在哪", v: "`%APPDATA%\\Aetox\\model-preference.json`" },
         ] },
         { t: "note", kind: "warn", title: "选了云端，声音就会离开机器", text: "Edge 把文字送到 Microsoft 云端合成，Google Translate 也一样；带密钥的选项会送到那家厂商。真正在本机跑的是 `faster-whisper` / `whisper.cpp`（转写）和 Windows / Piper（朗读）。" },
+        { t: "h2", text: "中央音色库与代理的 `voice` 工具" },
+        { t: "p", text: "**设置 › 语音** 里还有 **Voices in your videos**（视频里的配音）：有名字的说话人，各带名字、性别、年龄、气质（traits）、服务商和音色 —— 或沿用上面的朗读音色 —— 以及 0.5–2 的速度。每人有一个像 `S1` 的 id，整份音色库保存在 `%APPDATA%\\Aetox\\voice-cast.json`。" },
+        { t: "dl", items: [
+          { k: "`voice` 工具", v: "代理用六个 action 管理音色库 —— `list`（看音色库）· `voices`（引擎已安装的音色，按 engine+model 缓存，最多等 30 秒）· `add` · `update` · `remove` · `audition`（把一段话读成音频文件，写进聊天的 output）" },
+          { k: "用在 `voice_make`", v: "`speaker` 接受 `S1` 这样的 id 或音色库里的精确名字，并按此人设定 engine 和 voice · `voice` 仍可覆盖 voice id，`<name>.timing.json` 会记下 `speaker`" },
+          { k: "范围", v: "只涵盖引擎的音色 —— **Voice clone (local)** 里的克隆音色是另一份库，还没有加入 `voice`" },
+        ] },
       ],
     },
     {
@@ -620,6 +665,12 @@ export const docsZh: DocsDict = {
           ["**Scoop**", "`scoop update aetox`"],
         ] },
         { t: "p", text: "完整的清单，包括更新只装了一半时是什么样子，在 [UPDATING.md](https://github.com/Mikedev115/Aetox-Harness/blob/main/docs/UPDATING.md)。" },
+        { t: "h2", text: "备份与换到另一台电脑" },
+        { t: "p", text: "**设置 › Backup / Move computer** 会把你勾选的内容写成一个 `.aetoxbackup.zip` 盒子，分四组 —— 聊天与产出 · 记忆、身份与提示词 · 代理、项目与技能 · 外观与应用设置；来自另一台机器的盒子先显示为恢复计划：什么会被替换、新增或需要重新输入。" },
+        { t: "ul", items: [
+          "服务商密钥、已登录账户（OAuth）、vault 密码、自建工具密钥和 MCP 的环境变量/请求头不会随盒子走 —— 到新机器要重新输入",
+          "网关密钥会在另一台机器上重新生成",
+        ] },
         { t: "h2", text: "出问题的时候" },
         { t: "dl", items: [
           { k: "日志", v: "`%APPDATA%\\Aetox\\logs` —— `engine.log` 以及每次启动一个文件" },
@@ -628,7 +679,7 @@ export const docsZh: DocsDict = {
         ] },
         { t: "h2", text: "先试这几件" },
         { t: "ul", items: [
-          "**模型返回报错** —— 在 **设置 › 模型设置** 里检查密钥或登录；一个中途过期的密钥看起来就像应用坏了。",
+          "**模型返回报错** —— 在 **设置 › 服务商** 里检查密钥或登录；一个中途过期的密钥看起来就像应用坏了。",
           "**看不到某个文件** —— `.ssh`、`.aws`、浏览器配置文件和 Aetox 自己的密钥文件在任何权限级别下都按设计被拒绝。",
           "**某一步一直等着** —— 批准卡片可能在窗口后面，或者级别是 **询问**，而它在等你点一下。",
           "**窗口打开是空的** —— 看 `engine.log`；引擎没起来，日志会说卡在哪一行。",
