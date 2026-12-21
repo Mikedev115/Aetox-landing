@@ -91,7 +91,7 @@ export const docsZh: DocsDict = {
         { t: "ul", items: [
           "**Windows 10 以上，64 位** —— 或 **Linux，64 位（beta）**：Ubuntu 22.04+ 或 Debian 12+。macOS 仍在移植中，[PLATFORM-SUPPORT.md](https://github.com/Mikedev115/Aetox-Harness/blob/main/PLATFORM-SUPPORT.md) 写明了各自进行到哪一步。",
           "**一个可以对话的模型** —— 账号、API 密钥，或同一台机器上的 LM Studio / Ollama。除此之外没有别的要求。",
-          "**磁盘空间** —— Windows 安装包 52.6 MB · 装好之后 `aetox.exe` 与 `aetox-engine.exe` 两个文件合计 134.6 MB；聊天、数据库和日志放在你的 Windows 用户目录下。",
+          "**磁盘空间** —— Windows 安装包 52.6 MB · 装好之后 `aetox.exe` 与 `aetox-engine.exe` 两个文件合计 134.7 MB；聊天、数据库和日志放在你的 Windows 用户目录下。",
         ] },
         { t: "note", kind: "tip", title: "Linux 是 beta：还缺什么", text: "日常的活已经完成 —— 聊天、会话、MCP、技能、文件、终端、浏览器标签。computer use、朗读、会议录音、第二窗口、桌面 companion、剪贴板文件列表目前只在 Windows 上。其余 —— 聊天、会话、MCP、技能、文件、终端和浏览器标签 —— 在 Linux 上都能用，[PLATFORM-SUPPORT.md](https://github.com/Mikedev115/Aetox-Harness/blob/main/PLATFORM-SUPPORT.md) 一直更新这份清单。" },
         { t: "h2", text: "东西都放在哪" },

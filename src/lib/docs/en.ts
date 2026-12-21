@@ -93,7 +93,7 @@ export const docsEn: DocsDict = {
         { t: "ul", items: [
           "**Windows 10+, 64-bit** — or **Linux, 64-bit, in beta**: Ubuntu 22.04+ or Debian 12+. macOS is still a port in progress; [PLATFORM-SUPPORT.md](https://github.com/Mikedev115/Aetox-Harness/blob/main/PLATFORM-SUPPORT.md) says exactly how far each one is.",
           "**A model to talk to** — an account, an API key, or LM Studio / Ollama on the same machine. Nothing else is required to start.",
-          "**Disk** — the Windows installer is 52.6 MB · once installed, `aetox.exe` and `aetox-engine.exe` are 134.6 MB together; chats, the database and logs stay under your Windows profile.",
+          "**Disk** — the Windows installer is 52.6 MB · once installed, `aetox.exe` and `aetox-engine.exe` are 134.7 MB together; chats, the database and logs stay under your Windows profile.",
         ] },
         { t: "note", kind: "tip", title: "Linux is in beta: what it does not have yet", text: "The everyday work is finished — chat, sessions, MCP, skills, files, the terminal and the browser tab. Computer use, read-aloud, meeting recording, the second window, the desktop companion and the clipboard file list are Windows-only for now. Everything else — chat, sessions, MCP, skills, files, the terminal and the browser tab — runs on Linux, and [PLATFORM-SUPPORT.md](https://github.com/Mikedev115/Aetox-Harness/blob/main/PLATFORM-SUPPORT.md) keeps that list current." },
         { t: "h2", text: "Where it keeps things" },

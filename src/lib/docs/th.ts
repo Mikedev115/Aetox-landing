@@ -90,7 +90,7 @@ export const docsTh: DocsDict = {
         { t: "ul", items: [
           "**Windows 10 ขึ้นไป แบบ 64-bit** — หรือ **Linux แบบ 64-bit (เบต้า)**: Ubuntu 22.04+ หรือ Debian 12+ ส่วน macOS ยังอยู่ระหว่างพอร์ต — [PLATFORM-SUPPORT.md](https://github.com/Mikedev115/Aetox-Harness/blob/main/PLATFORM-SUPPORT.md) บอกว่าตอนนี้แต่ละตัวไปถึงไหน",
           "**โมเดลให้คุยด้วย** — บัญชี คีย์ หรือ LM Studio / Ollama บนเครื่องเดียวกัน ไม่ต้องมีอย่างอื่นเพิ่ม",
-          "**พื้นที่ดิสก์** — ตัวติดตั้ง Windows 52.6 MB · หลังติดตั้ง `aetox.exe` กับ `aetox-engine.exe` รวมกัน 134.6 MB ส่วนแชท ฐานข้อมูล และ log เก็บไว้ใต้โปรไฟล์ Windows ของคุณ",
+          "**พื้นที่ดิสก์** — ตัวติดตั้ง Windows 52.6 MB · หลังติดตั้ง `aetox.exe` กับ `aetox-engine.exe` รวมกัน 134.7 MB ส่วนแชท ฐานข้อมูล และ log เก็บไว้ใต้โปรไฟล์ Windows ของคุณ",
         ] },
         { t: "note", kind: "tip", title: "Linux เป็นเบต้า: ยังไม่มีอะไรบ้าง", text: "งานประจำวันเสร็จแล้ว — แชท เซสชัน MCP สกิล ไฟล์ เทอร์มินัล และแท็บเบราว์เซอร์ ส่วน computer use, อ่านออกเสียง, อัดประชุม, หน้าต่างที่สอง, ตัว companion และรายการไฟล์จาก clipboard ยังเป็นของ Windows อย่างเดียว ที่เหลือ — แชท เซสชัน MCP สกิล ไฟล์ เทอร์มินัล และแท็บเบราว์เซอร์ — ใช้บน Linux ได้ และ [PLATFORM-SUPPORT.md](https://github.com/Mikedev115/Aetox-Harness/blob/main/PLATFORM-SUPPORT.md) อัปเดตรายการนี้อยู่เสมอ" },
         { t: "h2", text: "เก็บอะไรไว้ที่ไหน" },
