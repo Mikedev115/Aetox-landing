@@ -197,6 +197,7 @@ export const docsZh: DocsDict = {
           { title: "自检", text: "打开刚做出来的东西，有报错就读报错，而不是假定这一步成功。" },
           { title: "交回", text: "你文件夹里的一个文件，加上一小段说明：什么完成了、什么没通过、什么它没法检查。" },
         ] },
+        { t: "p", text: "每个步骤的头在同一个槽位里用 cross-dissolve 切换图标 —— brain · ActivityIcon · WorkMark · 完成勾 —— 数字平滑折叠与展开，并行的卡片带统一延迟一起进入；开启 reduced motion 时直接切换。" },
         { t: "h2", text: "结果放在哪" },
         { t: "dl", items: [
           { k: "没有打开项目", v: "`%USERPROFILE%\\aetox\\output\\<session>` —— 每段聊天一个文件夹，两件活不会互相覆盖" },
@@ -240,6 +241,7 @@ export const docsZh: DocsDict = {
           ["**Agent**", "说出活，然后看 diff", "读、改、跑命令和测试，然后回报"],
           ["**Editor**", "你自己写代码", "提议、解释，只改你让它改的地方"],
         ] },
+        { t: "p", text: "文件改动审阅（`FileChangeReview`）的紧凑标题只显示文件名和 +/− 数量 —— 标题里那排文件类型图标已经去掉。" },
         { t: "h2", text: "值得试的第一件活" },
         { t: "steps", items: [
           { title: "打开文件夹", text: "在代码桌子上按 **打开文件夹**，或把文件夹拖到窗口上。什么都不会被复制或上传。" },
@@ -466,6 +468,8 @@ export const docsZh: DocsDict = {
           { k: "一条路径、一套工具条", v: "编辑器和每个文件面板都用同一条文件路径轨迹，按钮也是同一套：用本机应用打开、重新加载、把媒体送进剪辑房、汇总大小或数据库表" },
           { k: "编辑器", v: "显示格式化器和自动保存状态，回答边流式写进来时显示正在写的状态" },
           { k: "幻灯片与表格", v: "幻灯片可在页面和源码之间切换，也能前后翻页；表格保留自己的标签页，并在表格/源码之间切换" },
+          { k: "异常退出之后", v: "上一轮没有正常退出（崩溃）时，图片、视频、音频和 PDF 的预览标签页先显示为 **加载预览** 卡片 —— 按它或自己打开那个文件才会加载" },
+          { k: "单次响应大小", v: "file host（`/aetox-file/` · `/aetox-shelf/` · `/aetox-bg/` · `/aetox-desk-room/` · `/aetox-meeting/`）每次只回一个不超过 8 MiB 的 Range · 超过 64 MiB 又没有 Range 的请求得到 413 · `rpc.FetchFile` 按 `Content-Range` 分段拉取" },
         ] },
         { t: "h2", text: "room.json 要什么" },
         { t: "code", label: "room.json", text: '{\n  "api": 1,\n  "kind": "desk-room",\n  "contract": 1,\n  "id": "board",\n  "name": "工作看板",\n  "doors": ["assistant", "code"],\n  "entry": "index.html"\n}' },

@@ -199,6 +199,7 @@ export const docsEn: DocsDict = {
           { title: "It checks", text: "It opens what it made and reads the error if there is one, instead of assuming the step worked." },
           { title: "It hands back", text: "A file in your folder plus a short account of what is done, what did not pass, and what it could not check." },
         ] },
+        { t: "p", text: "The head of each step swaps its icon in one slot by cross-dissolve — brain · ActivityIcon · WorkMark · done tick — counts fold and unfold smoothly, and parallel cards arrive with a shared delay; reduced motion switches at once." },
         { t: "h2", text: "Where the result goes" },
         { t: "dl", items: [
           { k: "No project open", v: "`%USERPROFILE%\\aetox\\output\\<session>` — one folder per chat, so two jobs never overwrite each other" },
@@ -242,6 +243,7 @@ export const docsEn: DocsDict = {
           ["**Agent**", "Say the job and review the diff", "Reads, edits, runs commands and tests, reports back"],
           ["**Editor**", "Write the code yourself", "Suggests, explains, and edits only what you ask it to"],
         ] },
+        { t: "p", text: "The compact header of the file-change review (`FileChangeReview`) shows the file name with its +/− counts only — the stack of file-type icons is gone from the header." },
         { t: "h2", text: "A first task worth trying" },
         { t: "steps", items: [
           { title: "Open the folder", text: "Press **Open Folder** on the Code desk, or drop the folder on the window. Nothing is copied or uploaded." },
@@ -468,6 +470,8 @@ export const docsEn: DocsDict = {
           { k: "One path and one toolbar", v: "the editor and every file pane draw the file's location as one trail, and the same buttons open with the computer's app, reload, send media to the cutting room and summarise a size or a database table" },
           { k: "The editor", v: "shows its formatter and auto-save state, and a writing status while an answer streams in" },
           { k: "Slides and sheets", v: "slides switch between the slide and its source and step forward or back; a sheet keeps its tabs and switches between table and source" },
+          { k: "After an unclean exit", v: "if the previous run did not shut down cleanly (a crash), preview tabs for images, video, audio and PDF come back as a **Load preview** card first — press it or open the file yourself to load it" },
+          { k: "Size per response", v: "the file host (`/aetox-file/` · `/aetox-shelf/` · `/aetox-bg/` · `/aetox-desk-room/` · `/aetox-meeting/`) serves one Range of at most 8 MiB per response · a file over 64 MiB with no Range gets 413 · `rpc.FetchFile` fetches in chunks by `Content-Range`" },
         ] },
         { t: "h2", text: "What room.json needs" },
         { t: "code", label: "room.json", text: '{\n  "api": 1,\n  "kind": "desk-room",\n  "contract": 1,\n  "id": "board",\n  "name": "Work board",\n  "doors": ["assistant", "code"],\n  "entry": "index.html"\n}' },
