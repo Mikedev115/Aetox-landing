@@ -1,7 +1,7 @@
 # aetox-landing
 
-แลนดิ้งเพจของ [Aetox](https://github.com/Mikedev115/Aetox) — SvelteKit (Svelte 5) prerender เป็นไฟล์นิ่งทั้ง 90 หน้า แล้ว GitHub Actions เอาขึ้น GitHub Pages ที่
-<https://mikedev115.github.io/Aetox-landing/> (อังกฤษ) และ <https://mikedev115.github.io/Aetox-landing/th/> (ไทย)
+แลนดิ้งเพจของ [Aetox](https://github.com/Mikedev115/Aetox) — SvelteKit (Svelte 5) prerender เป็นไฟล์นิ่งทั้ง 90 หน้า แล้ว GitHub Actions เอาขึ้น Cloudflare Pages ที่
+<https://aetox-landing.pages.dev/> (อังกฤษ) และ <https://aetox-landing.pages.dev/th/> (ไทย) · มีสำเนาไว้บน GitHub Pages ที่ <https://mikedev115.github.io/Aetox-landing/> เพราะ APK ที่ปล่อยแล้วอ่าน `mobile-latest.json` จากที่นั่น
 
 แยกออกมาจากรีโปแอปตั้งแต่ 11 ก.ย. 2026 เพื่อให้คนที่ fork แอปไม่ต้องได้เว็บการตลาดติดไปด้วย และให้เว็บปล่อยได้โดยไม่ต้องผ่าน CI ของแอป
 
@@ -9,13 +9,13 @@
 
 ```bash
 npm install
-npm run dev        # http://localhost:5173/Aetox-landing/
+npm run dev        # http://localhost:5173/
 npm run build      # เขียนไฟล์นิ่งลง build/
 npm run preview    # เสิร์ฟ build/ ให้ดูแบบเดียวกับที่ Pages ได้
 npm run check      # svelte-check
 ```
 
-ตอน dev และ GitHub Pages, base path เป็น `/Aetox-landing` เพื่อให้ URL ตรงกับ project site; Vercel ตั้ง `VERCEL=1` ระหว่าง build จึงเสิร์ฟจากโดเมนรากโดยไม่มี path นำหน้า — ค่าอยู่ที่เดียวใน `vite.config.ts` และ `src/lib/base.ts` อ่านกลับมาใช้
+ตอน dev และ Cloudflare Pages เสิร์ฟจากโดเมนราก (ไม่มี path นำหน้า) — ค่าอยู่ที่เดียวใน `vite.config.ts` และ `src/lib/base.ts` อ่านกลับมาใช้ · งาน mirror บน GitHub Pages ตั้ง `GITHUB_PAGES=1` ระหว่าง build จึงได้ base `/Aetox-landing` ตาม project site
 
 ## โครงสร้าง
 

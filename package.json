@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "description": "Landing page for Aetox — SvelteKit static build, deployed to GitHub Pages by .github/workflows/deploy.yml",
+  "description": "Landing page for Aetox — SvelteKit static build, deployed to Cloudflare Pages by .github/workflows/deploy.yml",
   "imports": {
     "#lib/*": "./src/lib/*"
   },

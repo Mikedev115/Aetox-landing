@@ -6,12 +6,13 @@ import { BASE_PATH } from "#lib/base.ts";
 
 export const BASE = BASE_PATH;
 
-const GITHUB_PAGES_URL = "https://mikedev115.github.io/Aetox-landing/";
+const PUBLIC_URL = "https://aetox-landing.pages.dev/";
 
 // Set VITE_SITE_URL when the site answers on a domain of its own. Vite inlines
 // it into the prerendered HTML and the client bundle alike, so canonical and
-// og:url cannot disagree between the two.
-export const SITE_URL = (import.meta.env.VITE_SITE_URL as string | undefined) ?? GITHUB_PAGES_URL;
+// og:url cannot disagree between the two. The GitHub Pages mirror builds the
+// same canonical URL, pointing here.
+export const SITE_URL = (import.meta.env.VITE_SITE_URL as string | undefined) ?? PUBLIC_URL;
 
 // The app repo's own Pages. A copy of the privacy policy has to stay there:
 // that URL is registered with the Microsoft Store listing. This site carries
@@ -28,12 +29,12 @@ export type PageKey = (typeof PAGES)[number];
 const SLUG: Record<PageKey, string> = {
   home: "", features: "features/", pricing: "pricing/", safety: "safety/", work: "work/", docs: "docs/", faq: "faq/", supporters: "supporters/", download: "download/", privacy: "privacy/",
 };
-/** Site-relative href of a page, e.g. /Aetox-landing/th/pricing/ */
+/** Site-relative href of a page, e.g. /th/pricing/ */
 export const pagePath = (lang: Lang, page: PageKey = "home") => `${BASE}${lang === "en" ? "/" : `/${lang}/`}${SLUG[page]}`;
 /** Absolute URL of a page, for canonical/alternate/og tags. */
 export const pageUrl = (lang: Lang, page: PageKey = "home") => new URL(`${lang === "en" ? "" : `${lang}/`}${SLUG[page]}`, SITE_URL).toString();
 export const privacyPath = (lang: Lang) => pagePath(lang, "privacy");
-/** One page of the docs section: /Aetox-landing/docs/first-run/ · no slug is the index. */
+/** One page of the docs section: /docs/first-run/ · no slug is the index. */
 export const docsPath = (lang: Lang, slug?: string) => `${pagePath(lang, "docs")}${slug ? `${slug}/` : ""}`;
 /** Absolute URL of a docs page, for its canonical tag. */
 export const docsUrl = (lang: Lang, slug?: string) => (slug ? new URL(`${slug}/`, pageUrl(lang, "docs")).toString() : pageUrl(lang, "docs"));

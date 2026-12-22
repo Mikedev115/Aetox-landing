@@ -1,11 +1,15 @@
-# Builds the static export and publishes it to GitHub Pages.
+# Builds the static export and publishes it to Cloudflare Pages, the public
+# site at https://aetox-landing.pages.dev. The same commit is mirrored to
+# GitHub Pages under /Aetox-landing because Android builds up to 0.3.52 read
+# mobile-latest.json from that address; the mirror job can go once no shipped
+# build points at it.
 #
 # Runs on every push to main, by hand, on `repository_dispatch` with event
 # type `aetox-release`, and once a day. The version badge is read from GitHub
 # Releases at build time, and nothing in the Aetox repo fires the dispatch —
 # the live page said v1.7.5 on 27 Sep 2026 with v1.9.0 out — so the daily
 # build is what keeps it current without a commit here.
-name: Deploy to GitHub Pages
+name: Deploy to Cloudflare Pages
 
 on:
   push:
@@ -22,11 +26,11 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  group: deploy-site
   cancel-in-progress: true
 
 jobs:
-  build:
+  cloudflare:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -39,16 +43,31 @@ jobs:
         env:
           # raises the Releases API rate limit; the token is read-only here
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - uses: actions/upload-pages-artifact@v3
+      - uses: cloudflare/wrangler-action@v3
         with:
-          path: build
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: f9cb5f30bf5227a367ae2549a11726e7
+          command: pages deploy --project-name=aetox-landing --branch=main
 
-  deploy:
-    needs: build
+  pages-mirror:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        env:
+          # project site under /Aetox-landing instead of a domain root
+          GITHUB_PAGES: "1"
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: build
       - id: deployment
         uses: actions/deploy-pages@v4
