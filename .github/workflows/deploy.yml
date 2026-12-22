@@ -43,11 +43,12 @@ jobs:
         env:
           # raises the Releases API rate limit; the token is read-only here
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - uses: cloudflare/wrangler-action@v3
+      - uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: f9cb5f30bf5227a367ae2549a11726e7
-          command: pages deploy --project-name=aetox-landing --branch=main
+          wranglerVersion: "4.177.0"
+          command: pages deploy build --project-name=aetox-landing --branch=main
 
   pages-mirror:
     runs-on: ubuntu-latest
