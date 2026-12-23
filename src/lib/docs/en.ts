@@ -131,9 +131,9 @@ export const docsEn: DocsDict = {
         { t: "table", head: ["Level", "What it means"], rows: [
           ["**Ask**", "Every tool call waits for you. Slowest, and the one to choose on a machine you care about."],
           ["**Unsafe only**", "Reads, edits inside the project and running the project's tests go ahead; anything that can hurt the machine or reach outside it waits for you."],
-          ["**Full access**", "Nothing waits. For a machine you can throw away, or a project that is already in git."],
+          ["**Full access**", "Almost nothing waits. For a machine you can throw away, or a project that is already in git."],
         ] },
-        { t: "note", kind: "warn", title: "Two things are asked at every level", text: "Publishing anything outside the machine, and stopping a program by name, are confirmed even at **Full access**." },
+        { t: "note", kind: "warn", title: "Full access really is full", text: "**Ask** and **Unsafe only** stop before anything is published outside the machine or a program is closed by name. **Full access** does not. It still asks for two things only: opening a `.env` file, and the first login to another machine." },
         { t: "p", text: "Change the level in **Settings › General › tool permission**, or from the chip beside the message box while you are writing — the choice belongs to you, not to the chat." },
         { t: "h2", text: "After the wizard" },
         { t: "ul", items: [
@@ -396,7 +396,7 @@ export const docsEn: DocsDict = {
         { t: "p", text: "An MCP server adds tools Aetox does not ship: your own database, a tracker, a service you use. Add one in **Capabilities › MCP servers** — an address or a command, a key if it needs one — then press **Test**, which connects, initialises and lists the tools that came back." },
         { t: "ul", items: [
           "A server is listed for the desks and agents you tick, not for everything at once.",
-          "Every tool that comes from an MCP server asks before it runs, at every permission level.",
+          "A tool from an MCP server that does not say what it does asks before it runs on **Ask** and **Unsafe only**. On **Full access** it does not ask.",
           "The list is one file, `%APPDATA%\\Aetox\\mcp-servers.json`, so it can be copied to another machine.",
           "A server run from a command that dies or misses the handshake is reported as local, not network — the problem is the program on this machine, not the wire",
         ] },

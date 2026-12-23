@@ -411,7 +411,7 @@ export const en = {
     ],
     more: "Learn more",
     scope:
-      "On scope, let us be precise: with a project open it works inside that folder plus the ones you added. With no project open it sees the whole machine, and the files it writes land in that session's output folder. How often it asks first depends on the permission level you pick; publishing anything outside is asked about at every level, and every command is logged. These rules are checks inside Aetox's own code, not an operating-system sandbox: if the machine holds data you cannot lose, use an API key dedicated to Aetox and run it in a VM or Windows Sandbox.",
+      "On scope, let us be precise: with a project open it works inside that folder plus the ones you added. With no project open it sees the whole machine, and the files it writes land in that session's output folder. How often it asks first depends on the permission level you pick; publishing anything outside is asked about unless you chose Full access, and every command is logged. These rules are checks inside Aetox's own code, not an operating-system sandbox: if the machine holds data you cannot lose, use an API key dedicated to Aetox and run it in a VM or Windows Sandbox.",
   },
   work: {
     h2: "Real work, not staged demos",
@@ -464,7 +464,7 @@ export const en = {
         q: "What can it access on my machine",
         a: [
           "With a project open, it stays in that folder plus the ones you added. With no project open, it sees the whole machine, and the files it writes land in that session's output folder.",
-          "What it can never open in any mode is the key and password stores: `.ssh` `.aws` `.gnupg`, the Windows credential store and every brand's browser profile. How often it asks first depends on the permission level you pick; publishing anything outside is asked about at every level, and every command is logged.",
+          "What it can never open in any mode is the key and password stores: `.ssh` `.aws` `.gnupg`, the Windows credential store and every brand's browser profile. How often it asks first depends on the permission level you pick; publishing anything outside is asked about unless you chose Full access, and every command is logged.",
           "These rules are checks in Aetox's own code, not an operating-system sandbox. On a machine with data you cannot lose, give Aetox an API key of its own and run it in a VM or Windows Sandbox.",
         ],
       },
