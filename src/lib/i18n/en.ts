@@ -35,50 +35,57 @@ export const en = {
     backToTop: "Aetox, back to top",
   },
   hero: {
-    eyebrow: "The Model Multiplier.",
-    h1Before: "Hand it over. ",
-    h1Highlight: "We'll run it.",
-    h1After: "",
+    h1: "Hand it over. We'll run it.",
     lede: "Say what you want. Aetox lines up the team and the tools, and hands back finished work.",
     download: "Download for Windows",
     other: "All ways to install",
-    fine: "One {INSTALLER_MB} MB installer · bring your own model, or run one locally for free",
+    size: "{INSTALLER_MB} MB installer",
     osWin: "Windows 10/11",
     osLinux: "Linux",
     osBeta: "beta",
     osWinAria: "Download Aetox for Windows 10 and 11",
     osLinuxAria: "Download Aetox for Linux, in beta",
   },
-  // The two doors under the hero, each selling one thing (AGENTS.md § Product direction):
-  // the assistant lets you delegate more, Code lets the model finish more.
-  doors: {
-    ceo: {
-      k: "Assistant · Teams",
-      h1: "Fits your work — ",
-      hl: "you don't fit yourself to it",
-      kicker: "Build a company on your computer: you're the CEO, the rest is your team.",
-      p: "Meeting audio, receipts, files or research return as real files in your folder, not chat text. It knows you in parts without carrying everything in every request. Set the goal and hand over the whole job: the Content team ships with the installer ready to work; you approve what goes out.",
-      chain: ["You", "Assistant", "Company", "Department", "Team", "Agent"],
-      feed: [
-        { who: "content", what: "Cocoa launch post drafted, sent to editor" },
-        { who: "editor", what: "Reviewed, sent back with 2 word fixes" },
-        { who: "video", what: "15-second clip rendered · menu-cocoa.mp4" },
-        { who: "waiting on you", what: "Approve the post for the shop page", ask: true },
+  // The home page's own copy: the stage's tabs (each a take from the app), then
+  // one card per claim. Prose elsewhere tells each of these in full.
+  home: {
+    stage: {
+      label: "The app, one job per tab",
+      note: "Scripted walkthroughs of the real app, not benchmark runs.",
+      pause: "Pause all motion",
+      play: "Play motion",
+      tabs: [
+        { k: "Build a site", alt: "Aetox building a one-page coffee shop site: the request, a finished four-step plan in the chat, and the full plan open on the right" },
+        { k: "Fix code", alt: "Aetox in a code project: a coupon bug fixed, the two changed files listed with their line counts, and the project's 42 tests passing in the terminal" },
+        { k: "Hand it to a team", alt: "Aetox handing three launch posts to the content team, with the team room open: the assistant and the team's head each on camera, working" },
+        { k: "Cut a video", alt: "Aetox's cutting room beside the chat: a promo clip on a timeline with its title, voice, subtitles and music tracks" },
       ],
-      more: "How Assistant & Teams work",
     },
+    h2: "Your model, doing more",
     code: {
-      k: "Developer",
-      h1: "Code that runs — ",
-      hl: "and it remembers what this project decided",
-      p: "Opens the real project: real files, an editor, a terminal, language server and git. Runs the project's own tests before saying done, and remembers per project so nothing needs explaining twice. The system makes the model write better code — that is the only thing we sell for code.",
-      nums: [
-        { n: "{SECURE_US}%", vs: "vs {SECURE_NEXT}%", s: "Secure code · GPT-6 Luna" },
-        { n: "{SECURE_TERRA}%", vs: "vs {SECURE_TERRA_NEXT}%", s: "Secure code · GPT-5.6 Terra" },
-      ],
-      cond: "CWEval, hidden tests, 3 rounds, against the next-best harness (omp on Luna; OpenCode, omp and pi tie on Terra); the same model on every harness. [The report and where Aetox loses](REPORTS)",
-      more: "How the Developer desk works",
+      h: "Safer code from the same model",
+      p: "It opens the real project and runs the project's own tests before saying done.",
+      cond: "CWEval, hidden tests, 3 rounds, GPT-6 Luna on every harness. [The report and where Aetox loses](REPORTS)",
     },
+    models: { h: "{PROVIDERS} providers", p: "Sign in, paste a key, or run one on your own machine for free.", more: "See all of them" },
+    team: {
+      h: "Hand the whole job to a team",
+      p: "Each agent does its part and passes it on. You approve what goes out.",
+      feed: [
+        { who: "content", what: "Cocoa launch post drafted" },
+        { who: "editor", what: "Reviewed, sent back 2 word fixes" },
+        { who: "you", what: "The post, before the shop page", ask: "Approve" },
+      ],
+      more: "How teams work",
+    },
+    docs: {
+      h: "Work comes back as real files",
+      p: "Pages set to Thai, English and Chinese standards, and workbooks that keep their formulas.",
+      alts: ["A quotation in Thai", "A report in English", "An official letter in Chinese"],
+      more: "Documents and spreadsheets",
+    },
+    voice: { h: "Say it instead", p: "Your words appear in the composer as you speak, or talk it through on a call.", say: "Sum up this morning's meeting, then draft the email to the team" },
+    weight: { h: "{X}× smaller than VS Code", p: "Disk used after install, v{RELEASED_VERSION}, both files.", more: "The full comparison" },
   },
   // The proof wall on /features/: one card per area, every card the same shape.
   // `n` is Aetox, `vs` what it was compared with, `cond` the model and the test.
@@ -103,14 +110,6 @@ export const en = {
       { b: "A check before it hands work back.", s: "It runs the tests, opens the file it made, and says what it could not prove." },
     ],
     foot: "The same harness drives all {PROVIDERS} providers, so the gain moves with you when you change models.",
-  },
-  demo: {
-    h2: "One job, start to finish",
-    sub: "A one-page coffee shop site: the plan, every tool step, and the finished page, in the app as it runs.",
-    note: "Scripted walkthrough of the real app, not a benchmark run.",
-    imgAlt:
-      "The Aetox window: a request for a one-page coffee shop site, a four-step plan appearing in the chat and ticking off one step at a time, while the artifacts panel on the right shows the full plan and how it will know it is done",
-    frameAddr: "Aetox · plan 4/4",
   },
   models: {
     h2: "Bring the model you already pay for",
@@ -169,7 +168,6 @@ export const en = {
       { k: "Keep your prompts", s: "a .md in prompts/ becomes a /name, arguments included" },
       { k: "Hire a worker", s: "it brings its own skills, MCP servers and opening line" },
       { k: "Ship it as one pack", s: "skills, prompts, agents, teams, hooks, MCP servers and rooms in one install" },
-      { k: "Build your own work room", s: "design the 3D space on the right as you like" },
       { k: "Make the system look like yours", s: "set the background to your own style" },
     ],
     powered: "Powered by Aetox Harness",
@@ -182,11 +180,6 @@ export const en = {
       "152 MCP servers wait on a shelf, half of them labelled with what they cost in tokens before you install one; a server adds names, not a whole set of schemas",
       "Memory is split by category and by detail, so the agent reaches what it needs without loading all of it at once",
     ],
-    teaser: {
-      h2: "Build an environment of your own",
-      p: "Add the tools you need, a work room of your own and your own look — the context architecture keeps it cheap.",
-      btn: "What you can add",
-    },
     result: {
       lead: "The result:",
       body: "the agent reaches every tool and every piece of knowledge it needs, using only the context that requires it — saving tokens, and carrying nothing it is not using.",
@@ -222,28 +215,12 @@ export const en = {
   },
   company: {
     kick: "Team · department · company",
-    h2: ["Your AI company", "works the whole building"],
-    p: "Tell one assistant. It hands the whole job to a team, a department or the company you appointed, and you watch every one of them work in the company room.",
-    alt: "The Aetox company room: a wooden-floored office behind glass walls, robot agents named content, editor and video at their desks, a hologram globe in the middle",
-    live: "Live · company room · content team",
-    kpi: ["Done today", "Working", "Waiting on you"],
-    pins: [
-      { tool: "doc_write", what: "launch post" },
-      { tool: "review", what: "2 fixes" },
-      { tool: "video · render", what: "" },
-      { tool: "Team head", what: "collecting" },
-    ],
-    feed: [
-      { who: "content", what: "Draft of the hot cocoa launch post done, sent to editor" },
-      { who: "editor", what: "Reviewed, sent back with 2 word fixes" },
-      { who: "content", what: "Fixed what editor asked, second round sent" },
-      { who: "video", what: "15-second clip rendered · menu-cocoa.mp4" },
-      { who: "team head", what: "Post, cover and clip collected, sent to the assistant" },
-      { who: "waiting on you", what: "Approve the post for the shop page", ask: true },
-    ],
+    h2: "Your AI company, at work for you",
+    p: "Tell one assistant. It hands the whole job to a team, a department or the company you appointed, and the team room shows you every one of them at work.",
+    alt: "The Aetox team room beside the chat: the assistant as CEO on one camera, the content team's head at work on another, with the files it has written so far",
     chain: ["You", "Assistant", "Company", "Department", "Team", "Agent"],
     pillars: [
-      { title: "Watch everyone work", body: "Each agent sits at a desk and moves with the tool it is using. Heads have their own desk and rank, finished work is carried over, and the room comes as a campus or a single building." },
+      { title: "Everyone on camera", body: "The team room gives the assistant and each agent a camera of their own: what it is doing now, the files it has touched, and a live view you can open, or stop." },
       { title: "Every head thinks for itself", body: "Your words reach the head of every rung exactly as you wrote them. Heads split the work, review their people and send it back for fixes. A department hands work to several teams at once." },
       { title: "The result is real files", body: "Work lands in the team's folder and shows up as cards in the assistant's answer. Anything that would be posted or sent outside, the assistant asks you about first." },
     ],
@@ -330,7 +307,7 @@ export const en = {
       {
         title: "Team",
         body: "Tell the assistant what you want. It does the work itself, or hands the whole job to a team, a department or the whole company you appointed, in your own words, and reports back in the same chat. The work shows as one tree. Stop any row, answer a question right where it was asked.",
-        alt: "The delegation tree: the assistant hands the job to the content team, whose head splits it between a writer, a designer and an editor, each row with its status and files",
+        alt: "Aetox's team room: the assistant on camera as CEO, waiting on the content team's head, who is at work",
       },
       {
         title: "Install by asking",
@@ -392,7 +369,7 @@ export const en = {
     kpis: [
       { unit: "MB", k: "Disk on your machine", s: "Two files · installer {INSTALLER_MB} MB" },
       { unit: "tests", k: "Pass before release", s: "Go {TESTS_GO} · UI {TESTS_UI}" },
-      { unit: "107k", k: "Context at the end of a real session", s: "190k when the main agent reads it all · 4 Oct 2026" },
+      { v: "{CTX_HELPERS}", unit: "tokens", k: "Context at the end of a real session", s: "190k when the main agent reads it all · 4 Oct 2026" },
       { unit: "tools", k: "In the model's hands from install", s: "About {TOKENS_PER_REQUEST} tokens per request" },
     ],
   },

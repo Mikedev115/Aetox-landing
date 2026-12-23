@@ -21,7 +21,7 @@
 
   // The other kind of node: a scrap of the work itself — a file it wrote, a
   // command it ran, a token of the code it reads. Drawn as monospace text; the
-  // kind picks the colour (files in ink, commands dim, keywords in the blue).
+  // kind picks the colour (files and keywords in ink, commands dim).
   type Kind = "file" | "cmd" | "kw";
   const CODE: [string, Kind][] = [
     ["receipts.xlsx", "file"], ["summary.docx", "file"], ["crm-compare.csv", "file"], ["index.html", "file"], ["notes.md", "file"],
@@ -49,6 +49,8 @@
 </script>
 
 <script lang="ts">
+  import { motion } from "#lib/motion.svelte.ts";
+
   let { t }: { t: Dict["network"] } = $props();
 
   let root: HTMLElement;
@@ -75,6 +77,11 @@
       visible = false,
       progress = reduced ? 1 : 0;
     let nodes: Node[] = [];
+    // Work moving through the field: small lights that run along the lines, node to
+    // node. And the pointer is one more node: whatever is near ties itself to it.
+    let runs: { a: Node; b: Node; k: number; v: number }[] = [];
+    let px = -1,
+      py = -1;
     const marks = loadMarks();
 
     const seed = () => {
@@ -153,6 +160,38 @@
           ctx.stroke();
         }
       }
+      if (px >= 0) {
+        for (const n of nodes) {
+          const d = Math.hypot(n.x - px, n.y - py);
+          if (d > reach * 1.15) continue;
+          ctx.strokeStyle = `rgba(${c},${(1 - d / (reach * 1.15)) * 0.6 * glow})`;
+          ctx.beginPath();
+          ctx.moveTo(px, py);
+          ctx.lineTo(n.x, n.y);
+          ctx.stroke();
+        }
+      }
+      for (const r of runs) {
+        const x = r.a.x + (r.b.x - r.a.x) * r.k,
+          y = r.a.y + (r.b.y - r.a.y) * r.k;
+        const tail = Math.max(0, r.k - 0.22);
+        const tx = r.a.x + (r.b.x - r.a.x) * tail,
+          ty = r.a.y + (r.b.y - r.a.y) * tail;
+        const g = ctx.createLinearGradient(tx, ty, x, y);
+        g.addColorStop(0, `rgba(${c},0)`);
+        g.addColorStop(1, `rgba(${c},${0.9 * glow})`);
+        ctx.strokeStyle = g;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(tx, ty);
+        ctx.lineTo(x, y);
+        ctx.stroke();
+        ctx.lineWidth = 0.75;
+        ctx.fillStyle = `rgba(${c},${glow})`;
+        ctx.beginPath();
+        ctx.arc(x, y, 1.9, 0, Math.PI * 2);
+        ctx.fill();
+      }
       // plain nodes
       for (const n of nodes) {
         if (n.img || n.text) continue;
@@ -163,9 +202,9 @@
       }
       // code: a monospace chip hanging off the node — filled so the lines
       // behind do not run through the letters, a hairline border, the text
-      // coloured by kind; keyword chips carry the blue on the border too
+      // weighted by kind; keyword chips carry a stronger border
       const light = document.documentElement.dataset.theme === "light";
-      const kw = light ? "47,107,255" : "127,176,255";
+      const kw = light ? "20,21,23" : "242,242,242";
       const chipBg = light ? "255,255,255" : "10,10,10";
       ctx.textBaseline = "middle";
       for (const n of nodes) {
@@ -222,6 +261,26 @@
         if (n.y < -20) n.y = h + 20;
         else if (n.y > h + 20) n.y = -20;
       }
+      const reach = Math.min(190, w * 0.16);
+      const next = (a: Node, not?: Node) => {
+        const near = nodes.filter((b) => b !== a && b !== not && Math.hypot(a.x - b.x, a.y - b.y) < reach * 0.8);
+        return near[(Math.random() * near.length) | 0];
+      };
+      while (runs.length < 14 && nodes.length) {
+        const a = nodes[(Math.random() * nodes.length) | 0],
+          b = next(a);
+        runs.push({ a, b: b ?? a, k: b ? Math.random() : 1, v: 0.008 + Math.random() * 0.012 });
+      }
+      // a light that reaches its node goes on to another one near it
+      runs = runs.filter((r) => {
+        if ((r.k += r.v) < 1) return true;
+        const b = nodes.includes(r.b) && r.a !== r.b ? next(r.b, r.a) : undefined;
+        if (!b || Math.hypot(r.b.x - b.x, r.b.y - b.y) > reach) return false;
+        r.a = r.b;
+        r.b = b;
+        r.k = 0;
+        return true;
+      });
     };
 
     // where we are in the tall block: 0 at its top edge, 1 when its bottom
@@ -244,12 +303,23 @@
 
     const loop = () => {
       if (visible) {
-        if (!reduced) step();
+        if (!reduced && !motion.still) step();
         measure();
         draw();
       }
       raf = requestAnimationFrame(loop);
     };
+
+    const point = (e: PointerEvent) => {
+      const r = cv.getBoundingClientRect();
+      px = e.clientX - r.left;
+      py = e.clientY - r.top;
+    };
+    const unpoint = () => (px = py = -1);
+    if (!reduced && matchMedia("(hover: hover)").matches) {
+      sec.addEventListener("pointermove", point, { passive: true });
+      sec.addEventListener("pointerleave", unpoint);
+    }
 
     size();
     measure();
@@ -275,6 +345,8 @@
       ro.disconnect();
       io.disconnect();
       mo.disconnect();
+      sec.removeEventListener("pointermove", point);
+      sec.removeEventListener("pointerleave", unpoint);
     };
   });
 </script>

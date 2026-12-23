@@ -1,9 +1,9 @@
 <script lang="ts" module>
   import type { Dict, Lang } from "#lib/i18n/index.ts";
-  import { asset, assetLang } from "#lib/site.ts";
+  import { appShot } from "#lib/site.ts";
 
   // The cut room: one loop of the app's editor for `.cut` files beside the copy.
-  // `cut-<lang>.mp4` with a WebP poster of its last frame, 1148×718 like the
+  // `cut-<lang>-<theme>.mp4` with a WebP poster of its last frame, 1148×718 like the
   // mode loops (the studio's landing/shoot-cut.mjs). The .cut it opens was made
   // by the real engine, so the proof line's numbers are that run's.
 </script>
@@ -23,8 +23,8 @@
         className="vcut-frame"
         addr={t.addr}
         shot={{
-          src: asset(`cut-${assetLang(lang)}.webp`),
-          video: asset(`cut-${assetLang(lang)}.mp4`),
+          ...appShot("cut", lang),
+          video: appShot("cut", lang, "mp4"),
           width: 1148,
           height: 718,
           alt: t.alt,

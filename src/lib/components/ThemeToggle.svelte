@@ -1,11 +1,13 @@
 <script lang="ts">
+  import { reducedMotion } from "#lib/motion.svelte.ts";
+
   const KEY = "aetox-theme";
 
   let { label }: { label: string } = $props();
 
   function apply(t: "light" | "dark") {
     document.documentElement.dataset.theme = t;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", t === "light" ? "#ffffff" : "#000000");
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", t === "light" ? "#f6f7f8" : "#0a0a0a");
   }
 
   // The pre-paint script in app.html has already set data-theme by the time
@@ -24,9 +26,31 @@
     }
   });
 
-  function toggle() {
+  // The new theme spreads out from the button as a circle; where the browser
+  // cannot, or the visitor wants no motion, it simply changes.
+  function swap(next: "light" | "dark", from: HTMLElement) {
+    const root = document.documentElement;
+    if (!document.startViewTransition || reducedMotion()) return apply(next);
+    const b = from.getBoundingClientRect();
+    const x = b.left + b.width / 2,
+      y = b.top + b.height / 2;
+    const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    root.dataset.swap = "";
+    const vt = document.startViewTransition(() => apply(next));
+    vt.ready
+      .then(() =>
+        root.animate(
+          { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
+          { duration: 620, easing: "cubic-bezier(.6,0,.2,1)", pseudoElement: "::view-transition-new(root)" },
+        ),
+      )
+      .catch(() => {});
+    vt.finished.finally(() => delete root.dataset.swap);
+  }
+
+  function toggle(e: MouseEvent) {
     const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
-    apply(next);
+    swap(next, e.currentTarget as HTMLElement);
     try {
       localStorage.setItem(KEY, next);
     } catch {

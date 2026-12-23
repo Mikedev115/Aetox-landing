@@ -7,9 +7,9 @@
 
   // The top bar is the same on every page. Each entry is a page of its own —
   // no in-page anchors — and the one we are on is marked. The policy is not in
-  // the bar; it lives in the footer with the other policies. Under the bar sits
-  // one line of announcement: the current release, as a badge plus a sentence,
-  // linking to the release notes — the version used to be a badge in the bar.
+  // the bar; it lives in the footer with the other policies. The current release is
+  // a badge beside the name, linking to its notes; the sentence that used to run
+  // under the bar is the badge's label.
   let {
     t,
     lang,
@@ -29,10 +29,11 @@
 </script>
 
 <header>
-  <div class="wrap bar">
+  <div class="wrap"><div class="bar">
     <a class="lockup" href={pagePath(lang)} aria-label={t.backToTop}>
       <svg class="mark" aria-hidden="true"><use href="#logoA" /></svg><span>Aetox harness</span>
     </a>
+    <a class="release" href={RELEASES} aria-label="{t.announceBefore}{version}{t.announceAfter}" title="{t.announceBefore}{version}{t.announceAfter}">v{version}</a>
     <nav id="nav" class="primary" class:open aria-label="Main">
       {#each links.slice(0, 1) as [key, label] (key)}
         <a href={pagePath(lang, key)} aria-current={key === page ? "page" : undefined}>{label}</a>
@@ -77,9 +78,5 @@
         >
       </button>
     </div>
-  </div>
-  <a class="announce" href={RELEASES}>
-    <span class="badge">{`v${version}`}</span>
-    <span class="txt">{t.announceBefore}{version}{t.announceAfter}<span class="arr" aria-hidden="true"> →</span></span>
-  </a>
+  </div></div>
 </header>

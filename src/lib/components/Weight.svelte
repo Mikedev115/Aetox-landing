@@ -8,7 +8,8 @@
   // Aetox per lib/numbers.ts. Widths are each value over VS Code's 1,171 MB —
   // Aetox's is DISK_MB / 1,171. If the size changes, BENCHMARK.md and the
   // multipliers in the dictionary's weight.foot change with it.
-  const ROWS = [
+  export const VS_CODE_MB = 1171;
+  export const ROWS = [
     { icon: "logoA", name: "Aetox", type: "aetox", mb: `${NUMBERS.DISK_MB} MB`, w: Math.round((Number(NUMBERS.DISK_MB) / 11.71) * 10) / 10, us: true },
     { icon: "lg-claude", name: "Claude Code", type: "CLI", mb: "236 MB", w: 20.2 },
     { icon: "lg-zed", name: "Zed", type: "IDE", mb: "419 MB", w: 35.8 },
@@ -18,7 +19,7 @@
     { icon: "lg-vscode", name: "VS Code", type: "IDE", mb: "1,171 MB", w: 100 },
   ];
 
-  // in the order of t.kpis
+  // in the order of t.kpis; an entry that measures something else carries its own `v`
   const KPI_VALUES = [NUMBERS.DISK_MB, NUMBERS.TESTS, NUMBERS.TURN_MS, NUMBERS.TOOLS];
 </script>
 
@@ -69,7 +70,7 @@
   <div class="kpis">
     {#each t.kpis as k, i (k.k)}
       <div class="kpi">
-        <b>{KPI_VALUES[i]}<small>{k.unit}</small></b>
+        <b>{"v" in k ? k.v : KPI_VALUES[i]}<small>{k.unit}</small></b>
         <div class="k">{k.k}</div>
         <div class="s">{k.s}</div>
       </div>

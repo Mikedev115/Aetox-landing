@@ -4,6 +4,9 @@
   import type { LayoutProps } from "./$types";
   import Header from "#lib/components/Header.svelte";
   import Footer from "#lib/components/Footer.svelte";
+  import { afterNavigate, onNavigate } from "$app/navigation";
+  import { enliven, reducedMotion } from "#lib/motion.svelte.ts";
+  import { followTheme } from "#lib/theme.svelte.ts";
   import Lightbox from "#lib/components/dialogs/Lightbox.svelte";
   import ProviderDialog from "#lib/components/dialogs/ProviderDialog.svelte";
 
@@ -14,6 +17,24 @@
   // only that the header knows which page it is on (so the nav marks it and the
   // language button lands on the same page in the other language).
   let { data, children }: LayoutProps = $props();
+
+  $effect(followTheme);
+
+  // What moves on a page is set up after each arrival and taken down before the next.
+  let calm: (() => void) | undefined;
+  afterNavigate(() => {
+    calm?.();
+    calm = enliven();
+  });
+  onNavigate((nav) => {
+    if (!document.startViewTransition || reducedMotion() || nav.from?.url.pathname === nav.to?.url.pathname) return;
+    return new Promise((go) => {
+      document.startViewTransition(async () => {
+        go();
+        await nav.complete;
+      });
+    });
+  });
 
   const suffix = $derived(data.slug ? `${data.slug}/` : "");
   const mainClass = $derived(data.page === "privacy" ? "doc" : undefined);

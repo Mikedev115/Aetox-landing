@@ -97,6 +97,12 @@ export const asset = (name: string) => `${BASE}/assets/${name}`;
 // zh shoot exists, rather than asking for files that are not there.
 export const assetLang = (lang: Lang): "en" | "th" => (lang === "th" ? "th" : "en");
 
+/** A picture of the app, shot in both of its themes: `<name>-<lang>-<dark|light>.webp`. */
+export const appShot = (name: string, lang: Lang, ext: "webp" | "mp4" = "webp") => {
+  const file = (theme: string) => asset(`${name}-${assetLang(lang)}-${theme}.${ext}`);
+  return { src: file("dark"), light: file("light") };
+};
+
 /** The share card for a page, one per language (the home hero and its proof). */
 // Chinese has no card of its own yet, so it shares the English one.
 export const ogImage = (lang: Lang) => new URL(lang === "th" ? "assets/og-th.png" : "assets/og.png", SITE_URL).toString();

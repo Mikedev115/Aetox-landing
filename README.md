@@ -22,8 +22,8 @@ npm run check      # svelte-check
 เว็บเป็นหลายหน้า ไม่ใช่หน้าเดียวยาว ๆ — แนวเดียวกับ chatgpt.com: เมนูบนทุกอันคือหน้าของตัวเอง หน้าแรกเล่าเรื่องแบบย่อแล้วชี้ไปหน้าเต็ม ตัวติดตั้งรวมอยู่ที่ `/download/` ที่เดียว นโยบายอยู่ใน footer
 
 ```
-/            ภาพรวม — Hero · 3 โหมด · teaser ของ features/pricing/safety/work · CTA
-/features/   งานทั้ง 11 อย่างเป็นตาราง
+/            ภาพรวม — Hero พร้อมแอปบนเวที (4 แท็บ) · การ์ด 6 ใบ · ทางเข้าแต่ละด้าน · CTA
+/features/   ทุกด้านแบบเต็ม: ตัวเลข · โหมด · harness · ทีม · ห้องตัดต่อ · เอกสาร · โมเดล · งาน 11 อย่าง
 /pricing/    สองเส้นทาง + ผู้ให้บริการ + กราฟน้ำหนัก + KPI
 /safety/     การ์ดความปลอดภัย + ขอบเขตการเข้าถึง + ลิงก์นโยบายทั้งหมด
 /work/       งานจริง 3 ชิ้น + case studies
@@ -62,53 +62,70 @@ static/assets/              ภาพและวิดีโอของแอ�
 
 ## ดีไซน์
 
-ภาษาภาพตั้งแต่ 20 ก.ย. 2026 ถอดมาจาก tryprofound.com: พื้นดำล้วน หมึกเดียว (#edf2f5) เส้นขอบสีเดียว (#232323) ที่วาดทุกกรอบ หัวเรื่อง Inter น้ำหนัก 500 ขนาด 48px tracking -0.0225em ปุ่มสูง 32px มุม 8px คอนเทนเนอร์ 1088px มีเส้นประแนวตั้งสองข้าง ระยะห่างระหว่าง section 120px หัว section ชิดซ้าย การ์ดใหญ่เป็นสี่เหลี่ยมมีขอบ ไม่ถมสี ทั้งหมดอยู่ใน token ต้นไฟล์ `src/globals.css`
+ตั้งแต่ 24 ธ.ค. 2026 เว็บใช้พาเลตต์ **Graphite** ของแอปทั้งสองโทน (`graphite` / `graphite-light` ใน `desktop/frontend/src/styles/theme.css` ของรีโปแอป)
+หน้าเว็บกับภาพแอปที่วางอยู่บนมันจึงเป็นสีเทาชุดเดียวกัน (ก่อนหน้านี้เป็นภาษาภาพจาก tryprofound.com: ดำล้วน เส้นขอบบาง เส้นประสองข้าง)
 
-สองชิ้นที่เป็น canvas: `src/lib/components/ui/HeroLight.svelte` (ลำแสงหลัง h1 บนหน้าแรก) และ `src/lib/components/Network.svelte` (สนามโหนดจากไอคอน provider ใน sprite + ประโยคที่ค่อยชัดจากเบลอตามการเลื่อน, section สูง 250vh ข้างในติดหนึบ) ทั้งคู่ปิดแอนิเมชันเมื่อ `prefers-reduced-motion`
+- ไม่มีสีเน้น หมึกคือสีเน้น สีอื่นมีไว้บอกสถานะ (`--ok`) กับปุ่มเสียง (`--voice`) เท่านั้น
+- ความลึกมาจากการ์ด (`--bg-card`) ที่ต่างจากพื้น (`--bg`) หนึ่งขั้น ทั้งโทนมืดและสว่าง ไม่ใช้ตารางเส้นบาง
+- มุมการ์ด 20px ปุ่ม 10px หัวเว็บเป็นแผงลอย คอนเทนเนอร์ 1240px หัวเรื่องหนา 600 · ไทยกับจีนไม่ใช้ letter-spacing
+- **ภาพแอปทุกภาพต้องมีสองโทน** หน้าโทนสว่างไม่โชว์ภาพแอปโทนมืด: ภาพนิ่งใส่คู่กันแล้วให้ CSS เลือก (`.on-dark` / `.on-light`) ส่วนวิดีโอเลือกไฟล์จาก `src/lib/theme.svelte.ts`
+
+token ทั้งหมดอยู่ต้นไฟล์ `src/globals.css`
+
+### การเคลื่อนไหว
+
+หน้าเว็บต้องไม่นิ่ง: แต่ละการ์ดขยับตามสิ่งที่มันพูด (คะแนนนับขึ้น งานส่งต่อในทีม คำที่พูดขึ้นในช่องพิมพ์) ทั้งหมดอยู่ใน `src/lib/motion.svelte.ts` กับ `src/globals.css` ไม่มีไลบรารี
+
+- **เวทีแอป** (`AppStage.svelte`) เล่นคลิปของแท็บ จบแล้วไปแท็บถัดไปเอง เส้นใต้แท็บคือความคืบหน้าของคลิป · กดแท็บเมื่อไหร่ก็หยุดเดินเองและวนแท็บนั้น
+- **ของที่เข้าจอ** `enliven()` ซ่อนเฉพาะสิ่งที่อยู่ใต้จอแรก (`data-arrive`) แล้วปล่อยเข้าทีละใบ การ์ดแบบใหม่ให้เติม selector ใน `ARRIVE` / `BLOOM`
+- สลับธีมกระจายเป็นวงกลมจากปุ่ม และเปลี่ยนหน้าแบบ cross-fade ด้วย View Transitions
+- **กติกา**: ไม่มีสคริปต์หรือเปิด `prefers-reduced-motion` ต้องอ่านได้ครบ · ลูปเดินเฉพาะตอนอยู่บนจอ · ปุ่มหยุดข้างเวทีหยุดทุกลูปบนหน้า (`data-still`, WCAG 2.2.2)
+
+สองชิ้นที่เป็น canvas: `src/lib/components/ui/HeroLight.svelte` (ลำแสงหลัง h1 บนหน้าแรก เฉพาะโทนมืด) และ `src/lib/components/Network.svelte` (หน้าแรกกับ `/features/`, สนามโหนดจากไอคอน provider ใน sprite + ประโยคที่ค่อยชัดจากเบลอตามการเลื่อน, section สูง 250vh ข้างในติดหนึบ) ทั้งคู่ปิดแอนิเมชันเมื่อ `prefers-reduced-motion`
 
 ## ภาพและวิดีโอ
 
-ชุดใหม่ทั้งหมด 13 ต.ค. 2026 (ชุดเดิมจาก 11 ก.ย. ถูกถอดทั้งชุด) แนวคิดจากเว็บใหญ่ (Linear, Cursor, Notion, Raycast, Claude):
-hero ตัวเดียวและขยับได้ · วิดีโอเฉพาะหัวข้อหลัก · การ์ดเล็กใช้ภาพ crop เฉพาะแผงที่พิสูจน์ประโยคบนการ์ด ไม่ย่อทั้งหน้าต่าง ·
-CTA ท้ายหน้าไม่มีภาพ · การ์ด "ความจำ" ถูกถอด 13 ต.ค. ตามฟีเจอร์ที่ถอดออกจากแอปไปแล้ว (เหลือ 11 การ์ด)
+ถ่ายใหม่ทั้งชุด 24 ธ.ค. 2026 ตาม UI v1.11.103 (ชุด 13 ต.ค. เป็น UI เก่าและมีแต่โทนมืด) แอปอยู่ในจอแรกของหน้าแรก ·
+การ์ดเล็กใช้ภาพ crop เฉพาะแผงที่พิสูจน์ประโยคบนการ์ด ไม่ย่อทั้งหน้าต่าง · CTA ท้ายหน้าไม่มีภาพ
 
 ทุกไฟล์ถ่ายจาก **โรงถ่าย** `D:\Aetox\Aetox\promo` — คอมโพเนนต์จริงของแอปกับข้อมูลในบท ถ่ายซ้ำได้ภาพเดิมทุกครั้ง
-ไม่มีชื่อ path หรือคีย์จริงหลุด ทุกไฟล์มีคู่ `-th` / `-en` และกว้างเป็น 2 เท่าของที่วาดบนจอพอดี:
+ไม่มีชื่อ path หรือคีย์จริงหลุด ชื่อไฟล์คือ `<ชื่อ>-<th|en>-<dark|light>` (`appShot()` ใน `src/lib/site.ts`) หน้าภาษาจีนใช้ชุด en:
 
-| ไฟล์ | ที่วาง | วาดที่ (CSS px) | ไฟล์ |
-|---|---|---|---|
-| `hero-*.mp4` + `.webp` (poster) | Hero หน้าแรก | 1008 × 599 | 2016 × 1198 วิดีโอวน ~20 วิ |
-| `mode-assist/code/team-*.mp4` + `.webp` | 3 โหมด (เล่นเฉพาะแท็บที่เลือก) | 574 × 359 | 1148 × 718 วิดีโอวน ~13 วิ |
-| `uc-*-*.webp` | การ์ดใน carousel / `/features/` | 374 × 271 | 748 × 542 |
-| `company-*.mp4` + `.webp` + `.json` | section "บริษัท AI ของคุณ" (ห้องบริษัท 3D, กล้องนิ่ง แพน/ซูมด้วย CSS) | 1008 × 599 | 2016 × 1198 วิดีโอวน ~21 วิ · `.json` = ตำแหน่ง px บน poster ของเอเจนต์ โต๊ะ และโฮโลแกรม สำหรับวางป้าย |
-| `cut-*.mp4` + `.webp` | section "สร้างและตัดวิดีโอ" (ห้องตัดต่อข้างแชท, `src/lib/components/VideoCut.svelte`) | 574 × 359 | 1148 × 718 วิดีโอวน ~12 วิ |
+| ไฟล์ | ที่วาง | ไฟล์ |
+|---|---|---|
+| `app-web/code/team/video-*.webp` | เวทีบนหน้าแรก แท็บละภาพ · `app-team` ใช้ซ้ำใน section ทีมของ `/features/` | 2400 × 1433 |
+| `app-*.mp4` | คลิปของเวทีเดียวกัน ตั้งแต่พิมพ์สั่งจนเสร็จ · `.webp` ข้างบนคือจอที่เสร็จแล้ว ใช้ก่อนคลิปพร้อมและตอนไม่เล่น | 1920 × 1146 · ~1 MB |
+| `mode-assist/code-*.mp4` + `.webp` | สองโหมดบน `/features/` (เล่นเฉพาะแท็บที่เลือก) | 1148 × 718 วิดีโอวน |
+| `cut-*.mp4` + `.webp` | section "สร้างและตัดวิดีโอ" (`VideoCut.svelte`) | 1148 × 718 วิดีโอวน |
+| `uc-*.webp` | การ์ดบน `/features/` | 748 × 542 |
+| `hero-<th|en>.mp4` | ไม่ได้ใช้บนเว็บนี้แล้ว **ห้ามลบ** README สามภาษาของรีโปแอปลิงก์มาที่ไฟล์นี้ (UI เดือนต.ค.) | 2016 × 1198 |
+| `uc-terminal-<th|en>.webp` | การ์ดเทอร์มินัล มีโทนเดียว เพราะสีเป็นของ Windows Terminal | 748 × 542 |
 
-วิดีโอเข้ารหัส H.264 ~1.5 Mbit/s (ไฟล์ละ 1–2 MB) เล่นเองแบบปิดเสียง และหยุดอยู่ที่ poster เมื่อ `prefers-reduced-motion`
-— `src/lib/components/ui/Frame.svelte` รับ `shot.video` · `src/lib/components/Modes.svelte` สลับวิดีโอตามแท็บ
+วิดีโอเข้ารหัส H.264 ~1.5 Mbit/s เล่นเองแบบปิดเสียง และหยุดอยู่ที่ poster เมื่อ `prefers-reduced-motion`
+— `src/lib/components/ui/Frame.svelte` รับ `shot.light` และ `shot.video` · `src/lib/components/Modes.svelte` สลับวิดีโอตามแท็บ
 
 **ถ่ายใหม่** (ต้องมี Chrome และ ffmpeg ที่มี `h264_nvenc`; สคริปต์ชี้ไปที่ตัวของ CapCut):
 
 ```bash
-cd D:/Aetox/Aetox/promo && npx vite build && npx vite preview --port 5199   # หรือ preview "studio" ใน .claude/launch.json
-node landing/shoot-hero.mjs                 # S01
-node landing/shoot-modes.mjs                # S02–S04
-node landing/shoot-cards.mjs S05 S09 …      # การ์ด (ไม่ใส่ = ทุกใบ)
-node landing/shoot-company.mjs              # ห้องบริษัท 3D → promo/output/shots/company-*
-node landing/shoot-cut.mjs                  # S14 ห้องตัดต่อ → cut-*
-node landing/shoot-cards.mjs M1             # การ์ดห้องประชุม → M1-* (ก๊อปเป็น uc-meeting-*)
+cd D:/Aetox/Aetox/promo
+node tools/gen-bridge.mjs                   # ก่อนเสมอเมื่อแอปมี binding ใหม่ ไม่งั้น build ไม่ผ่าน
+npx vite build && npx vite preview --port 5199   # หรือ preview "studio" ใน .claude/launch.json · build ~3 นาที
+node landing/shoot-home.mjs                 # app-* ครบทุกแท็บ ภาษา และโทน (ใส่ชื่อเพื่อถ่ายบางส่วน: team th dark)
+node landing/shoot-home-clips.mjs           # คลิปของเวที app-*.mp4 (ใส่ชื่อเพื่อถ่ายบางส่วนได้เหมือนกัน)
+node landing/trim-home-clips.mjs            # ตัดช่วงพิมพ์ต้นคลิปและเร่งให้จบใน ~15 วิ → static/assets
+# ที่เหลือถ่ายทีละโทน: SHOT_THEME=graphite หรือ graphite-light
+SHOT_THEME=graphite-light SHOTS_OUT=D:/Aetox/aetox-landing/output/shots-graphite-light node landing/shoot-modes.mjs assist code
+SHOT_THEME=graphite-light SHOTS_OUT=… node landing/shoot-cut.mjs
+SHOT_THEME=graphite-light SHOTS_OUT=… node landing/shoot-cards.mjs S05 S09 …   # M1 = ห้องประชุม
 sh landing/cli/shoot.sh 64 21 && node landing/cli/shoot-term.mjs 64 21   # การ์ดเทอร์มินัล (ต้องมี Go)
 ```
 
-ไฟล์ออกที่ `output/shots/` แล้วก๊อปเข้า `static/assets/` ตามชื่อในตาราง บทของแต่ละช็อตอยู่ใน `promo/src/scenes/landing-*.ts`
-
-โปสเตอร์และภาพนิ่งที่หน้าเว็บใช้เป็น `.webp` ส่วน `.png` ที่ถ่ายได้เก็บไว้เป็นต้นฉบับ (ใหญ่กว่า 5–7 เท่า) ถ่ายใหม่แล้วต้องแปลงก่อนอัปขึ้นเว็บ
-ไม่งั้นหน้าเว็บจะยังใช้ภาพเก่า:
+`app-*` ออกมาเป็น `.webp` พร้อมใช้ ส่วนที่เหลือเป็น `.png` ให้แปลงก่อนก๊อปเข้า `static/assets/` (ต้นฉบับ `.png` ไม่เก็บใน repo ถ่ายซ้ำได้)
+บทของแต่ละช็อตอยู่ใน `promo/src/scenes/landing-*.ts` · ฉากห้องบริษัท 3D ถ่ายไม่ได้อีก ห้องถูกถอดจากแอป 9 ธ.ค. 2026
 
 ```bash
-# ทุกโปสเตอร์/การ์ด: png → webp คุณภาพ 90 (company เป็น jpg, ใช้ -quality 78)
-for f in static/assets/*.png; do ffmpeg -i "$f" -c:v libwebp -quality 90 -compression_level 6 "${f%.png}.webp"; done
-for f in static/assets/company-*.jpg; do ffmpeg -i "$f" -c:v libwebp -quality 78 -compression_level 6 "${f%.jpg}.webp"; done
-# doc-* ย่อเป็น 620px ด้วย: ถูกวาดบนจอไม่เกิน 300px (คอลัมน์เดียวบนมือถือ) แต่ PNG จาก PDF กว้าง 1653px
+ffmpeg -i S05-th.png -c:v libwebp -quality 90 -compression_level 6 uc-slips-th-dark.webp
+# doc-* ย่อเป็น 620px ด้วย: ถูกวาดบนจอไม่เกิน 300px แต่ PNG จาก PDF กว้าง 1653px
 for f in static/assets/doc-*.png; do ffmpeg -i "$f" -vf scale=620:-1:flags=lanczos -c:v libwebp -quality 88 -compression_level 6 "${f%.png}.webp"; done
 ```
 
@@ -124,8 +141,7 @@ for f in static/assets/doc-*.png; do ffmpeg -i "$f" -vf scale=620:-1:flags=lancz
 `shoot-term.mjs` เล่นไบต์นั้นใน xterm.js (สี Campbell ของ Windows Terminal, Consolas) แล้ววาดทีละคำตามคอลัมน์ให้ภาษาไทยต่อกันเป็นคำ ·
 ตัวคอนโซลมีแต่ภาษาไทย คู่ EN จึงต่างกันแค่ข้อความที่พิมพ์และคำตอบ
 
-**ยังไม่มีภาพ** (กรอบว่างที่บอกเลขช่อง ผ่าน `src/lib/components/ui/Slot.svelte`): S08 n8n (การ์ดออโตเมชั่นและการ์ดงานจริง — ต้องมี n8n จริง) ·
-S13 poster ของวิดีโอ YouTube
+**ไม่มีภาพ** (แสดงตัวเลขของงานแทน): การ์ด n8n ทั้งสองที่ (ต้องมี n8n จริงถึงจะถ่ายได้) และการ์ดวิดีโอ YouTube บน `/work/`
 
 ## ข้อตกลง
 

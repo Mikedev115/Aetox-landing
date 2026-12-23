@@ -1,15 +1,16 @@
 <script lang="ts" module>
   import type { Dict, Lang } from "#lib/i18n/index.ts";
   import { CODING_SECURE } from "#lib/numbers.ts";
-  import { asset, assetLang } from "#lib/site.ts";
+  import { appShot } from "#lib/site.ts";
 
-  // One loop per mode, in the order of t.items: `mode-<name>-<lang>.mp4` with a
+  // One loop per mode, in the order of t.items: `mode-<name>-<lang>-<theme>.mp4` with a
   // WebP poster of its last frame, 1148×718 — the 574 px stage at 2x, 16:10.
   const LOOPS = ["assist", "code"];
 </script>
 
 <script lang="ts">
   import Rich from "#lib/components/ui/Rich.svelte";
+  import { theme } from "#lib/theme.svelte.ts";
 
   // Two headings on the left, one sticky window on the right. While the
   // visitor scrolls, whichever heading crosses the middle of the viewport owns
@@ -42,6 +43,7 @@
   // fires again once the tab is shown) is what starts it, not the tab switch.
   let seen = false;
   $effect(() => {
+    void theme.name; // the other theme is another file: start it again
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const sync = (restart: boolean) =>
       vids.forEach((v, i) => {
@@ -66,6 +68,10 @@
   });
 
   const cur = $derived(t.items[active]);
+  const take = (name: string, ext: "webp" | "mp4") => {
+    const s = appShot(`mode-${name}`, lang, ext);
+    return theme.name === "light" ? s.light : s.src;
+  };
 </script>
 
 <section id="modes">
@@ -109,8 +115,8 @@
               bind:this={vids[i]}
               class="layer"
               class:on={i === active}
-              src={asset(`mode-${name}-${assetLang(lang)}.mp4`)}
-              poster={i === active ? asset(`mode-${name}-${assetLang(lang)}.webp`) : undefined}
+              src={take(name, "mp4")}
+              poster={i === active ? take(name, "webp") : undefined}
               width="1148"
               height="718"
               aria-label={t.items[i].alt}

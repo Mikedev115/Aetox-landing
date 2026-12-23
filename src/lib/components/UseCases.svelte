@@ -1,28 +1,28 @@
 <script lang="ts" module>
   import type { Dict, Lang } from "#lib/i18n/index.ts";
-  import { asset, assetLang, pagePath } from "#lib/site.ts";
+  import { appShot, asset, assetLang, pagePath } from "#lib/site.ts";
 
   // One picture per card, in the order of t.cards: `name` is the file pair in
-  // public/assets (`<name>-th.webp` / `<name>-en.webp`, 748×542 — the card's
+  // public/assets (`<name>-<th|en>-<dark|light>.webp`, 748×542 — the card's
   // 374×271 window at 2x, already cropped to the one panel the card is about).
-  // A card still waiting for its capture names its slot in the shot plan
-  // instead. The research card has no picture: it shows the numbers from the run
+  // The n8n card has no capture (it needs a real n8n), so it shows its one figure. The research card has no picture: it shows the numbers from the run
   // (see ResearchStats). The terminal card is the real console (internal/tui)
   // run against a scripted engine and replayed into xterm.js — the studio's
-  // promo/landing/cli/, since the studio itself only renders the window.
-  type Pic = { name: string } | { slot: string };
+  // promo/landing/cli/, since the studio itself only renders the window. Its colours are Windows
+  // Terminal's, so it has one picture for both themes (`<name>-<th|en>.webp`).
+  type Pic = { name: string; oneTheme?: true } | { figure: string; label: string };
   const PICS: (Pic | null)[] = [
     { name: "uc-slips" },
     { name: "uc-clip" },
     { name: "uc-meeting" },
     { name: "uc-web" },
     null,
-    { slot: "S08" },
+    { figure: "11", label: "n8n nodes" },
     { name: "uc-git" },
     { name: "uc-map" },
     { name: "uc-team" },
     { name: "uc-install" },
-    { name: "uc-terminal" },
+    { name: "uc-terminal", oneTheme: true },
   ];
 
   // Numbers from the CRM job of 15 Aug 2026 — the same four the old page
@@ -34,7 +34,6 @@
   import Frame from "#lib/components/ui/Frame.svelte";
   import Pill from "#lib/components/ui/Pill.svelte";
   import Reveal from "#lib/components/ui/Reveal.svelte";
-  import Slot from "#lib/components/ui/Slot.svelte";
 
   // Two shapes of the same cards. The home page shows them as a carousel
   // under the statement, with a link to the full page; /features/ lays them all
@@ -86,9 +85,9 @@
     <article class="ucard">
       <div class="txt"><h3>{c.title}</h3><p>{c.body}</p></div>
       {#if pic && "name" in pic}
-        <div class="pic"><Frame shot={{ src: asset(`${pic.name}-${assetLang(lang)}.webp`), width: 748, height: 542, alt: c.alt }} /></div>
+        <div class="pic"><Frame shot={{ ...(pic.oneTheme ? { src: asset(`${pic.name}-${assetLang(lang)}.webp`) } : appShot(pic.name, lang)), width: 748, height: 542, alt: c.alt }} /></div>
       {:else if pic}
-        <div class="pic"><Frame><Slot id={pic.slot} /></Frame></div>
+        <div class="pic"><Frame><div class="fill-txt"><b>{pic.figure}</b><span>{pic.label}</span></div></Frame></div>
       {:else}
         {@render researchStats(t.researchStats)}
       {/if}

@@ -35,7 +35,7 @@ export async function buildHead(lang: Lang, page: PageKey, slug?: string): Promi
     locale: OG_LOCALE[lang],
     image: ogImage(lang),
     imageAlt: t.meta.ogAlt,
-    themeColor: "#000000",
+    themeColor: "#0a0a0a",
   };
 
   if (page === "home") {
