@@ -46,7 +46,7 @@ html[lang="en"]{--sans:var(--font-latin),var(--font-sans),"Segoe UI",Tahoma,sans
    the stack names the two the systems actually ship before falling back. */
 html[lang^="zh"]{--sans:var(--font-latin),"Microsoft YaHei","PingFang SC","Noto Sans SC","Segoe UI",Tahoma,sans-serif}
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scrollbar-gutter:stable;-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.5;overflow-x:hidden;overflow-wrap:break-word;
   -webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss01"}
 a{color:inherit;text-decoration:none}
@@ -106,10 +106,21 @@ nav.primary a:hover,nav.primary a[aria-current="page"]{color:var(--text)}
   nav.primary{display:none}
   .bar .tools{margin-left:auto}
   .menu-btn{display:inline-flex}
-  /* absolute, not fixed: the bar's backdrop-filter makes it the containing block anyway */
-  nav.primary.open{display:flex;position:absolute;inset:calc(100% + 8px) 0 auto 0;flex-direction:column;align-items:stretch;
-    max-height:calc(100dvh - var(--head-h) - 12px);overflow-y:auto;padding:.75rem;background:var(--bg-card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);margin:0}
+  /* absolute, not fixed: the bar's backdrop-filter makes it the containing block anyway.
+     The list hangs under its button; only a phone gives it the whole width. */
+  nav.primary.open{display:flex;position:absolute;inset:calc(100% + 8px) 0 auto auto;width:min(100%,340px);flex-direction:column;align-items:stretch;
+    max-height:calc(100dvh - var(--head-h) - 12px);overflow-y:auto;overscroll-behavior:contain;padding:.75rem;background:var(--bg-card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);margin:0}
   nav.primary.open a{padding:.8rem .5rem;font-size:1.05rem}
+  /* the page steps back while the list is open, and a press on it only closes the list */
+  header.menu-open::before{content:"";position:fixed;inset:0;z-index:-1;background:rgba(0,0,0,.45)}
+  :root[data-theme="light"] header.menu-open::before{background:rgba(20,21,23,.22)}
+}
+@media (max-width:620px){nav.primary.open{width:auto;left:0}}
+@media (prefers-reduced-motion:no-preference){
+  nav.primary.open,.nav-group[open]>.nav-flyout,.lang-menu[open]>.nav-flyout{animation:drop .2s cubic-bezier(.2,.8,.2,1)}
+  header.menu-open::before{animation:dim .2s ease}
+  @keyframes drop{from{opacity:0;transform:translateY(-8px) scale(.98)}to{opacity:1;transform:none}}
+  @keyframes dim{from{opacity:0}to{opacity:1}}
 }
 
 /* ── hero: the light, the line, two buttons, the app ── */
@@ -644,6 +655,8 @@ a.u:hover{color:var(--text)}
 .doc .store-note{margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--line);font-size:13px;color:var(--dim)}
 
 /* ── dialogs ── */
+/* the page behind a modal stays where it was */
+:root:has(dialog[open]){overflow:hidden}
 /* margin:auto is what centres a modal dialog, and the reset at the top of this
    file (*{margin:0}) was overriding it, so every dialog opened in the page's
    top-left corner instead of the middle. */

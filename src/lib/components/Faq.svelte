@@ -16,7 +16,7 @@
     {/if}
     <div class="faq">
       {#each t.items as it (it.q)}
-        <details>
+        <details name="faq">
           <summary>{it.q}</summary>
           {#each it.a as p (p)}<Rich text={p} />{/each}
         </details>

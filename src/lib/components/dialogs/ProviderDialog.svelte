@@ -45,6 +45,7 @@
 
 <script lang="ts">
   import { onMount } from "svelte";
+  import { beforeNavigate } from "$app/navigation";
   import { setProviderOpener } from "#lib/providers.ts";
 
   let { t }: { t: Dict["providers"] } = $props();
@@ -53,6 +54,8 @@
 
   const open = () => ref?.showModal();
   const close = () => ref?.close();
+
+  beforeNavigate(close);
 
   onMount(() => {
     setProviderOpener(open);

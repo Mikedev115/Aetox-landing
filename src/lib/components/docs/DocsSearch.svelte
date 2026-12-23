@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { beforeNavigate, goto } from "$app/navigation";
   import type { DocsUI } from "#lib/docs/index.ts";
 
   // ⌘K, the way every set of docs people already read works. The index is built
@@ -18,7 +19,12 @@
   const results = $derived.by(() => {
     const term = q.trim().toLowerCase();
     if (!term) return items;
-    return items.filter((i) => [i.title, i.sub, i.group, ...i.headings].join(" ").toLowerCase().includes(term));
+    // the slug counts: it is the page's plain English name ("cli"), which a
+    // translated title does not carry. Pages called by the term come first.
+    const named = (i: Item) => `${i.slug} ${i.title}`.toLowerCase().includes(term);
+    return items
+      .filter((i) => named(i) || [i.sub, i.group, ...i.headings].join(" ").toLowerCase().includes(term))
+      .sort((a, b) => Number(named(b)) - Number(named(a)));
   });
 
   function onKeydown(e: KeyboardEvent) {
@@ -30,9 +36,22 @@
       active = Math.max(active - 1, 0);
     } else if (e.key === "Enter") {
       const hit = results[active];
-      if (hit) window.location.assign(`${base}${hit.slug}/`);
-    }
+      if (hit) go(`${base}${hit.slug}/`);
+      return;
+    } else return;
+    // the marked row may be past the list's edge
+    requestAnimationFrame(() => ref.querySelector("a.on")?.scrollIntoView({ block: "nearest" }));
   }
+
+  // The palette lives in the docs' side column, which stays from page to page, so
+  // it has to be told that its job is done — also when the hit is this very page.
+  function go(href: string) {
+    open = false;
+    goto(href);
+  }
+  beforeNavigate(() => {
+    open = false;
+  });
 
   // ⌘K anywhere on the page toggles it; the dialog handles Escape and backdrop.
   $effect(() => {
@@ -61,11 +80,6 @@
     q = "";
     active = 0;
     input?.focus();
-    const { overflow } = document.body.style;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = overflow;
-    };
   });
 </script>
 
@@ -100,7 +114,7 @@
     <ul>
       {#each results as r, i (r.slug)}
         <li>
-          <a href={`${base}${r.slug}/`} class:on={i === active} onmouseenter={() => (active = i)}>
+          <a href={`${base}${r.slug}/`} class:on={i === active} onclick={() => (open = false)} onmouseenter={() => (active = i)}>
             <b>{r.title}</b>
             <span>{r.group}</span>
           </a>
