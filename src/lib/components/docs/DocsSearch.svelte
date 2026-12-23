@@ -3,7 +3,7 @@
 
   // ⌘K, the way every set of docs people already read works. The index is built
   // from the same pages the sidebar draws, so it can never list a page that does
-  // not exist, and the search itself is a plain substring match — nineteen pages
+  // not exist, and the search itself is a plain substring match — twenty pages
   // do not need an index file fetched from anywhere.
   type Item = { slug: string; title: string; sub: string; group: string; headings: string[] };
 

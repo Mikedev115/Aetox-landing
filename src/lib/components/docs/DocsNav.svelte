@@ -5,7 +5,7 @@
   import type { DocsDict } from "#lib/docs/index.ts";
   import DocsSearch from "./DocsSearch.svelte";
 
-  // The section's own left column: search first (the fastest way into nineteen
+  // The section's own left column: search first (the fastest way into twenty
   // pages), then the groups. On a phone the same list turns into a row of chips
   // that scrolls sideways — one list, two shapes, nothing rendered twice.
   let { lang, d, slug }: { lang: Lang; d: DocsDict; slug?: string } = $props();
