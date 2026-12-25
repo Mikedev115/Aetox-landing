@@ -127,7 +127,7 @@ export const en = {
   areas: {
     h2: "Look inside, one area at a time",
     rows: [
-      { k: "Developer", s: "Agent mode works through your project; Editor mode lets you write while it helps. Real language server, Git, and terminal." },
+      { k: "Developer", s: "It works through your project: reads it, edits files, runs the project's own tests. Real language server, Git, and terminal." },
       { k: "Assistant", s: "Meetings, receipts, research and data become files that open: summaries, Excel, Word, PowerPoint." },
       { k: "Teams", s: "Hand a whole job to a ready-made team. You see who did what, what each handed over and what it cost." },
       { k: "Studio", s: "A long video becomes short clips with subtitles you keep editing." },
@@ -176,7 +176,7 @@ export const en = {
       "A specialised tool is kept as an index; the real detail loads only when it is called",
       "A tool's token cost drops by up to 10×",
       "Tools can be added freely, without swelling the context",
-      "Skills and specialised commands: 62 skills and 37 /commands ship with it, and the system names them — a line each in the prompt, the body only when a job opens it",
+      "Skills and specialised commands: 64 skills and 37 /commands ship with it, and the system names them — a line each in the prompt, the body only when a job opens it",
       "152 MCP servers wait on a shelf, half of them labelled with what they cost in tokens before you install one; a server adds names, not a whole set of schemas",
       "Memory is split by category and by detail, so the agent reaches what it needs without loading all of it at once",
     ],
@@ -365,7 +365,7 @@ export const en = {
     benchLabel: "Disk used after install, shorter is better",
     aetoxType: "AI agent",
     cometType: "AI assistant",
-    foot: "Smaller than Claude Code **2×** · Cursor **6×** · VS Code **9×**, rounded to whole numbers. Different categories, of course: a CLI has no window and an IDE is a tool for a different job; the fair comparison is the disk each takes on a machine like yours. Competitors measured 27 Jul 2026, Aetox {RELEASED_DATE_EN} on v{RELEASED_VERSION}, both files. Method in [BENCHMARK.md](https://github.com/Mikedev115/Aetox/blob/main/docs/reports/BENCHMARK.md). Test counts and runtime figures retain the dates in the README.",
+    foot: "Smaller than Claude Code **2×** · Cursor **6×** · VS Code **8×**, rounded to whole numbers. Different categories, of course: a CLI has no window and an IDE is a tool for a different job; the fair comparison is the disk each takes on a machine like yours. Competitors measured 27 Jul 2026, Aetox {RELEASED_DATE_EN} on v{RELEASED_VERSION}, both files. Method in [BENCHMARK.md](https://github.com/Mikedev115/Aetox/blob/main/docs/reports/BENCHMARK.md). Test counts and runtime figures retain the dates in the README.",
     kpis: [
       { unit: "MB", k: "Disk on your machine", s: "Two files · installer {INSTALLER_MB} MB" },
       { unit: "tests", k: "Pass before release", s: "Go {TESTS_GO} · UI {TESTS_UI}" },
