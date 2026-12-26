@@ -1,0 +1,10 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync": "cd .. && svelte-kit sync",
+    "data": "npm run sync && node build-data.mjs",
+    "build": "npm run sync && svelte-isr build",
+    "start": "svelte-isr start"
+  }
+}

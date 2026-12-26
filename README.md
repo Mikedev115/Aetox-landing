@@ -49,6 +49,15 @@ src/lib/version.ts          ดึงเลขรุ่นจาก GitHub Relea
 static/assets/              ภาพและวิดีโอของแอป (ดูหัวข้อ "ภาพและวิดีโอ") · og.png · promptpay-qr.png
 ```
 
+## ลองบน svelte-isr · `isr/`
+
+`isr/` รันเว็บเดียวกันด้วย [svelte-isr](https://github.com/Mikedev115/svelte-isr) 0.2.1 โดยใช้คอมโพเนนต์ชุดเดิมใน `src/lib` ทั้งหมด วิธีรันและไฟล์แต่ละตัวอยู่ใน [isr/README.md](isr/README.md)
+**เว็บจริงยังเป็นไฟล์นิ่งจาก SvelteKit** เพราะ Cloudflare Pages รันเซิร์ฟเวอร์ไม่ได้ ส่วน svelte-isr ต้องมีเครื่องของตัวเอง
+
+- ตรวจ 26 ธ.ค. 2026: ข้อความ ลิงก์ meta และ `lang` ตรงกับ SvelteKit ครบ 90 หน้า
+- `/docs/install/` บนมือถือเน็ตช้า (ค่ากลาง 11 รอบ): ปุ่มกดได้ 1.9 วิ เทียบกับ 2.8 วิ · JavaScript 34 KB เทียบกับ 137 KB · แต่ `/th/` โหลดครบช้ากว่า SvelteKit (4.0 กับ 3.0 วิ)
+- แก้ `src/lib` แล้วต้องดูสองอย่าง: คอมโพเนนต์ที่กดได้ใน `/docs/` ต้องมีชื่อใน `isr/shims/islands.js` และของใหม่จาก `$app/…` ต้องมีตัวแทนใน `isr/shims/`
+
 ## เอกสาร · docs
 
 `/docs/` เป็นโซนของเว็บนี้เอง ไม่ใช่เว็บที่สอง — หัวเว็บ ท้ายเว็บ ธีม และปุ่มสลับภาษาจึงเป็นชุดเดิม เนื้อหาเป็นข้อมูลใน `src/lib/docs/en.ts`, `src/lib/docs/th.ts` และ `src/lib/docs/zh.ts` — สามฉบับต้องมีหน้าและ block เท่ากัน (`node` เทียบโครงได้ด้วยสคริปต์เดียว ดู "เอกสาร" ด้านล่าง) ไม่มี markdown ถูกแปลงตอน build: หน้าเว็บวาดจาก block ในไฟล์นั้น และปุ่ม "คัดลอกหน้านี้" กับ `build/llms.txt` สร้าง Markdown จาก block ชุดเดียวกัน (`src/lib/docs/md.ts`)
