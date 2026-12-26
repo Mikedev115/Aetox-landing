@@ -4,17 +4,17 @@
 // {DISK_MB} and the like, and dict() fills those in — so a new release means
 // editing this file, not hunting through two dictionaries.
 //
-// Installer size and disk: 26 Dec 2026, v1.11.107; providers: 20 Dec 2026, v1.11.95. Other figures
+// Installer size and disk: 26 Dec 2026, v1.11.108; providers: 20 Dec 2026, v1.11.95. Other figures
 // retain their own measurement dates; the test counts below are historical, not recounted.
 export const NUMBERS = {
-  DISK_MB: "142.3", // v1.11.107 portable zip: 90,381,824 + 58,852,352 bytes = 149,234,176, rounded from the byte total
+  DISK_MB: "142.6", // v1.11.108 portable zip: 90,506,752 + 58,978,816 bytes = 149,485,568, rounded from the byte total
   // The release the sizes above belong to; the prose names them through these, so the
   // release script writes one file instead of hunting a date in three dictionaries.
-  RELEASED_VERSION: "1.11.107",
+  RELEASED_VERSION: "1.11.108",
   RELEASED_DATE_EN: "26 Dec 2026",
   RELEASED_DATE_TH: "26 ธ.ค. 2026",
   RELEASED_DATE_ZH: "2026 年 12 月 26 日",
-  INSTALLER_MB: "55.8", // aetox-amd64-installer.exe on v1.11.107 (58,538,898 bytes, MiB)
+  INSTALLER_MB: "55.9", // aetox-amd64-installer.exe on v1.11.108 (58,627,861 bytes, MiB)
   // Mac sizes: universal dmg of v1.11.108, 26 Dec 2026. The
   // release script has to refresh both with every release, like the two above.
   MAC_DMG_MB: "119.0", // aetox_<version>_darwin_universal.dmg (124,748,556 bytes, MiB)
