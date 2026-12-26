@@ -1,6 +1,8 @@
 <script lang="ts">
   import { beforeNavigate, goto } from "$app/navigation";
   import type { DocsUI } from "#lib/docs/index.ts";
+  import { forOs } from "#lib/os.ts";
+  import { visitor } from "#lib/os.svelte.ts";
 
   // ⌘K, the way every set of docs people already read works. The index is built
   // from the same pages the sidebar draws, so it can never list a page that does
@@ -89,7 +91,7 @@
     <path d="M20 20l-3.6-3.6" />
   </svg>
   <span>{t.search}</span>
-  <kbd>{t.searchHint}</kbd>
+  <kbd>{forOs(t.searchHint, visitor.os)}</kbd>
 </button>
 
 <!-- The dialog closes on Escape, on the browser's close event and on a click

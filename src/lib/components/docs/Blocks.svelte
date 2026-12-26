@@ -21,6 +21,8 @@
   import { anchor } from "#lib/docs/index.ts";
   import type { Block } from "#lib/docs/index.ts";
   import Rich from "#lib/components/ui/Rich.svelte";
+  import { forOs } from "#lib/os.ts";
+  import { visitor } from "#lib/os.svelte.ts";
 
   // One block of a docs page. A page is data (lib/docs/*.ts), never markup, so
   // the same text can also be handed to the copy button and to llms.txt as
@@ -62,7 +64,7 @@
   {:else if b.t === "code"}
     <figure class="docs-code">
       {#if b.label}<figcaption>{b.label}</figcaption>{/if}
-      <pre><code>{b.text}</code></pre>
+      <pre><code>{forOs(b.text, visitor.os)}</code></pre>
     </figure>
   {:else if b.t === "cmds"}
     <div class="docs-cmds">
@@ -72,7 +74,7 @@
             <b>{c.label}</b>
             {#if c.text}<Rich text={withDocsLinks(c.text, lang)} as="span" />{/if}
           </div>
-          <pre><code>{c.code}</code></pre>
+          <pre><code>{forOs(c.code, visitor.os)}</code></pre>
         </div>
       {/each}
     </div>

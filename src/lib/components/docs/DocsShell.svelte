@@ -16,7 +16,7 @@
   const d = $derived(loadDocs(lang));
   const group = $derived(docGroup(d, doc.slug));
   const near = $derived(neighbours(d, doc.slug));
-  const md = $derived(docMarkdown(doc, docsUrl(lang), new Set(docSlugs(d))));
+  const md = $derived(docMarkdown(doc, docsUrl(lang), new Set(docSlugs(d)), d.ui.pathNote));
   const toc = $derived(doc.blocks.flatMap((b) => (b.t === "h2" ? [{ id: anchor(b.text), text: b.text }] : [])));
 </script>
 

@@ -63,8 +63,11 @@
 </script>
 
 <script lang="ts">
+  import { forOs } from "#lib/os.ts";
+  import { visitor } from "#lib/os.svelte.ts";
+
   let { text, className, as = "p" }: { text: string; className?: string; as?: "p" | "span" | "div" } = $props();
-  const parts = $derived(parse(text));
+  const parts = $derived(parse(forOs(text, visitor.os)));
 </script>
 
 <svelte:element this={as} class={className}>

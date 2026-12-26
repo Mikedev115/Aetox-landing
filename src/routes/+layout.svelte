@@ -7,6 +7,7 @@
   import { afterNavigate, onNavigate } from "$app/navigation";
   import { enliven, reducedMotion } from "#lib/motion.svelte.ts";
   import { followTheme } from "#lib/theme.svelte.ts";
+  import { readVisitorOs } from "#lib/os.svelte.ts";
   import Lightbox from "#lib/components/dialogs/Lightbox.svelte";
   import ProviderDialog from "#lib/components/dialogs/ProviderDialog.svelte";
 
@@ -19,6 +20,7 @@
   let { data, children }: LayoutProps = $props();
 
   $effect(followTheme);
+  $effect(readVisitorOs);
 
   // What moves on a page is set up after each arrival and taken down before the next.
   let calm: (() => void) | undefined;

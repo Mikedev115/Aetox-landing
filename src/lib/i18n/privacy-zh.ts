@@ -9,7 +9,7 @@ import type { PolicyDict } from "./privacy-en";
 
 export const privacyZh: PolicyDict = {
   title: "隐私政策",
-  updated: "最后更新于 2026 年 12 月 20 日",
+  updated: "最后更新于 2026 年 12 月 26 日",
   description:
     "Aetox 运行在你自己的机器上。开发者没有运营任何接收你的对话、文件或密钥的服务器，应用也不收集任何形式的使用数据。",
   storeNote:
@@ -26,16 +26,16 @@ export const privacyZh: PolicyDict = {
     ] },
 
     { t: "h2", text: "存在你机器上的东西" },
-    { t: "p", text: "它们全部位于你自己电脑上的 `%AppData%\\aetox`。不会同步到任何地方。" },
+    { t: "p", text: "它们全部位于你自己电脑上的一个数据文件夹：Windows 是 `%APPDATA%\\aetox`，macOS 是 `~/Library/Application Support/aetox`，Linux 是 `~/.config/aetox`。不会同步到任何地方。" },
     { t: "ul", items: [
       "对话与历史记录",
       "你要求智能体保存的按项目记忆",
       "设置、你授予的权限，以及 hooks",
-      "各服务商的 API key 和 token，**用 Windows DPAPI 加密**并绑定你的 Windows 用户账户，同一台机器上的其他用户无法解密",
+      "各服务商的 API key 和 token **加密保存**：Windows 用 DPAPI；macOS 把密钥放在钥匙串里；Linux 把密钥放在桌面的密钥环（Secret Service）里。没有密钥环的 Linux 机器上，文件不加密，但只有你的账户能读（0600）",
       "你选择安装的可选组件，例如 Tesseract、poppler、ffmpeg 和语音模型",
       "**你自己的使用统计**，例如花掉的 token 和发起的工具调用，留着让你在应用里回看。它留在你的机器上，不发给开发者，也不发到别处",
     ] },
-    { t: "p", text: "删除那个文件夹，或卸载应用，就把它们全部清除。" },
+    { t: "p", text: "删掉那个文件夹，这些内容就全部删除了。只卸载应用不会自动删掉它。" },
 
     { t: "h2", text: "什么会离开你的机器，去到哪里" },
     { t: "p", text: "Aetox 只在以下六种情况下联网，每一种都源自你自己配置或要求的事情。" },

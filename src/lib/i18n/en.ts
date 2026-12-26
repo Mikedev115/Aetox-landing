@@ -10,10 +10,12 @@ export const en = {
   meta: {
     title: "Aetox · Hand it over. We'll run it.",
     description:
-      "Say what you want and Aetox runs the work: a company of agents on your computer for everyday jobs, and a coding system that gets more out of the model you already use. Free, for Windows, and for Linux in beta.",
+      "Say what you want and Aetox runs the work: a company of agents on your computer for everyday jobs, and a coding system that gets more out of the model you already use. Free, for Windows, macOS and Linux.",
     ogDescription: "Build a company on your computer. An ordinary model can do more than you think.",
     ogAlt: "Aetox: Hand it over. We'll run it. Build a company on your computer. An ordinary model can do more than you think: secure code 93.3% vs 68.9% on the same model",
   },
+  // The download button, named for the visitor's system (ui/GetButton).
+  get: { windows: "Download for Windows", macos: "Download for macOS", linux: "Download for Linux" },
   nav: {
     overview: "Overview",
     uses: "What it does",
@@ -37,14 +39,15 @@ export const en = {
   hero: {
     h1: "Hand it over. We'll run it.",
     lede: "Say what you want. Aetox lines up the team and the tools, and hands back finished work.",
-    download: "Download for Windows",
     other: "All ways to install",
     size: "{INSTALLER_MB} MB installer",
-    osWin: "Windows 10/11",
+    sizeMac: "{MAC_DMG_MB} MB dmg",
+    osWin: "Windows 10+",
+    osMac: "macOS 12+",
     osLinux: "Linux",
-    osBeta: "beta",
-    osWinAria: "Download Aetox for Windows 10 and 11",
-    osLinuxAria: "Download Aetox for Linux, in beta",
+    osWinAria: "Aetox for Windows: download",
+    osMacAria: "Aetox for macOS: download",
+    osLinuxAria: "Aetox for Linux: download",
   },
   // The home page's own copy: the stage's tabs (each a take from the app), then
   // one card per claim. Prose elsewhere tells each of these in full.
@@ -85,7 +88,7 @@ export const en = {
       more: "Documents and spreadsheets",
     },
     voice: { h: "Say it instead", p: "Your words appear in the composer as you speak, or talk it through on a call.", say: "Sum up this morning's meeting, then draft the email to the team" },
-    weight: { h: "{X}× smaller than VS Code", p: "Disk used after install, v{RELEASED_VERSION}, both files.", more: "The full comparison" },
+    weight: { h: "{X}× smaller than VS Code", p: "Disk used after install on Windows, v{RELEASED_VERSION}, both files.", more: "The full comparison" },
   },
   // The proof wall on /features/: one card per area, every card the same shape.
   // `n` is Aetox, `vs` what it was compared with, `cond` the model and the test.
@@ -131,15 +134,14 @@ export const en = {
       { k: "Assistant", s: "Meetings, receipts, research and data become files that open: summaries, Excel, Word, PowerPoint." },
       { k: "Teams", s: "Hand a whole job to a ready-made team. You see who did what, what each handed over and what it cost." },
       { k: "Studio", s: "A long video becomes short clips with subtitles you keep editing." },
-      { k: "Phone", s: "Your PC's Aetox on Android or iPhone. Keys never leave the PC." },
+      { k: "Phone", s: "Your computer's Aetox on Android or iPhone. Keys never leave the computer." },
       { k: "CLI", s: "Code desk in your terminal, sharing keys, chat and memory with the app." },
     ],
   },
   close: {
     h2: "Your machine, your keys, your call",
-    p: "Chats and files stay on your disk, with no server of ours in between. Keys are locked to your Windows account. You choose how much it may do without asking.",
+    p: "Chats and files stay on your disk, with no server of ours in between. Keys stay on your computer too. You choose how much it may do without asking.",
     safety: "Safety in detail",
-    btn: "Download for Windows",
     ways: "Microsoft Store · Installer · CLI",
   },
   security: {
@@ -176,7 +178,7 @@ export const en = {
       "A specialised tool is kept as an index; the real detail loads only when it is called",
       "A tool's token cost drops by up to 10×",
       "Tools can be added freely, without swelling the context",
-      "Skills and specialised commands: 64 skills and 37 /commands ship with it, and the system names them — a line each in the prompt, the body only when a job opens it",
+      "Skills and specialised commands: 64 skills and 39 /commands ship with it, and the system names them — a line each in the prompt, the body only when a job opens it",
       "152 MCP servers wait on a shelf, half of them labelled with what they cost in tokens before you install one; a server adds names, not a whole set of schemas",
       "Memory is split by category and by detail, so the agent reaches what it needs without loading all of it at once",
     ],
@@ -316,7 +318,7 @@ export const en = {
       },
       {
         title: "In the terminal",
-        body: "The Code desk without the window: type aetox in any project folder. The work prints above the input, approvals are answered in place, and it shares keys, chats and memory with the app. A separate installer, not in the Store.",
+        body: "The Code desk without the window: type aetox in any project folder. The work prints above the input, approvals are answered in place, and it shares keys, chats and memory with the app. A download of its own for Windows and macOS.",
         alt: "The aetox console in Windows Terminal: a code search and an edit, then a card asking to run npm test above the input",
       },
     ],
@@ -365,9 +367,9 @@ export const en = {
     benchLabel: "Disk used after install, shorter is better",
     aetoxType: "AI agent",
     cometType: "AI assistant",
-    foot: "Smaller than Claude Code **2×** · Cursor **6×** · VS Code **8×**, rounded to whole numbers. Different categories, of course: a CLI has no window and an IDE is a tool for a different job; the fair comparison is the disk each takes on a machine like yours. Competitors measured 27 Jul 2026, Aetox {RELEASED_DATE_EN} on v{RELEASED_VERSION}, both files. Method in [BENCHMARK.md](https://github.com/Mikedev115/Aetox/blob/main/docs/reports/BENCHMARK.md). Test counts and runtime figures retain the dates in the README.",
+    foot: "Smaller than Claude Code **2×** · Cursor **6×** · VS Code **8×**, rounded to whole numbers. Different categories, of course: a CLI has no window and an IDE is a tool for a different job; the fair comparison is the disk each takes on a machine like yours. Competitors measured 27 Jul 2026, Aetox {RELEASED_DATE_EN} on v{RELEASED_VERSION} for Windows, both files. Method in [BENCHMARK.md](https://github.com/Mikedev115/Aetox/blob/main/docs/reports/BENCHMARK.md). Test counts and runtime figures retain the dates in the README.",
     kpis: [
-      { unit: "MB", k: "Disk on your machine", s: "Two files · installer {INSTALLER_MB} MB" },
+      { unit: "MB", k: "Disk on Windows", s: "Two files · installer {INSTALLER_MB} MB" },
       { unit: "tests", k: "Pass before release", s: "Go {TESTS_GO} · UI {TESTS_UI}" },
       { v: "{CTX_HELPERS}", unit: "tokens", k: "Context at the end of a real session", s: "190k when the main agent reads it all · 4 Oct 2026" },
       { unit: "tools", k: "In the model's hands from install", s: "About {TOKENS_PER_REQUEST} tokens per request" },
@@ -383,7 +385,7 @@ export const en = {
       },
       {
         title: "Keys are encrypted, key stores are locked",
-        body: "API keys live in their own file, encrypted to your Windows account and stripped from logs. And it cannot open `.ssh` `.aws` `.gnupg`, the Windows credential store or any browser profile. Refused at the door, in every mode.",
+        body: "API keys live in their own file, encrypted on Windows, macOS and Linux (a Linux machine with no keyring keeps that file readable by your user only) and stripped from logs. And it cannot open `.ssh` `.aws` `.gnupg`, the Windows credential store, the macOS Keychain, Linux keyrings or any browser profile. Refused at the door, in every mode.",
       },
     ],
     more: "Learn more",
@@ -434,14 +436,14 @@ export const en = {
         q: "How safe is my data",
         a: [
           "Conversations and work files live on your machine alone. We have no middle server, keep no usage statistics, and there is no account. With a local model the data never leaves your machine.",
-          "If you enter another provider's key, what you type goes from your machine to them directly, not through us. The key is encrypted to your Windows account, kept in its own file, and stripped from the log. One limit to state: that encryption is Windows-only, which is one reason it ships on Windows only for now.",
+          "If you enter another provider's key, what you type goes from your machine to them directly, not through us. The key is kept in its own file, stripped from the log, and encrypted: by Windows DPAPI on Windows, with a key held in the Keychain on macOS, or in the desktop's keyring on Linux. A Linux machine with no keyring keeps the file readable by your user only, not encrypted.",
         ],
       },
       {
         q: "What can it access on my machine",
         a: [
           "With a project open, it stays in that folder plus the ones you added. With no project open, it sees the whole machine, and the files it writes land in that session's output folder.",
-          "What it can never open in any mode is the key and password stores: `.ssh` `.aws` `.gnupg`, the Windows credential store and every brand's browser profile. How often it asks first depends on the permission level you pick; publishing anything outside is asked about unless you chose Full access, and every command is logged.",
+          "What it can never open in any mode is the key and password stores: `.ssh` `.aws` `.gnupg`, the Windows credential store, the macOS Keychain, Linux keyrings and every brand's browser profile. How often it asks first depends on the permission level you pick; publishing anything outside is asked about unless you chose Full access, and every command is logged.",
           "These rules are checks in Aetox's own code, not an operating-system sandbox. On a machine with data you cannot lose, give Aetox an API key of its own and run it in a VM or Windows Sandbox.",
         ],
       },
@@ -463,7 +465,7 @@ export const en = {
       {
         q: "How powerful does my machine need to be",
         a: [
-          "The program takes {DISK_MB} MB in two files: the window and its engine. Any ordinary machine opens it comfortably.",
+          "The program takes {DISK_MB} MB on Windows, in two files: the window and its engine. The Mac app takes {MAC_DISK_MB} MB, because it carries both processor types. Any ordinary machine opens it comfortably.",
           "What takes the power is the model. To run a local model yourself you should have a decent amount of RAM to spare. With another provider's key, your machine barely has to work at all.",
         ],
       },
@@ -476,15 +478,18 @@ export const en = {
       {
         q: "If I do not like it, how do I uninstall",
         a: [
-          "Uninstall from Windows' Add or remove programs as usual. There is no account to go delete, and no data of yours left anywhere except on your own machine.",
+          "Windows: Settings › Apps. macOS: drag Aetox Harness from Applications to the Trash. Linux: `sudo apt remove aetox`, or delete the folder you unpacked. There is no account to go delete.",
+          "Your chats and settings stay on your machine, in the Aetox data folder, until you delete that folder yourself.",
         ],
       },
       {
-        q: "Does it support Mac or Linux",
+        q: "Which systems does it run on",
         a: [
-          "Linux, in beta: Ubuntu 22.04+ and Debian 12+, 64-bit. Take `aetox_<version>_amd64.deb` from Releases and run `sudo apt install ./aetox_*.deb`, or unpack the portable tarball anywhere you can write — both update themselves from a new release, inside the app.",
-          "Beta means the everyday work is done — chat, sessions, MCP, skills, files, the terminal and the browser tab — while a few things are still missing: computer use, read-aloud, meeting recording, the second window, the desktop companion and the clipboard file list are Windows-only for now, and [PLATFORM-SUPPORT.md](https://github.com/Mikedev115/Aetox-Harness/blob/main/PLATFORM-SUPPORT.md) keeps that list exact.",
-          "macOS is still a port in progress — there is no build to download.",
+          "Windows, macOS and Linux. Windows 10 or later, 64-bit; macOS 12 or later on Apple silicon or Intel; Ubuntu 22.04+ or Debian 12+, 64-bit.",
+          "Windows: the installer, the Microsoft Store, winget, Scoop or a portable zip. macOS: open the `.dmg` and drag Aetox Harness to Applications. Linux: the `.deb` or the portable tarball.",
+          "The Mac app is not notarized by Apple yet, so macOS says it could not verify it. Open **System Settings › Privacy & Security** and press **Open Anyway**, once.",
+          "On macOS, allow Microphone for dictation, calls and meetings, and Accessibility and Screen Recording for computer use, when macOS asks.",
+          "Not on Linux yet: computer use, reading aloud, meeting recording, the companion outside the app window, asking from a screen region, and starting at login.",
         ],
       },
     ],
@@ -492,7 +497,6 @@ export const en = {
   cta: {
     h2: "Run your model on Aetox",
     p: "Install, connect the model you already use, give it a job you know well, and compare. No card, no subscription.",
-    btn: "Download the installer",
   },
   // One entry per page of the site (lib/site.ts PAGES). `title` and `sub` open
   // the page; `meta` is the <title> and description. The home page uses `meta`
@@ -502,14 +506,14 @@ export const en = {
       title: "What it does",
       sub: "Code, Assistant, teams, the studio and the models it runs on, then eleven jobs Aetox does on its own, each one a real run with a real file at the end.",
       metaTitle: "What Aetox harness does: receipts, research, browsers, code, video",
-      metaDescription: "The jobs Aetox handles on its own on a Windows machine: reading receipts into Excel, research across twenty sites, driving real websites, Git, code maps, video, and what each one looks like.",
+      metaDescription: "The jobs Aetox handles on its own on your computer: reading receipts into Excel, research across twenty sites, driving real websites, Git, code maps, video, and what each one looks like.",
       all: "See everything it does",
     },
     pricing: {
       title: "Pricing",
       sub: "The program is free. You only choose who does the thinking: a model on your own machine, or a provider you already pay.",
       metaTitle: "Aetox harness pricing: free, with a local model or your own key",
-      metaDescription: "Aetox costs nothing and has no subscription. Run a local model with Ollama or LM Studio for free, or bring a key from one of {PROVIDERS} providers. Two files, {DISK_MB} MB on disk.",
+      metaDescription: "Aetox costs nothing and has no subscription. Run a local model with Ollama or LM Studio for free, or bring a key from one of {PROVIDERS} providers. Runs on Windows, macOS and Linux.",
       teaser: {
         h2: "Free. Choose who does the thinking",
         p: "No subscription, no paid tier, no account. Run a local model for nothing at all, or bring a key you already have, and switch mid-conversation.",
@@ -563,21 +567,25 @@ export const en = {
       metaDescription: "Answers on how Aetox differs from a web AI, whether you need to code, how safe your data is, what it can access, what it costs, what machine it needs, and how to uninstall.",
     },
     download: {
-      title: "Download Aetox for Windows or Linux",
-      sub: "One file from GitHub, installed the way each system expects. Connect a model you already use or a local one, and run your first job. No card, no account of ours.",
-      metaTitle: "Download Aetox harness for Windows, and Linux in beta: installer, .deb, Aetox CLI, Microsoft Store",
-      metaDescription: "Download the Aetox installer for Windows ({INSTALLER_MB} MB, {DISK_MB} MB on disk), the beta Debian package for Ubuntu 22.04+ and Debian 12+, the Aetox CLI for your terminal, or get it from the Microsoft Store with one winget command.",
+      title: "Download Aetox for Windows, macOS and Linux",
+      sub: "Pick your system. Connect a model you already use or a local one, and run your first job. No card, no account of ours.",
+      metaTitle: "Download Aetox harness for Windows, macOS and Linux: installer, .dmg, .deb, Aetox CLI",
+      metaDescription: "Download Aetox for Windows 10+ ({INSTALLER_MB} MB installer), macOS 12+ ({MAC_DMG_MB} MB universal .dmg) or Ubuntu 22.04+ and Debian 12+ (.deb or portable tarball). Free.",
       setup: "Download the installer",
-      cliSetup: "Aetox CLI",
       store: "Microsoft Store",
-      fine: "The installer is not code-signed yet. If SmartScreen says \"Windows protected your PC\", press **More info → Run anyway** · for no warning at all, use the Microsoft Store or the winget line above",
+      os: {
+        windows: { title: "Windows", body: "Windows 10 or later, 64-bit. A {INSTALLER_MB} MB installer, or the Microsoft Store.", note: "The installer is not code-signed yet. If SmartScreen says \"Windows protected your PC\", press **More info → Run anyway**. The Store copy shows no warning." },
+        macos: { title: "macOS", body: "macOS 12 or later, Apple silicon and Intel in one file, {MAC_DMG_MB} MB. Open the `.dmg` and drag Aetox Harness to Applications; there it updates itself.", button: "Download the .dmg", note: "Not notarized by Apple yet: macOS says it could not verify the app. Open **System Settings › Privacy & Security** and press **Open Anyway**, once." },
+        linux: { title: "Linux", body: "Ubuntu 22.04+ or Debian 12+, 64-bit, about 41 MB as a `.deb`. The portable tarball unpacks anywhere you can write and updates itself.", button: "Download the portable tarball", deb: "The .deb on Releases", note: "Not on Linux yet: computer use, reading aloud, meeting recording, the companion outside the app window, asking from a screen region, and starting at login." },
+      },
+      waysTitle: "Other ways on Windows",
       copy: "copy",
       copied: "copied",
       copyLabel: "Copy the winget command",
       facts: [
         { k: "Current version", s: "Read from GitHub Releases at build time" },
-        { k: "Installer", s: "{DISK_MB} MB on disk after install, two files" },
-        { k: "Runs on Windows and Linux", s: "WebView2 on Windows, the WebKitGTK your Linux already ships · Linux is in beta" },
+        { k: "Windows installer", s: "{DISK_MB} MB on disk after install, two files" },
+        { k: "Systems", s: "Windows, macOS and Linux" },
       ],
       ways: [
         {
@@ -595,22 +603,17 @@ export const en = {
       ],
       cli: {
         title: "Aetox in the terminal",
-        body: "The Code desk as a full-screen console: type `aetox` in any project folder, watch the work land above the input, answer approvals in place. A separate installer from the app: it goes into your own user folder, adds itself to PATH, needs no administrator rights, and is not in the Microsoft Store.",
-        button: "Download Aetox CLI",
-        note: "Open a new terminal after installing and type `aetox` · remove it from Settings → Apps → Aetox CLI · not code-signed yet, so SmartScreen asks once",
-      },
-      linux: {
-        title: "Linux (beta): the Debian package or a portable folder",
-        body: "Ubuntu 22.04+ and Debian 12+, 64-bit. The `.deb` installs to `/opt/aetox` with a menu entry; the portable tarball unpacks anywhere and updates itself. Both draw with the WebKitGTK your system already ships, so the download stays around 40 MB. **Beta** because the everyday work is finished and a few Windows-only corners are still being ported.",
-        button: "Download the portable tarball",
-        note: "The `.deb` is on [GitHub Releases](RELEASES) — its file name carries the version · computer use, read-aloud, meeting recording, the second window, the desktop companion and the clipboard file list are Windows-only for now",
+        body: "The Code desk as a full-screen console: type `aetox` in any project folder, watch the work land above the input, answer approvals in place. A download of its own, apart from the app, with no administrator rights needed. Windows: an installer that adds itself to PATH. macOS: unpack it and run `./aetox-cli/aetox path add` once.",
+        button: "Aetox CLI for Windows",
+        buttonMac: "Aetox CLI for macOS",
+        note: "Open a new terminal after installing and type `aetox` · Windows: remove it from Settings → Apps → Aetox CLI; not code-signed yet, so SmartScreen asks once · macOS: `aetox path remove`, then delete the folder",
       },
       oneChannel: {
         title: "Pick one channel and stay with it",
         body: "The Store copy and the installer copy are two separate Aetox apps on the same machine, with separate settings, history, memory and keys. To switch channels, uninstall the old one first.",
       },
       uninstallTitle: "If you do not like it",
-      uninstallBody: "Uninstall from Windows Settings like any other app. Nothing runs in the background afterwards and nothing is left behind. Your conversations and output folders are plain files you can keep or delete.",
+      uninstallBody: "Windows: Settings › Apps. macOS: drag Aetox Harness from Applications to the Trash. Linux: `sudo apt remove aetox`, or delete the folder. Your conversations and output folders are plain files you can keep or delete.",
     },
   },
   footer: {

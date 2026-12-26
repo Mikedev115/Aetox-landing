@@ -17,7 +17,7 @@ export type PolicyDict = {
 
 export const privacyEn: PolicyDict = {
   title: "Privacy Policy",
-  updated: "Last updated 20 December 2026",
+  updated: "Last updated 26 December 2026",
   description:
     "Aetox runs on your machine. The developer operates no server that receives your conversations, your files, or your keys, and the app collects no usage data of any kind.",
   storeNote:
@@ -34,16 +34,16 @@ export const privacyEn: PolicyDict = {
     ] },
 
     { t: "h2", text: "What is stored on your machine" },
-    { t: "p", text: "All of it lives in `%AppData%\\aetox` on your own computer. Nothing is synced anywhere." },
+    { t: "p", text: "All of it lives in one data folder on your own computer: `%APPDATA%\\aetox` on Windows, `~/Library/Application Support/aetox` on macOS, `~/.config/aetox` on Linux. Nothing is synced anywhere." },
     { t: "ul", items: [
       "Conversations and history",
       "Per-project memory you asked the agent to keep",
       "Settings, the permissions you granted, and hooks",
-      "Provider API keys and tokens, **encrypted with Windows DPAPI** and tied to your Windows user account, so another user on the same machine cannot decrypt them",
+      "Provider API keys and tokens, **encrypted**: with Windows DPAPI on Windows, with a key held in the Keychain on macOS, and with a key held in the desktop's keyring (Secret Service) on Linux. A Linux machine with no keyring keeps the file readable by your user only (0600), not encrypted",
       "Optional components you chose to install, such as Tesseract, poppler, ffmpeg and the speech model",
       "**Your own usage statistics**, such as tokens spent and tool calls made, kept so that you can look back at them inside the app. They stay on your machine. They are not sent to the developer and are not sent anywhere else",
     ] },
-    { t: "p", text: "Deleting that folder, or uninstalling the app, removes all of it." },
+    { t: "p", text: "Deleting that folder removes all of it. Uninstalling the app does not delete the folder by itself." },
 
     { t: "h2", text: "What leaves your machine, and to whom" },
     { t: "p", text: "Aetox reaches the network in exactly these six cases, and every one of them follows from something you configured or asked for." },

@@ -10,7 +10,7 @@ export const prerender = true;
 
 const TITLE = "Aetox docs";
 const SUMMARY =
-  "Aetox is a Windows desktop harness: it gives a model real hands — files, a terminal, a browser, a language server — for documents and for code. These pages cover install, first run, connecting a model, the two desks, teams, memory and skills, and updating.";
+  "Aetox is a desktop harness for Windows, macOS and Linux: it gives a model real hands — files, a terminal, a browser, a language server — for documents and for code. These pages cover install, first run, connecting a model, the two desks, teams, memory and skills, and updating. Paths are written the Windows way: `%APPDATA%\\Aetox` is `~/Library/Application Support/aetox` on macOS and `~/.config/aetox` on Linux.";
 
 export const GET: RequestHandler = () => {
   const d = loadDocs("en");

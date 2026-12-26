@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Dict, Lang } from "#lib/i18n/index.ts";
-  import { APP_SETUP_URL, pagePath } from "#lib/site.ts";
+  import { pagePath } from "#lib/site.ts";
+  import GetButton from "#lib/components/ui/GetButton.svelte";
   import Pill from "#lib/components/ui/Pill.svelte";
 
   // The home page's last block: the safety promise and the download.
@@ -14,7 +15,7 @@
     <h2>{#each t.h2.split(" ") as phrase, i (i)}{i ? " " : ""}<span>{phrase}</span>{/each}</h2>
     <p>{t.p}</p>
     <div class="cta">
-      <Pill className="lg" href={APP_SETUP_URL}>{t.btn}</Pill>
+      <GetButton className="lg" />
       <Pill className="lg" variant="soft" href={pagePath(lang, "safety")}>{t.safety}</Pill>
     </div>
     <p class="fine"><a class="u" href={pagePath(lang, "download")}>{t.ways}</a></p>

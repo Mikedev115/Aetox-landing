@@ -2,6 +2,7 @@
 // they are read in, and the neighbours of the page being drawn. The pages
 // themselves live in ./en.ts, ./th.ts and ./zh.ts.
 import type { Lang } from "#lib/i18n/index.ts";
+import { fillDeep } from "#lib/numbers.ts";
 import { docsEn } from "./en";
 import { docsTh } from "./th";
 import { docsZh } from "./zh";
@@ -11,10 +12,11 @@ import type { Doc, DocGroup, DocsDict } from "./types";
 export { anchor, docMarkdown, llmsText } from "./md";
 export type { Block, Doc, DocGroup, DocsDict, DocsUI } from "./types";
 
+// The pages carry the same {NAME} number placeholders as lib/i18n.
+const filled: Record<Lang, DocsDict> = { en: fillDeep(docsEn), th: fillDeep(docsTh), zh: fillDeep(docsZh) };
+
 export function docs(lang: Lang): DocsDict {
-  if (lang === "th") return docsTh;
-  if (lang === "zh") return docsZh;
-  return docsEn;
+  return filled[lang];
 }
 
 /** The pages in reading order — groups flattened, as the sidebar draws them. */

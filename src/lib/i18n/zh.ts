@@ -10,10 +10,12 @@ export const zh = {
   meta: {
     title: "Aetox · 交给它，就有人做",
     description:
-      "说出你要什么，Aetox 把活干完：一台属于你的智能体公司处理日常事务，加上一套让现有模型发挥更好的编码系统。免费，适用于 Windows，以及 beta 阶段的 Linux。",
+      "说出你要什么，Aetox 把活干完：一台属于你的智能体公司处理日常事务，加上一套让现有模型发挥更好的编码系统。免费，适用于 Windows、macOS 和 Linux。",
     ogDescription: "在你的电脑上组建一家公司。普通模型也能做到超出你想象的事。",
     ogAlt: "Aetox：交给它，就有人做。在你的电脑上组建一家公司。同一个模型下，安全代码 93.3% 对 68.9%",
   },
+  // The download button, named for the visitor's system (ui/GetButton).
+  get: { windows: "下载 Windows 版", macos: "下载 macOS 版", linux: "下载 Linux 版" },
   nav: {
     overview: "总览",
     uses: "能做什么",
@@ -37,14 +39,15 @@ export const zh = {
   hero: {
     h1: "把活交给我们，把结果交回你手",
     lede: "说出你想要什么。Aetox 排好团队和工具，把做完的活交回给你。",
-    download: "下载 Windows 版",
     other: "查看全部安装方式",
     size: "安装包 {INSTALLER_MB} MB",
-    osWin: "Windows 10/11",
+    sizeMac: "dmg 文件 {MAC_DMG_MB} MB",
+    osWin: "Windows 10+",
+    osMac: "macOS 12+",
     osLinux: "Linux",
-    osBeta: "beta",
-    osWinAria: "下载 Windows 10 和 11 版 Aetox",
-    osLinuxAria: "下载 Linux（beta）版 Aetox",
+    osWinAria: "下载 Windows 版 Aetox",
+    osMacAria: "下载 macOS 版 Aetox",
+    osLinuxAria: "下载 Linux 版 Aetox",
   },
   home: {
     stage: {
@@ -83,7 +86,7 @@ export const zh = {
       more: "文档和表格",
     },
     voice: { h: "也可以直接说", p: "边说，文字边出现在输入框里；也可以打个电话把事情聊清楚。", say: "把今早的会议总结一下，再起草一封给团队的邮件" },
-    weight: { h: "体积约为 VS Code 的 1/{X}", p: "安装后占用的磁盘，v{RELEASED_VERSION}，两个文件都算。", more: "完整对比" },
+    weight: { h: "体积约为 VS Code 的 1/{X}", p: "在 Windows 上安装后占用的磁盘，v{RELEASED_VERSION}，两个文件都算。", more: "完整对比" },
   },
   // The proof wall on /features/: one card per area, every card the same shape.
   wall: {
@@ -134,9 +137,8 @@ export const zh = {
   },
   close: {
     h2: "你的机器、你的 key、你说了算",
-    p: "聊天和文件都留在你的磁盘上，中间没有我们的服务器。key 锁在你的 Windows 账户上，至于它可以不问就做多少事，由你定。",
+    p: "聊天和文件都留在你的磁盘上，中间没有我们的服务器。key 也留在你的电脑上。它可以不问就做多少事，由你定。",
     safety: "安全细节",
-    btn: "下载 Windows 版",
     ways: "Microsoft Store · 安装包 · CLI",
   },
   security: {
@@ -173,7 +175,7 @@ export const zh = {
       "专用 Tool 以索引保存，真正的内容只在调用时才加载",
       "单个 Tool 的 token 消耗最多降低 10 倍",
       "可以自由添加 Tool，而不让 Context 膨胀",
-      "Skill 和专用指令：随装带 64 个 Skill 与 37 个 /command，系统列出名字，Agent 遇到那类工作时自己打开 —— 每个只占一行，正文等打开时才算",
+      "Skill 和专用指令：随装带 64 个 Skill 与 39 个 /command，系统列出名字，Agent 遇到那类工作时自己打开 —— 每个只占一行，正文等打开时才算",
       "架子上等着 152 个 MCP 服务器，其中一半在安装前就标明要花多少 token；加一个服务器只是多几个名字，不是多一整套 schema",
       "记忆按类别和细节分开，Agent 直接取到需要的部分，不必一次全部加载",
     ],
@@ -313,7 +315,7 @@ export const zh = {
       },
       {
         title: "在终端里",
-        body: "不带窗口的代码台：在任意项目文件夹输入 aetox。工作内容打印在输入框上方，审批就地回答，和应用的 key、聊天、记忆共用。独立安装包，不在 Microsoft Store。",
+        body: "不带窗口的代码台：在任意项目文件夹输入 aetox。工作内容打印在输入框上方，审批就地回答，和应用的 key、聊天、记忆共用。单独下载，Windows 和 macOS 都有。",
         alt: "Windows Terminal 里的 aetox 控制台：一次代码搜索和一次修改，然后输入框上方一张请求运行 npm test 的卡片",
       },
     ],
@@ -354,13 +356,13 @@ export const zh = {
   },
   weight: {
     h2: "轻到可以整天开着",
-    p: "一个因为卡机器而被你关掉的助手，最后就是你不会用的助手。Aetox 是两个文件，一共 {DISK_MB} MB（窗口和引擎），界面用 Windows 自带的 WebView2 画出来。",
+    p: "一个因为卡机器而被你关掉的助手，最后就是你不会用的助手。Aetox 是两个文件，一共 {DISK_MB} MB（窗口和引擎），界面用系统自带的网页组件画出来。",
     benchLabel: "安装后占用的磁盘，越短越好",
     aetoxType: "AI agent",
     cometType: "AI 助手",
-    foot: "约为 Claude Code 的 **1/2** · Cursor 的 **1/6** · VS Code 的 **1/8**（按整数说）。当然类别不同：CLI 没有窗口，IDE 是另一种活用的工具；公平的比法是各自在你这样的机器上占多少盘。对手测于 2026 年 7 月 27 日，Aetox 测于 {RELEASED_DATE_ZH}，v{RELEASED_VERSION}，两个文件都算。方法在 [BENCHMARK.md](https://github.com/Mikedev115/Aetox/blob/main/docs/reports/BENCHMARK.md)。测试数量和运行数字沿用 README 里的日期。",
+    foot: "约为 Claude Code 的 **1/2** · Cursor 的 **1/6** · VS Code 的 **1/8**（按整数说）。当然类别不同：CLI 没有窗口，IDE 是另一种活用的工具；公平的比法是各自在你这样的机器上占多少盘。对手测于 2026 年 7 月 27 日，Aetox 测于 {RELEASED_DATE_ZH}，Windows 版 v{RELEASED_VERSION}，两个文件都算。方法在 [BENCHMARK.md](https://github.com/Mikedev115/Aetox/blob/main/docs/reports/BENCHMARK.md)。测试数量和运行数字沿用 README 里的日期。",
     kpis: [
-      { unit: "MB", k: "占你机器上的磁盘", s: "两个文件 · 安装包 {INSTALLER_MB} MB" },
+      { unit: "MB", k: "Windows 磁盘占用", s: "两个文件 · 安装包 {INSTALLER_MB} MB" },
       { unit: "项", k: "每次发布前都通过", s: "Go {TESTS_GO} · UI {TESTS_UI}" },
       { unit: "ms", k: "组装一轮", s: "占用内存 174.9 KB · 2026 年 8 月 13 日测" },
       { unit: "个", k: "装好就在模型手里", s: "每次请求约 {TOKENS_PER_REQUEST} token" },
@@ -376,7 +378,7 @@ export const zh = {
       },
       {
         title: "key 加密，密码库锁死",
-        body: "API key 放在它自己的文件里，用你的 Windows 账户加密，并自动从日志里剔除。`.ssh` `.aws` `.gnupg`、Windows 凭据库、任何浏览器的用户配置，它都打不开：所有模式一律在门口拒绝。",
+        body: "API key 放在它自己的文件里，在 Windows、macOS 和 Linux 上都加密保存（没有密钥环的 Linux 机器上，该文件只有你的账户能读），并自动从日志里剔除。`.ssh` `.aws` `.gnupg`、Windows 凭据库、macOS 钥匙串、Linux 密钥环、任何浏览器的用户配置，它都打不开：所有模式一律在门口拒绝。",
       },
     ],
     more: "进一步了解",
@@ -427,14 +429,14 @@ export const zh = {
         q: "我的数据安全到什么程度",
         a: [
           "对话和工作文件只存在你的机器上。我们没有中间服务器，不收集使用统计，也没有账号。用本地模型时，数据完全不离开机器。",
-          "如果填了别家服务商的 key，你输入的内容从你的机器直接到他们那里，不经过我们。key 用你的 Windows 账户加密，存在自己的文件里，并从日志中剔除。有一点必须说清：这套加密只属于 Windows，这也是目前只发布 Windows 版的原因之一。",
+          "如果填了别家服务商的 key，你输入的内容从你的机器直接到他们那里，不经过我们。key 存在自己的文件里，从日志中剔除，并加密保存：Windows 用 DPAPI，macOS 把密钥放在钥匙串里，Linux 放在桌面的密钥环里。没有密钥环的 Linux 机器上，文件不加密，但只有你的账户能读。",
         ],
       },
       {
         q: "它能访问我机器上的什么",
         a: [
           "打开项目时，它就在那个文件夹加上你额外添加的里面。没打开项目时，它看得见整台机器，写出的文件落在该会话的 output 文件夹。",
-          "任何模式都打不开的是密钥和密码库：`.ssh` `.aws` `.gnupg`、Windows 凭据库，以及各家浏览器的用户配置。问不问、问多勤取决于你选的权限级别；除非你选了完全访问，对外发布之前都会问，而且每条命令都有记录。",
+          "任何模式都打不开的是密钥和密码库：`.ssh` `.aws` `.gnupg`、Windows 凭据库、macOS 钥匙串、Linux 密钥环，以及各家浏览器的用户配置。问不问、问多勤取决于你选的权限级别；除非你选了完全访问，对外发布之前都会问，而且每条命令都有记录。",
           "这些规矩是 Aetox 自己代码里的检查，不是操作系统沙箱。机器上有丢了就回不来的资料，就给 Aetox 单独一把 API key，并放在 VM 或 Windows Sandbox 里跑。",
         ],
       },
@@ -456,7 +458,7 @@ export const zh = {
       {
         q: "机器要多强",
         a: [
-          "程序本身占 {DISK_MB} MB，两个文件：窗口和引擎。普通机器开着毫无压力。",
+          "程序在 Windows 上占 {DISK_MB} MB，两个文件：窗口和引擎。Mac 版占 {MAC_DISK_MB} MB，因为一个应用里同时带了两种处理器版本。普通机器开着毫无压力。",
           "吃性能的是模型。想在本机跑模型，最好留出够用的内存；用别家的 key，你的机器几乎不用出力。",
         ],
       },
@@ -468,14 +470,19 @@ export const zh = {
       },
       {
         q: "不喜欢的话怎么卸载",
-        a: ["和普通应用一样在 Windows 的“添加或删除程序”里卸载。没有账号要去注销，除了你自己的机器，别处不留你的任何数据。"],
+        a: [
+          "Windows：设置 › 应用。macOS：把 Aetox Harness 从“应用程序”拖到废纸篓。Linux：运行 `sudo apt remove aetox`，或删掉解压出来的文件夹。没有账号要去注销。",
+          "聊天和设置仍留在你电脑上的 Aetox 数据文件夹里，直到你自己删掉它。",
+        ],
       },
       {
-        q: "支持 Mac 或 Linux 吗",
+        q: "支持哪些系统",
         a: [
-          "Linux 已经支持，目前是 beta：Ubuntu 22.04+ 与 Debian 12+，64 位。从 Releases 取 `aetox_<版本>_amd64.deb`，运行 `sudo apt install ./aetox_*.deb`；或者把免安装 tarball 解压到任何可写位置——两种方式都能在应用里自己更新到新版本。",
-          "beta 的意思是日常的活已经能跑 —— 聊天、会话、MCP、技能、文件、终端、浏览器标签 —— 还缺几样：computer use、朗读、会议录音、第二窗口、桌面 companion、剪贴板文件列表目前只在 Windows 上，确切清单写在 [PLATFORM-SUPPORT.md](https://github.com/Mikedev115/Aetox-Harness/blob/main/PLATFORM-SUPPORT.md)。",
-          "macOS 仍在移植中，还没有可下载的构建。",
+          "Windows、macOS 和 Linux 都支持。Windows 10 或更高，64 位；macOS 12 或更高，Apple 芯片和 Intel 都行；Ubuntu 22.04+ 或 Debian 12+，64 位。",
+          "Windows：安装包、Microsoft Store、winget、Scoop 或免安装 zip。macOS：打开 `.dmg`，把 Aetox Harness 拖进“应用程序”。Linux：`.deb` 或免安装 tarball。",
+          "Mac 版还没有经过 Apple 公证，系统会说无法验证该应用。打开 **System Settings › Privacy & Security**，点一次 **Open Anyway** 即可。",
+          "在 macOS 上，系统询问时请允许麦克风（语音输入、通话、会议），以及辅助功能和屏幕录制（用于替你操作电脑）。",
+          "Linux 上暂时没有：替你操作电脑、朗读、会议录音、应用窗口外的桌面伙伴、框选屏幕区域提问、开机自启。",
         ],
       },
     ],
@@ -483,7 +490,6 @@ export const zh = {
   cta: {
     h2: "把你手上的模型放到 Aetox 上跑",
     p: "装上，接上你已经在用的模型，给它一件你很熟的活，自己比一比。不用绑卡，没有订阅。",
-    btn: "下载安装包",
   },
   // One entry per page of the site (lib/site.ts PAGES). `title` and `sub` open
   // the page; `meta` is the <title> and description. The home page uses `meta`
@@ -493,14 +499,14 @@ export const zh = {
       title: "它能做什么",
       sub: "开发、助手、团队、工作室和它能跑的模型，然后是 Aetox 自己动手做的十一件活，每一件都是真跑，最后都落到真文件。",
       metaTitle: "Aetox harness 能做什么：小票、调研、浏览器、代码、视频",
-      metaDescription: "Aetox 在 Windows 机器上自己处理的活：把小票读成 Excel、跨二十个网站找资料、驱动真实网站、Git、代码地图、视频，以及每种活长什么样。",
+      metaDescription: "Aetox 在你的电脑上自己处理的活：把小票读成 Excel、跨二十个网站找资料、驱动真实网站、Git、代码地图、视频，以及每种活长什么样。",
       all: "看它能做的全部",
     },
     pricing: {
       title: "价格",
       sub: "程序免费。你只需要决定让谁来做：自己机器上的模型，还是你已经在付费的服务商。",
       metaTitle: "Aetox harness 价格：免费，用本地模型或你自己的 key",
-      metaDescription: "Aetox 不要钱，也没有订阅。用 Ollama 或 LM Studio 跑本地模型完全免费，或带上 {PROVIDERS} 家中任一家的 key。两个文件，磁盘上 {DISK_MB} MB。",
+      metaDescription: "Aetox 不要钱，也没有订阅。用 Ollama 或 LM Studio 跑本地模型完全免费，或带上 {PROVIDERS} 家中任一家的 key。支持 Windows、macOS 和 Linux。",
       teaser: {
         h2: "免费，想清楚让谁来做",
         p: "没有订阅、没有付费档、不用账号。本地模型一分不花，也可以带上你已有的 key，聊天中途随时换。",
@@ -554,21 +560,25 @@ export const zh = {
       metaDescription: "Aetox 和网页 AI 有什么不同、要不要会写代码、数据安全到什么程度、能访问什么、多少钱、机器要多强、怎么卸载。",
     },
     download: {
-      title: "下载 Windows 与 Linux 版 Aetox",
-      sub: "一个来自 GitHub 的文件，按各自系统的方式安装。接上你在用的模型或本地模型，就能跑第一件活。不用绑卡，没有我们的账号。",
-      metaTitle: "下载 Windows 与 Linux（beta）版 Aetox harness：安装包、.deb、Aetox CLI、Microsoft Store",
-      metaDescription: "从 GitHub 下载 Windows 安装包（{INSTALLER_MB} MB，磁盘上 {DISK_MB} MB）、Ubuntu 22.04+ 与 Debian 12+ 的 beta 版 .deb、终端用的 Aetox CLI，或用一行 winget 从 Microsoft Store 装。",
+      title: "下载 Windows、macOS 和 Linux 版 Aetox",
+      sub: "选你的系统。接上你已经在用的模型或本地模型，就能跑第一个任务。不用绑卡，不用注册我们的账号。",
+      metaTitle: "下载 Windows、macOS 和 Linux 版 Aetox harness：安装包、.dmg、.deb、Aetox CLI",
+      metaDescription: "下载 Aetox：Windows 10 以上（安装包 {INSTALLER_MB} MB）、macOS 12 以上（通用 .dmg {MAC_DMG_MB} MB），或 Ubuntu 22.04+ 与 Debian 12+（.deb 或免安装版）。免费。",
       setup: "下载安装包",
-      cliSetup: "Aetox CLI",
       store: "Microsoft Store",
-      fine: "安装包还没有代码签名。如果 SmartScreen 提示 \"Windows protected your PC\"，点 **More info → Run anyway** · 想完全不见提示，用 Microsoft Store 或上面那行 winget",
+      os: {
+        windows: { title: "Windows", body: "Windows 10 或更高，64 位。安装包 {INSTALLER_MB} MB，也可从 Microsoft Store 安装。", note: "安装包还没有代码签名。如果 SmartScreen 提示 \"Windows protected your PC\"，点 **More info → Run anyway**。商店版没有提示。" },
+        macos: { title: "macOS", body: "macOS 12 或更高，Apple 芯片和 Intel 共用一个文件，{MAC_DMG_MB} MB。打开 `.dmg`，把 Aetox Harness 拖进“应用程序”，之后它会自己更新。", button: "下载 .dmg", note: "尚未经过 Apple 公证：系统会说无法验证该应用。打开 **System Settings › Privacy & Security**，点一次 **Open Anyway**。" },
+        linux: { title: "Linux", body: "Ubuntu 22.04+ 或 Debian 12+，64 位，`.deb` 约 41 MB。免安装版解压到任何可写位置，并自己更新。", button: "下载免安装版", deb: "Releases 页的 .deb", note: "Linux 上暂时没有：替你操作电脑、朗读、会议录音、应用窗口外的桌面伙伴、框选屏幕区域提问、开机自启。" },
+      },
+      waysTitle: "Windows 上的其他方式",
       copy: "复制",
       copied: "已复制",
       copyLabel: "复制 winget 命令",
       facts: [
         { k: "当前版本", s: "构建时从 GitHub Releases 读取" },
-        { k: "安装包", s: "装好后占磁盘 {DISK_MB} MB，两个文件" },
-        { k: "运行在 Windows 与 Linux", s: "Windows 用 WebView2，Linux 用系统自带的 WebKitGTK · Linux 为 beta" },
+        { k: "Windows 安装包", s: "装好后占磁盘 {DISK_MB} MB，两个文件" },
+        { k: "支持的系统", s: "Windows、macOS 和 Linux" },
       ],
       ways: [
         {
@@ -586,22 +596,17 @@ export const zh = {
       ],
       cli: {
         title: "终端里的 Aetox",
-        body: "全屏控制台版的代码台：在任意项目文件夹输入 `aetox`，看工作内容出现在输入框上方，审批就地回答。和主应用分开的安装包：装进你自己的用户文件夹，自己加进 PATH，不需要管理员权限，也不在 Microsoft Store。",
-        button: "下载 Aetox CLI",
-        note: "装好后开一个新的终端输入 `aetox` · 卸载在 设置 → 应用 → Aetox CLI · 还没有代码签名，SmartScreen 会问一次",
-      },
-      linux: {
-        title: "Linux（beta）：.deb 安装包或免安装目录",
-        body: "Ubuntu 22.04+ 与 Debian 12+，64 位。`.deb` 装到 `/opt/aetox` 并在菜单里留一项；免安装 tarball 解压到任何可写位置，并自己更新。两者都用系统自带的 WebKitGTK 绘制，所以下载约 40 MB。**beta** 是因为日常的活已经完成，还剩几个只在 Windows 上的角落正在移植。",
-        button: "下载免安装 tarball",
-        note: "`.deb` 在 [GitHub Releases](RELEASES) 上，文件名带版本号 · computer use、朗读、会议录音、第二窗口、桌面 companion、剪贴板文件列表目前只在 Windows 上",
+        body: "全屏控制台版的代码台：在任意项目文件夹输入 `aetox`，看工作内容出现在输入框上方，审批就地回答。和主应用分开下载，不需要管理员权限。Windows：安装程序会自己加进 PATH。macOS：解压后运行一次 `./aetox-cli/aetox path add`。",
+        button: "Windows 版 Aetox CLI",
+        buttonMac: "macOS 版 Aetox CLI",
+        note: "装好后开一个新的终端输入 `aetox` · Windows：卸载在 设置 → 应用 → Aetox CLI；还没有代码签名，SmartScreen 会问一次 · macOS：运行 `aetox path remove`，再删除文件夹",
       },
       oneChannel: {
         title: "挑一个渠道，然后一直用它",
         body: "从 Store 装的和从安装包装的，是同一台机器上两个不同的 Aetox：设置、历史、记忆和 key 都不共用。要换渠道，先把旧的卸掉。",
       },
       uninstallTitle: "如果不喜欢",
-      uninstallBody: "像普通应用一样在 Windows 设置里卸载。之后后台什么都不跑，也不留残留。对话和输出文件夹都是普通文件，想留想删都行。",
+      uninstallBody: "Windows：设置 › 应用。macOS：把 Aetox Harness 从“应用程序”拖到废纸篓。Linux：运行 `sudo apt remove aetox`，或删掉文件夹。对话和输出文件夹都是普通文件，想留想删都行。",
     },
   },
   footer: {

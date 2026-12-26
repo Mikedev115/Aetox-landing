@@ -29,7 +29,8 @@ npm run check      # svelte-check
 /work/       งานจริง 3 ชิ้น + case studies
 /faq/        คำถามทั้งหมด
 /docs/       เอกสาร 20 หน้า — เริ่มต้น · ใช้งาน · ปรับให้เป็นของคุณ · ดูแล (เนื้อหาอยู่ที่ lib/docs/*.ts)
-/download/   Store · winget · GitHub Releases · รุ่น/ขนาด · การถอน
+/download/   สามระบบน้ำหนักเท่ากัน (`#windows` `#mac` `#linux`) · Store · winget · Scoop · CLI (`#cli`, Windows) · การถอน
+             ปุ่มดาวน์โหลดเปลี่ยนตามระบบของผู้อ่าน (`lib/os.ts`, ทดสอบ: `node --test src/lib/os.test.ts`) · ขนาด .dmg อยู่ใน `lib/numbers.ts` สคริปต์ปล่อยรุ่นต้องอัปเดตด้วย
 /privacy/    นโยบายความเป็นส่วนตัว
 ```
 

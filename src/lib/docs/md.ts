@@ -56,8 +56,11 @@ function blockLines(b: Block, base: string, slugs: Set<string>): string[] {
 }
 
 /** One page as Markdown, the way the copy button hands it over. */
-export function docMarkdown(doc: Doc, base: string, slugs: Set<string>): string {
-  return [`# ${doc.title}`, "", doc.sub, "", ...doc.blocks.flatMap((b) => blockLines(b, base, slugs))].join("\n").trimEnd() + "\n";
+export function docMarkdown(doc: Doc, base: string, slugs: Set<string>, pathNote = ""): string {
+  const md = [`# ${doc.title}`, "", doc.sub, "", ...doc.blocks.flatMap((b) => blockLines(b, base, slugs))].join("\n").trimEnd();
+  // Copied text keeps the Windows form of the paths; say the other two once.
+  const note = pathNote && /%(APPDATA|USERPROFILE)%/i.test(md) ? `\n\n> ${pathNote}` : "";
+  return md + note + "\n";
 }
 
 /** llms.txt: a short index of the section, one line per page. */

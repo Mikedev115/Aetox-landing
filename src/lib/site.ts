@@ -58,6 +58,8 @@ export const MOBILE_RELEASE = `https://github.com/Mikedev115/Aetox-Harness/relea
 export const MOBILE_APK = `https://github.com/Mikedev115/Aetox-Harness/releases/download/mobile-v${MOBILE_VERSION}/Aetox-Mobile-Android-Test.apk`;
 // The console's own installer (app repo DECISIONS §333): a separate download
 // from the app, never in the Store. Named off the app updater's suffixes.
+// The Mac console: aetox + aetox-engine in one folder, both processor types.
+export const CLI_MAC_URL = `${GITHUB}/releases/latest/download/aetox-cli-darwin-universal.tar.gz`;
 export const CLI_SETUP_URL = `${GITHUB}/releases/latest/download/aetox-cli-setup.exe`;
 // Linux ships out of the same release since v1.11.40: a Debian package whose
 // file name carries the version, and a portable tarball whose name never
@@ -65,6 +67,9 @@ export const CLI_SETUP_URL = `${GITHUB}/releases/latest/download/aetox-cli-setup
 // page, because a URL built from the version 404s on every build made before
 // that release was published.
 export const LINUX_TARBALL_URL = `${GITHUB}/releases/latest/download/aetox-linux-amd64-portable.tar.gz`;
+// The Mac download: one universal .dmg for Apple silicon and Intel. Its name
+// carries the version, so the release named here has to carry the file.
+export const macDmgUrl = (version: string) => `${GITHUB}/releases/download/v${version}/aetox_${version}_darwin_universal.dmg`;
 export const ISSUES = `${GITHUB}/issues`;
 // The measurement shelf moved under docs/reports/ on 2026-09-20; ARCHITECTURE.md
 // is a private record since 2026-09-19 and has no public address any more.

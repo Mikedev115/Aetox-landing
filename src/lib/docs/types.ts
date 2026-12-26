@@ -42,6 +42,8 @@ export type DocsUI = {
   searchPlaceholder: string;
   searchEmpty: string;
   searchHint: string;
+  /** Added to a copied page that writes Windows paths. */
+  pathNote: string;
   onThisPage: string;
   prev: string;
   next: string;
