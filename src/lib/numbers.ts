@@ -16,9 +16,9 @@ export const NUMBERS = {
   RELEASED_DATE_ZH: "2026 年 12 月 26 日",
   INSTALLER_MB: "55.9", // aetox-amd64-installer.exe on v1.11.108 (58,627,861 bytes, MiB)
   // Mac sizes: universal dmg of v1.11.108, 26 Dec 2026. The
-  // release script has to refresh both with every release, like the two above.
+  // release script refreshes both, like the two above.
   MAC_DMG_MB: "119.0", // aetox_<version>_darwin_universal.dmg (124,748,556 bytes, MiB)
-  MAC_DISK_MB: "289", // installed .app, both processor types (295,740 KiB on disk)
+  MAC_DISK_MB: "280", // installed .app, both processor types (293,153,137 bytes, MiB)
   TESTS: "5,754", // Go + UI, measured on v1.7.2 on 17 Sep 2026 (dated in the app README)
   TESTS_GO: "3,648",
   TESTS_UI: "2,106",
