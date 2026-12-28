@@ -575,7 +575,7 @@ export const en = {
       store: "Microsoft Store",
       os: {
         windows: { title: "Windows", body: "Windows 10 or later, 64-bit. A {INSTALLER_MB} MB installer, or the Microsoft Store.", note: "The installer is not code-signed yet. If SmartScreen says \"Windows protected your PC\", press **More info → Run anyway**. The Store copy shows no warning." },
-        macos: { title: "macOS", body: "macOS 12 or later, Apple silicon and Intel in one file, {MAC_DMG_MB} MB. Open the `.dmg` and drag Aetox Harness to Applications; there it updates itself.", button: "Download the .dmg", note: "Not notarized by Apple yet: macOS says it could not verify the app. Open **System Settings › Privacy & Security** and press **Open Anyway**, once." },
+        macos: { title: "macOS", body: "macOS 12 or later, Apple silicon and Intel in one file, {MAC_DMG_MB} MB. Open the `.dmg` and drag Aetox Harness to Applications; there it updates itself. The Mac build is v{MAC_VERSION}.", button: "Download the .dmg", note: "Not notarized by Apple yet: macOS says it could not verify the app. Open **System Settings › Privacy & Security** and press **Open Anyway**, once." },
         linux: { title: "Linux", body: "Ubuntu 22.04+ or Debian 12+, 64-bit, about 41 MB as a `.deb`. The portable tarball unpacks anywhere you can write and updates itself.", button: "Download the portable tarball", deb: "The .deb on Releases", note: "Not on Linux yet: computer use, reading aloud, meeting recording, the companion outside the app window, asking from a screen region, and starting at login." },
       },
       waysTitle: "Other ways on Windows",

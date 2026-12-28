@@ -568,7 +568,7 @@ export const zh = {
       store: "Microsoft Store",
       os: {
         windows: { title: "Windows", body: "Windows 10 或更高，64 位。安装包 {INSTALLER_MB} MB，也可从 Microsoft Store 安装。", note: "安装包还没有代码签名。如果 SmartScreen 提示 \"Windows protected your PC\"，点 **More info → Run anyway**。商店版没有提示。" },
-        macos: { title: "macOS", body: "macOS 12 或更高，Apple 芯片和 Intel 共用一个文件，{MAC_DMG_MB} MB。打开 `.dmg`，把 Aetox Harness 拖进“应用程序”，之后它会自己更新。", button: "下载 .dmg", note: "尚未经过 Apple 公证：系统会说无法验证该应用。打开 **System Settings › Privacy & Security**，点一次 **Open Anyway**。" },
+        macos: { title: "macOS", body: "macOS 12 或更高，Apple 芯片和 Intel 共用一个文件，{MAC_DMG_MB} MB。打开 `.dmg`，把 Aetox Harness 拖进“应用程序”，之后它会自己更新。Mac 版本是 v{MAC_VERSION}。", button: "下载 .dmg", note: "尚未经过 Apple 公证：系统会说无法验证该应用。打开 **System Settings › Privacy & Security**，点一次 **Open Anyway**。" },
         linux: { title: "Linux", body: "Ubuntu 22.04+ 或 Debian 12+，64 位，`.deb` 约 41 MB。免安装版解压到任何可写位置，并自己更新。", button: "下载免安装版", deb: "Releases 页的 .deb", note: "Linux 上暂时没有：替你操作电脑、朗读、会议录音、应用窗口外的桌面伙伴、框选屏幕区域提问、开机自启。" },
       },
       waysTitle: "Windows 上的其他方式",

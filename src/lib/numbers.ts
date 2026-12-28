@@ -19,6 +19,10 @@ export const NUMBERS = {
   // release script refreshes both, like the two above.
   MAC_DMG_MB: "119.0", // aetox_<version>_darwin_universal.dmg (124,748,556 bytes, MiB)
   MAC_DISK_MB: "280", // installed .app, both processor types (293,153,137 bytes, MiB)
+  // The release whose Mac files the site links to: only one built on a Mac
+  // carries them (v1.11.109–113 lack the dmg), and the release script moves
+  // this when a release does carry them.
+  MAC_VERSION: "1.11.108",
   TESTS: "5,754", // Go + UI, measured on v1.7.2 on 17 Sep 2026 (dated in the app README)
   TESTS_GO: "3,648",
   TESTS_UI: "2,106",

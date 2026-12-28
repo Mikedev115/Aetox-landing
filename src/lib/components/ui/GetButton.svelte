@@ -11,7 +11,7 @@
 
   const get = $derived((page.data.t as Dict).get);
   const href = $derived(
-    { windows: APP_SETUP_URL, macos: macDmgUrl(page.data.version as string), linux: LINUX_TARBALL_URL }[visitor.os],
+    { windows: APP_SETUP_URL, macos: macDmgUrl(), linux: LINUX_TARBALL_URL }[visitor.os],
   );
 </script>
 

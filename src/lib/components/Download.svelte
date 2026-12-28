@@ -19,7 +19,7 @@
   // Store), Linux too (the .deb, whose name carries the version).
   const cards = $derived([
     { id: "windows", os: "windows", c: t.os.windows, href: APP_SETUP_URL, button: t.setup, alt: { label: t.store, href: STORE_URL } },
-    { id: "mac", os: "macos", c: t.os.macos, href: macDmgUrl(version), button: t.os.macos.button, alt: null },
+    { id: "mac", os: "macos", c: t.os.macos, href: macDmgUrl(), button: t.os.macos.button, alt: null },
     { id: "linux", os: "linux", c: t.os.linux, href: LINUX_TARBALL_URL, button: t.os.linux.button, alt: { label: t.os.linux.deb, href: RELEASES } },
   ] as const);
 </script>

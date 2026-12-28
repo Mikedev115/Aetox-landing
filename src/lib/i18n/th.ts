@@ -561,7 +561,7 @@ export const th: Dict = {
       store: "Microsoft Store",
       os: {
         windows: { title: "Windows", body: "Windows 10 ขึ้นไป 64-bit ตัวติดตั้ง {INSTALLER_MB} MB หรือรับจาก Microsoft Store", note: "ตัวติดตั้งยังไม่ได้เซ็นโค้ด ถ้า SmartScreen ขึ้น \"Windows protected your PC\" กด **More info → Run anyway** · รุ่นจาก Store ไม่มีจอเตือน" },
-        macos: { title: "macOS", body: "macOS 12 ขึ้นไป ไฟล์เดียวใช้ได้ทั้งชิป Apple และ Intel ขนาด {MAC_DMG_MB} MB เปิด `.dmg` แล้วลาก Aetox Harness ไปไว้ใน Applications จากนั้นแอปอัปเดตตัวเอง", button: "ดาวน์โหลด .dmg", note: "ยังไม่ได้ notarize กับ Apple เครื่องจะบอกว่าตรวจสอบแอปไม่ได้ ให้เปิด **System Settings › Privacy & Security** แล้วกด **Open Anyway** ครั้งเดียว" },
+        macos: { title: "macOS", body: "macOS 12 ขึ้นไป ไฟล์เดียวใช้ได้ทั้งชิป Apple และ Intel ขนาด {MAC_DMG_MB} MB เปิด `.dmg` แล้วลาก Aetox Harness ไปไว้ใน Applications จากนั้นแอปอัปเดตตัวเอง รุ่นของ Mac คือ v{MAC_VERSION}", button: "ดาวน์โหลด .dmg", note: "ยังไม่ได้ notarize กับ Apple เครื่องจะบอกว่าตรวจสอบแอปไม่ได้ ให้เปิด **System Settings › Privacy & Security** แล้วกด **Open Anyway** ครั้งเดียว" },
         linux: { title: "Linux", body: "Ubuntu 22.04+ หรือ Debian 12+ 64-bit ไฟล์ `.deb` ราว 41 MB ส่วนแบบพกพาแตกไว้ที่ไหนก็ได้ที่เขียนได้ แล้วอัปเดตตัวเอง", button: "ดาวน์โหลดแบบพกพา", deb: "ไฟล์ .deb ในหน้า Releases", note: "ยังไม่มีบน Linux: ให้มันใช้คอมแทนคุณ, อ่านออกเสียง, อัดประชุม, ตัวคู่หูนอกหน้าต่างแอป, ลากกรอบบนหน้าจอแล้วถาม และเปิดเองตอนเข้าเครื่อง" },
       },
       waysTitle: "ช่องทางอื่นบน Windows",
